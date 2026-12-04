@@ -1,0 +1,95 @@
+<body>
+{{HEADER}}
+<main>
+<section class="ph" aria-labelledby="ph-ttl">
+  <div class="ph-text rv"><p class="en-i"></p><h1 id="ph-ttl">メニュー・食べ方</h1><nav class="crumb" aria-label="パンくず"><a href="index.html">ホーム</a><span aria-hidden="true">―</span><span aria-current="page">メニュー・食べ方</span></nav></div>
+  <div class="ph-img"><img src="{{IMG}}photo/menu-hero.jpg" alt="肉団子や揚げ湯葉が入った麻辣燙（公式写真）"></div>
+</section>
+
+<nav class="menu-index wrap" aria-label="このページの目次">
+  <a href="#menu-soup">スープと辛さ<span aria-hidden="true">↓</span></a>
+  <a href="#howto">食べ方・価格<span aria-hidden="true">↓</span></a>
+  <a href="#zukan">食材図鑑<span aria-hidden="true">↓</span></a>
+  <a href="#allergy">アレルギー情報<span aria-hidden="true">↓</span></a>
+</nav>
+
+<section class="sec menu-soup" id="menu-soup" aria-labelledby="ms-ttl">
+  <div class="wrap">
+    <div class="oshina ob rv">
+      <div class="om-title">
+        <p class="om-kicker">お品書き</p>
+        <h2 id="ms-ttl">スープと辛さ</h2>
+        <p class="om-lead">全七種　食材は100gあたりの量り売り</p>
+        <img class="om-seal" src="{{IMG}}logo.png" alt="" aria-hidden="true">
+      </div>
+      <ul class="ob-list">{{SOUP_BOARD}}</ul>
+    </div>
+    <p class="om-swipe" aria-hidden="true">右側にも続きます（左へスワイプ）</p>
+    <p class="om-foot">※「人気」「季節限定」の表記は確認中（デモ用の仮表記）</p>
+    <div class="heat-box rv">
+      <h3>辛さの目安</h3>
+      <ol class="hs">{{HEAT_SCALE}}</ol>
+      <p class="mild">{{MILD_COMBO}}</p>
+    </div>
+    
+  </div>
+</section>
+
+<section class="sec zukan is-paper" id="zukan" aria-labelledby="zk-ttl">
+  <div class="wrap">
+    <div class="ch rv"><div><p class="en-i"></p><h2 id="zk-ttl">食材図鑑</h2><p class="lead">張亮の食材は8カテゴリー・100種類以上。ここでは代表的なものをご紹介します。品揃えは店舗により異なります。</p></div></div>
+    <div class="zk-filter rv" role="group" aria-label="食材のカテゴリで絞り込み">
+      <button type="button" class="zk-pill" data-zk="all" aria-pressed="true">すべて</button>
+      <button type="button" class="zk-pill" data-zk="野菜" aria-pressed="false">野菜</button>
+      <button type="button" class="zk-pill" data-zk="肉類" aria-pressed="false">肉類</button>
+      <button type="button" class="zk-pill" data-zk="海鮮・団子" aria-pressed="false">海鮮・団子</button>
+      <button type="button" class="zk-pill" data-zk="豆製品" aria-pressed="false">豆製品</button>
+      <button type="button" class="zk-pill" data-zk="麺・その他" aria-pressed="false">麺・その他</button>
+    </div>
+    {{ZUKAN}}
+    
+  </div>
+</section>
+
+<section class="sec howto" id="howto" aria-labelledby="howto-ttl">
+  <div class="wrap">
+    <div class="ch rv"><div><p class="en-i"></p><h2 id="howto-ttl">食べ方ガイド</h2><p class="lead">はじめての方も、3ステップでかんたん。</p></div></div>
+    <ol class="steps">
+      <li class="step rv"><span class="step-n">一</span><div class="step-img"><img src="{{IMG}}photo/step-pick.jpg" alt="食材がならぶショーケース（ブランド動画より）" loading="lazy"></div><h3>食材を選ぶ</h3><p>カゴとトングを手に、好きな食材を好きなだけ。</p></li>
+      <li class="step rv" style="--d:1"><span class="step-n">二</span><div class="step-img"><img src="{{IMG}}photo/step-soup.jpg" alt="スープの異なる2つの麻辣燙" loading="lazy"></div><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープまたは汁なしの種類と、辛さを選びます。</p></li>
+      <li class="step rv" style="--d:2"><span class="step-n">三</span><div class="step-img"><img src="{{IMG}}ingredients-sauce.jpg" alt="調味料のイメージ" loading="lazy"></div><h3>薬味コーナーで仕上げる</h3><p>ごま、パクチー、にんにく。自由に味を足して。</p></li>
+    </ol>
+    <div class="gift rv"><img src="{{IMG}}icecream.jpg" alt="" loading="lazy"><div><b>食後に、ミニソフトを。</b><p>お食事のあとの、ちいさな楽しみをご用意しています（実施店舗は客先確認中）。</p></div></div>
+  </div>
+</section>
+
+<section class="sec allergy is-paper" id="allergy" aria-labelledby="al-ttl">
+  <div class="wrap">
+    <div class="ch rv"><div><p class="en-i"></p><h2 id="al-ttl">アレルギー情報</h2><p class="lead">スープ・タレごとの特定原材料の一覧です。</p></div></div>
+    <p class="al-demo">●はスープ・タレに含まれる特定原材料（8品目）です。具材のアレルゲンは店頭の一覧表でご確認ください。</p>
+    <div class="al-box rv" role="region" aria-labelledby="al-ttl" aria-describedby="al-note" tabindex="0"><table class="al-table">
+      <thead><tr><th scope="col">商品</th><th scope="col">小麦</th><th scope="col">そば</th><th scope="col">卵</th><th scope="col">乳</th><th scope="col">落花生</th><th scope="col">えび</th><th scope="col">かに</th><th scope="col">くるみ</th></tr></thead>
+      <tbody>{{ALLERGEN_PREVIEW}}</tbody>
+    </table></div>
+    <p id="al-note" class="tiny al-note"><span class="al-sp">表は横にスクロールできます。 </span>同じ厨房で調理するため、表示のない原材料が微量に混入する可能性があります。気になる方は店舗スタッフへお声がけください。</p>
+  </div>
+</section>
+
+<section class="fc" id="contact" aria-labelledby="fc-ttl">
+  <div class="wrap">
+    <div class="fc-grid is-dark rv">
+      <div class="fc-img"><img src="{{IMG}}clean/real-franchisee.jpg" alt="店で働くスタッフ（イメージ）" loading="lazy"></div>
+      <div class="fc-body"><p class="en-i"></p><h2 id="fc-ttl">一緒に広げませんか</h2><p>あたたかい一杯を、あなたの街にも。東京のトレーニングセンターで、開業準備から運営まで伴走します。フランチャイズ加盟について、お気軽にご相談ください。</p><a class="btn btn-main" href="mailto:franchise@example.com">加盟のご相談</a><p class="fc-note">店舗・商品についてのご質問は<a href="mailto:info@example.com">お客様窓口</a>へ（連絡先はデモ用の仮表記）</p></div>
+    </div>
+  </div>
+</section>
+</main>
+{{FOOTER}}
+<nav class="spbar" aria-label="クイックメニュー">
+  <a href="index.html#stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>お店を探す</a>
+  <a href="#menu-soup" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>メニュー</a>
+  <a href="{{LINE_URL}}" target="_blank" rel="noopener" aria-label="LINE（新しいタブで開きます）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINE</a>
+</nav>
+{{SCRIPTS}}
+</body>
+</html>

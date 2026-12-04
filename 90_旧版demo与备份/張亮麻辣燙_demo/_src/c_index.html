@@ -1,0 +1,139 @@
+<body>
+{{HEADER}}
+<main>
+<section class="hero" aria-labelledby="hero-ttl">
+  <div class="hero-text">
+    <h1 id="hero-ttl" class="rv">自分だけの<span class="s">一杯</span>を、<br>あたたかく。</h1>
+    <div class="hero-sub rv" style="--d:2">
+      <p>好きな食材を、好きなだけ。<br>スープと辛さを選んだら、あなたのためにひと鍋ずつ。</p>
+      <div class="hero-btns"><a class="btn btn-main" href="#soup">メニューを見る</a><a class="btn btn-line" href="#stores">お店を探す</a></div>
+    </div>
+    <p class="hero-kana" aria-hidden="true">チョウリョウマーラータン</p>
+  </div>
+  <div class="hero-img">
+    <img src="{{IMG}}soup-mala.jpg" alt="麻辣スープの一杯（イメージ）">
+    <p class="hero-cap">No.01　麻辣 ／ 本番はブランド動画に差し替え</p>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="sec soup" id="soup" aria-labelledby="soup-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">壱</span><div><p class="en-i">Soup</p><h2 id="soup-ttl">スープを選ぶ</h2><p class="lead">七つのスープと、季節の一杯。辛さはお好みで、0から調整できます。</p></div></div>
+    <div class="soup-grid">
+      <div class="soup-left">
+        <div class="soup-tabs" role="tablist" aria-label="スープの種類">{{SOUP_TABS}}</div>
+        <a class="btn btn-line" href="#">スープと辛さの詳細へ</a>
+      </div>
+      <figure class="soup-fig" id="soup-panel" role="tabpanel" aria-live="polite">
+        <div class="soup-stage">{{SOUP_IMGS}}</div>
+        <figcaption class="soup-cap soup-fade">
+          <h3><span data-soup-name>麻辣</span><span class="soup-kana" data-soup-kana>マーラー</span></h3>
+          <span class="soup-badge" data-soup-badge>人気No.1</span>
+          <p class="soup-desc" data-soup-desc></p>
+          <dl class="soup-meta">
+            <div><dt>辛さ</dt><dd><span class="heat" data-heat>{{HEAT}}</span><span data-soup-heatlabel></span></dd></div>
+            <div><dt>ベース</dt><dd data-soup-base></dd></div>
+            <div><dt>おすすめ</dt><dd data-soup-who></dd></div>
+          </dl>
+          <p class="soup-note" data-soup-note></p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="kodawari scatter" id="kodawari" data-scatter aria-labelledby="kd-ttl">
+  <div class="scatter-sticky">
+    <div class="wrap">
+      <div class="ch"><span class="ch-no" aria-hidden="true">弐</span><div><p class="en-i">Kodawari</p><h2 id="kd-ttl">一杯の中の、こだわり</h2><p class="lead">毎朝炊く牛骨スープに、好きな具材を。</p></div></div>
+      <div class="scatter-stage">
+        <div class="scatter-bowl"><img src="{{IMG}}soup-hakutang.jpg" alt="牛骨スープの一杯（イメージ）" loading="lazy"></div>
+        <ul class="ing-list">{{SCATTER}}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec howto" id="howto" aria-labelledby="howto-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">参</span><div><p class="en-i">How to order</p><h2 id="howto-ttl">はじめての方へ：食べ方</h2><p class="lead">はじめてでも、迷わない。注文は三つの手順です。</p></div></div>
+    <ol class="steps rv">
+      <li class="step"><span class="step-n">一</span><div class="step-img"><img src="{{IMG}}ingredients-market.jpg" alt="食材の棚（イメージ）" loading="lazy"></div><h3>食材をえらぶ</h3><p>カゴとトングを手に、好きな食材を好きなだけ。</p></li>
+      <li class="step"><span class="step-n">二</span><div class="step-img"><img src="{{IMG}}kitchen-prep.jpg" alt="計量のイメージ" loading="lazy"></div><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープと辛さを選びます。</p></li>
+      <li class="step"><span class="step-n">三</span><div class="step-img"><img src="{{IMG}}steamers.jpg" alt="調味料のイメージ" loading="lazy"></div><h3>小料台で仕上げる</h3><p>ごま、パクチー、にんにく。自由に味を足して。</p></li>
+    </ol>
+    <div class="gift rv"><img src="{{IMG}}icecream.jpg" alt="" loading="lazy"><div><b>食後に、ミニソフトを。</b><p>お食事のあとの、ちいさな楽しみをご用意しています。</p></div><p class="price">100gあたり<b>〇〇円〜</b>税込／計価ルールは確認中</p></div>
+  </div>
+</section>
+
+<section class="sec story" id="story" aria-labelledby="story-ttl">
+  <div class="wrap story-grid">
+    <div class="collage rv"><img class="c1" src="{{IMG}}storefront-japan.jpg" alt="店舗の外観（イメージ）" loading="lazy"><img class="c2" src="{{IMG}}interior-wood.jpg" alt="店内（イメージ）" loading="lazy"></div>
+    <div class="story-v rv" style="--d:1">
+      <h2 id="story-ttl">二〇〇八年の一杯から、<br>日本の街角へ。</h2>
+      <div class="body">
+        <p class="en-i">Our story — 肆</p>
+        <p>張亮麻辣燙は二〇〇八年に生まれました。二〇一六年、海外ではじめてのお店を東京にひらき、いまは日本の各地へ少しずつ広げています。変わらないのは、ひとりひとりの「好き」に合わせた、あたたかい一杯です。</p>
+        <div class="nums">
+          <div class="num"><b><span data-count="20">20</span><small>+</small></b><span>国・地域</span></div>
+          <div class="num"><b><span data-count="100">100</span><small>+</small></b><span>海外の店舗</span></div>
+          <div class="num"><b><span data-count="25">25</span></b><span>日本の店舗</span></div>
+        </div>
+        <p class="tiny">※数値はデモ用の仮表記です（出典・時点は確認後に記載）</p>
+        <a class="btn btn-line" href="about.html" style="margin-top:24px">張亮について</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec social" id="social" aria-labelledby="social-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">伍</span><div><p class="en-i">Social</p><h2 id="social-ttl">社会への取り組み</h2><p class="lead">食べる人、働く人、お店のある街。そのどれにも、やさしいお店でありたい。</p></div></div>
+    <div class="cards3">{{SOCIAL_CARDS}}</div>
+  </div>
+</section>
+
+<section class="sec" id="stores" aria-labelledby="stores-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">陸</span><div><p class="en-i">Shop</p><h2 id="stores-ttl">店舗情報</h2><p class="lead">朱色の印にふれると、そのエリアのお店が見られます。</p></div></div>
+    <div class="store-grid">
+      <div class="rv">{{MAP}}</div>
+      <div class="rv" style="--d:1">
+        <ul class="area">
+          <li id="store-kanto"><b>関東</b><span>池袋・新宿・横浜中華街</span><em>3</em></li>
+          <li id="store-tokai"><b>東海</b><span>名古屋大須</span><em>1</em></li>
+          <li id="store-kansai"><b>関西</b><span>三宮・心斎橋</span><em>2</em></li>
+        </ul>
+        <p class="tiny" style="margin:12px 0 26px">※店舗名・店舗数はデモ用のダミーです</p>
+        <a class="btn btn-main" href="#">店舗一覧を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec news" id="news" aria-labelledby="news-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">漆</span><div><p class="en-i">News</p><h2 id="news-ttl">お知らせ</h2></div></div>
+    <ul class="news-list rv">{{NEWS}}</ul>
+    <div style="margin-top:28px;text-align:right"><a class="btn btn-line" href="#">一覧を見る</a></div>
+    <div class="news-foot">
+      <a class="line-bnr rv" href="#"><span class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span><span><b>LINE 友だち追加</b><span>会員カードとクーポンをお届けします。</span></span></a>
+      <div class="rv" style="--d:1">{{INSTA}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="fc" id="franchise" aria-labelledby="fc-ttl">
+  <div class="wrap">
+    <div class="fc-grid rv">
+      <div class="fc-img"><img src="{{IMG}}kitchen-prep.jpg" alt="店で働くスタッフ（イメージ）" loading="lazy"></div>
+      <div class="fc-body"><span class="stamp" aria-hidden="true">募<br>集</span><p class="en-i">Partnership</p><h2 id="fc-ttl">一緒に広げませんか</h2><p>あたたかい一杯を、あなたの街にも。フランチャイズ加盟について、お気軽にご相談ください。</p><a class="btn btn-main" href="#contact" id="contact">お問い合わせ</a></div>
+    </div>
+  </div>
+</section>
+</main>
+{{FOOTER}}
+{{SCRIPTS}}
+</body>
+</html>

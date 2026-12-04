@@ -1,0 +1,42 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { siteModeFromAstro } from '../../site/mode';
+import { contactHref, hrefForIdentity, primaryNav, type LayoutPageKey, type PrimaryNavKey } from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+  pageKey: LayoutPageKey;
+}
+const { locale, pageKey } = Astro.props;
+const t = messages[locale];
+const mode = siteModeFromAstro();
+const labels: Record<PrimaryNavKey, string> = {
+  menu: t.nav.menu,
+  stores: t.nav.stores,
+  about: t.nav.about,
+  sustainability: t.nav.sustainability,
+  news: t.nav.news,
+};
+const links = primaryNav(locale, mode);
+const contact = contactHref(locale, mode);
+const privacy = hrefForIdentity({ kind: 'privacy' }, locale, mode);
+const terms = hrefForIdentity({ kind: 'terms' }, locale, mode);
+---
+<footer class="site-footer">
+  <div class="shell">
+    <nav class="footer-nav" aria-label={t.footerNavLabel}>
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={link.pageKey === pageKey ? 'page' : undefined}>{labels[link.pageKey]}</a>
+          </li>
+        ))}
+        {contact && <li><a href={contact} aria-current={pageKey === 'contact' ? 'page' : undefined}>{t.nav.contact}</a></li>}
+        {privacy && <li><a href={privacy} aria-current={pageKey === 'privacy' ? 'page' : undefined}>{t.nav.privacy}</a></li>}
+        {terms && <li><a href={terms} aria-current={pageKey === 'terms' ? 'page' : undefined}>{t.nav.terms}</a></li>}
+      </ul>
+    </nav>
+    <p class="local-note">{t.localNote}</p>
+  </div>
+</footer>

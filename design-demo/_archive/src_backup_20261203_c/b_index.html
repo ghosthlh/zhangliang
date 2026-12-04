@@ -1,0 +1,188 @@
+<body>
+{{HEADER}}
+<main>
+<section class="hero" aria-labelledby="hero-ttl">
+  <div class="hero-frame" data-vid-box>
+    <video class="hero-vid" data-src="{{IMG}}clean/hero-video.mp4" poster="{{IMG}}clean/hero-video-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="張亮麻辣燙 ブランド紹介動画"></video>
+    {{KV_TOGGLE}}
+    <div class="hero-card">
+      <h1 id="hero-ttl">自分だけの<br class="pc-br">一杯を、<br><span>あたたかく。</span></h1>
+      <p>えらんで、はかって、ひと鍋ずつ。はじめての方も、おひとりさまも、気軽にどうぞ。</p>
+    </div>
+  </div>
+</section>
+<nav class="quick" aria-label="よく見られているページ">
+  <a href="menu.html"><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span><span>メニューを見る<small>定番と季節限定の味、食材図鑑</small></span></a>
+  <a href="#" data-wip><span class="qi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span>お店を探す<small>全国22店舗</small></span></a>
+</nav>
+
+<section class="sec soup" id="soup" aria-labelledby="soup-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">SOUP</p><h2 id="soup-ttl" class="disp">スープを選ぶ</h2></div><p>スープや汁なしの一杯を、今日の気分で。辛さは<span class="nw">0〜4</span>で調整できます。</p></div>
+    <div class="sp-tabs-pin"><div class="sp-tabs" role="tablist" aria-label="スープの種類">{{SOUP_PIC_TABS}}</div></div>
+    <div class="sp-panel rv" id="soup-panel" role="tabpanel" aria-live="polite">
+      <div class="sp-stage">
+        <span class="sp-big" aria-hidden="true" data-soup-num>01</span>
+        <div class="soup-stage">{{SOUP_IMGS}}</div>
+      </div>
+      <div class="sp-info soup-fade">
+        <p class="sp-kicker">SOUP <span data-soup-num>01</span><span class="sp-of"> / 07</span></p>
+        <h3 data-soup-name>麻辣</h3>
+        <p class="soup-kana" data-soup-kana>マーラー</p>
+        <p class="soup-desc" data-soup-desc></p>
+        <dl class="sp-meta">
+          <div><dt>辛さ</dt><dd><span class="heat" data-heat>{{HEAT}}</span><span data-soup-heatlabel></span></dd></div>
+          <div><dt>ベース</dt><dd data-soup-base></dd></div>
+          <div><dt>こんな方に</dt><dd data-soup-who></dd></div>
+        </dl>
+        <p class="soup-note" data-soup-note></p>
+        <div class="sp-foot"><a class="btn btn-main" href="menu.html">メニュー・食べ方へ</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kodawari scatter" id="kodawari" data-scatter data-wide-scatter aria-labelledby="kd-ttl">
+  <div class="scatter-sticky">
+    <div class="wrap">
+      <div class="sh rv"><div><p class="sh-en">KODAWARI</p><h2 id="kd-ttl" class="disp">好きな具材で、自分だけの一杯。</h2></div><p>炊きたての牛骨スープに、好きな具材を。</p></div>
+      <div class="scatter-stage">
+        <span class="scatter-arc" aria-hidden="true"></span>
+        <div class="scatter-bowl">
+          {{BOWL_FRAMES}}
+        </div>
+        <ul class="ing-list">{{SCATTER}}</ul>
+        <p class="kd-done" aria-hidden="true">あなただけの一杯</p>
+      </div>
+      <p class="ing-more"><b class="ing-more-n">100<i>+</i></b><span>8カテゴリーの食材から、好きなものを好きなだけ。<small>ここに並ぶのは、ほんの一部です（品揃えは店舗により異なります）。</small></span><a class="btn btn-main kd-cta" href="menu.html#zukan">食材図鑑を見る</a></p>
+    </div>
+    <ol class="kd-steps" aria-hidden="true"><li>一杯をのぞく</li><li>具材がひろがる</li><li>100種以上から自由に</li></ol>
+  </div>
+</section>
+
+<section class="kv" aria-labelledby="kv-ttl">
+  <div class="wrap kv-in">
+    <figure class="kv-media rv"><video poster="{{IMG}}clean/bone-soup-poster.jpg" data-src="{{IMG}}clean/bone-soup-video.mp4" muted loop playsinline autoplay aria-label="牛骨スープを炊く様子（ブランド動画）"></video>{{KV_TOGGLE}}</figure>
+    <div class="kv-txt rv" style="--d:1"><p class="sh-en">BEEF BONE SOUP</p><h2 id="kv-ttl" class="disp">牛骨を炊く<br>ところから。</h2><p>使うのは、牛一頭からわずか8本の脚の骨。じっくり炊き出したスープが、定番の麻辣スープを支える味の土台です。好きな具材と辛さを合わせて、あなただけの一杯に。</p></div>
+  </div>
+</section>
+<section class="sec howto" id="howto" aria-labelledby="howto-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">HOW TO</p><h2 id="howto-ttl" class="disp">はじめての方へ：食べ方</h2></div></div>
+    <ol class="steps">
+      <li class="step rv"><div class="step-img"><img src="{{IMG}}photo/step-pick.jpg" alt="食材がならぶショーケース（ブランド動画より）" loading="lazy"><span class="step-n">STEP 1</span></div><h3>食材をえらぶ</h3><p>カゴとトングで、好きな食材を好きなだけ。</p></li>
+      <li class="step rv" style="--d:1"><div class="step-img"><img src="{{IMG}}photo/step-soup.jpg" alt="スープの異なる2つの麻辣燙" loading="lazy"><span class="step-n">STEP 2</span></div><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープと辛さを選びます。具材は100gあたり400円、スープは無料です。</p></li>
+      <li class="step rv" style="--d:2"><div class="step-img"><img src="{{IMG}}ingredients-sauce.jpg" alt="調味料コーナーのイメージ" loading="lazy"><span class="step-n">STEP 3</span></div><h3>薬味コーナーで仕上げ</h3><p>ごま・パクチー・にんにくなど、お好みで味を足して。</p></li>
+    </ol>
+    <p class="price-band rv"><span class="pb-l">お会計は重さで</span><strong>具材 100gあたり <em>400円</em></strong><span class="pb-r">スープは無料</span></p>
+    <div class="gift rv"><img src="{{IMG}}icecream.jpg" alt="" loading="lazy"><div><b>食後はミニソフトをどうぞ</b><p>お食事のあとに、ちいさなデザートをご用意しています（実施店舗は客先確認中）。</p></div></div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-ttl">
+  <div class="story-grid">
+    <div class="story-txt rv">
+      <p class="story-since">SINCE 2008</p>
+      <h2 id="story-ttl" class="disp">2008年の一杯から、<br>日本の街へ。</h2>
+      <p class="story-lead">2008年、中国・ハルビンで生まれた張亮麻辣燙。2016年に海外1号店を東京にひらき、いまは世界6,000店舗以上。日本でも関東から九州まで、街のお店が増えています。</p>
+      <div class="nums">
+        <div class="num"><b><span data-count="6000">6,000</span><small>+</small></b><span>世界の店舗</span></div>
+        <div class="num"><b><span data-count="20">20</span><small>+</small></b><span>国・地域</span></div>
+        <div class="num"><b><span data-count="22">22</span></b><span>日本の店舗</span></div>
+      </div>
+      <p class="tiny">※世界の店舗数・国と地域数はブランドブック（2025年版）記載値。日本の店舗数は本サイト掲載の営業中店舗（デモ用の仮表記・客先確認中）。</p>
+      <a class="btn btn-ghost" href="about.html">張亮について</a>
+    </div>
+    <div class="story-img rv rv-img" style="--d:1"><img src="{{IMG}}brandbook/store-tokyo.jpg" alt="夜の東京の街にある張亮麻辣燙の店舗（ブランドブック掲載写真）" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec stores" id="stores" aria-labelledby="stores-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">SHOP</p><h2 id="stores-ttl" class="disp">店舗情報</h2></div><p>地図のアイコンかエリア名から、お近くのお店を探せます。</p></div>
+    <div class="store-ui">
+      <div class="map-card rv">{{MAP}}</div>
+      <div class="finder rv" style="--d:1">
+        <button type="button" class="geo" data-geo><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>現在地から近いエリアを表示</button>
+        <p class="geo-msg" role="status" data-geo-msg></p>
+        <h3>エリアから探す</h3>
+        <div class="chips" role="group" aria-label="エリアで絞り込み">{{STORE_CHIPS}}</div>
+        <p class="open-now">営業時間は店舗ごとにご確認ください。</p>
+        <ul class="slist" aria-live="polite">
+{{STORE_LIST}}</ul>
+        <p class="tiny">※件数は営業中の店舗です。準備中は「オープン準備中」と表示し、件数に含みません。店名を押すとGoogleマップが開きます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="news" aria-labelledby="news-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">NEWS</p><h2 id="news-ttl" class="disp">お知らせ</h2></div><a class="more" href="#" data-wip>お知らせ一覧</a></div>
+    <div class="news-grid">
+      <ul class="news-list">{{NEWS}}</ul>
+      <div class="side rv" style="--d:1">
+        <a class="line-bnr" id="line" href="{{LINE_URL}}" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span><span><b>LINE友だち追加で<br>会員カード＆クーポン</b><span>来店ポイントもLINEでかんたん。</span></span></a>
+      </div>
+    </div>
+    {{INSTA}}
+    <p class="tiny soc-note">{{NEWS_NOTE}}</p>
+  </div>
+</section>
+
+<section class="sec" id="social" aria-labelledby="social-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">SOCIAL</p><h2 id="social-ttl" class="disp">社会への取り組み</h2></div><p>食べる人、働く人、お店のある街のために。</p></div>
+    <div class="cards3">{{SOCIAL_CARDS}}</div>
+    <p class="tiny soc-note">{{SOCIAL_NOTE}}</p>
+  </div>
+</section>
+
+<section class="fc" id="contact" aria-labelledby="fc-ttl">
+  <img class="rv rv-img" src="{{IMG}}clean/real-franchisee.jpg" alt="" loading="lazy">
+  <div class="fc-card rv">
+    <p class="sh-en">PARTNERSHIP</p>
+    <h2 id="fc-ttl" class="disp">一緒に広げませんか</h2>
+    <p>あたたかい一杯を、あなたの街にも。東京のトレーニングセンターで、開業準備から運営まで伴走します。フランチャイズ加盟について、お気軽にご相談ください。</p>
+    <a class="btn btn-main" href="mailto:franchise@example.com">加盟のご相談</a><p class="fc-note">店舗・商品についてのご質問は<a href="mailto:info@example.com">お客様窓口</a>へ（連絡先はデモ用の仮表記）</p>
+  </div>
+</section>
+</main>
+{{FOOTER}}
+<nav class="spbar is-hidden" aria-label="クイックメニュー">
+  <a href="#" data-wip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>お店を探す</a>
+  <a href="menu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>メニュー</a>
+  <a href="#" data-wip aria-label="LINE"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINE</a>
+</nav>
+{{SCRIPTS}}
+<script>
+(function(){
+  var d=document,AREAS={{AREA_GEO}};
+  var chips=d.querySelectorAll('.chips button'),items=d.querySelectorAll('.slist li'),cur='all';
+  function pick(area){
+    cur=area;
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-area')===area)});
+    items.forEach(function(li){li.hidden=area!=='all'&&li.getAttribute('data-area')!==area});
+  }
+  /* pressing the active area again returns to "all" */
+  chips.forEach(function(c){c.addEventListener('click',function(){var a=c.getAttribute('data-area');pick(a!=='all'&&a===cur?'all':a)})});
+  /* nearest area from current location */
+  var gb=d.querySelector('[data-geo]'),gm=d.querySelector('[data-geo-msg]');
+  if(gb){if(!('geolocation' in navigator)){gb.hidden=true}else gb.addEventListener('click',function(){
+    gm.textContent='現在地を確認しています…';gb.disabled=true;
+    navigator.geolocation.getCurrentPosition(function(p){gb.disabled=false;
+      var la=p.coords.latitude,lo=p.coords.longitude,best=null,bd=1e9;
+      AREAS.forEach(function(a){if(!a.n)return;var dx=(a.lon-lo)*Math.cos(la*Math.PI/180),dy=a.lat-la,dd=Math.sqrt(dx*dx+dy*dy)*111;if(dd<bd){bd=dd;best=a}});
+      if(!best||bd>1500){pick('all');gm.textContent='近くに店舗が見つからなかったため、すべての店舗を表示しています。';return}
+      pick(best.name);gm.textContent='現在地から近い「'+best.name+'」エリアの店舗を表示しています。';
+    },function(){gb.disabled=false;gm.textContent='位置情報を取得できませんでした。下のエリアから選んでください。'},{timeout:8000,maximumAge:600000})})}
+  document.querySelectorAll('.map-pop a[href^="#store-"]').forEach(function(a){a.addEventListener('click',function(e){
+    var c=document.querySelector(a.getAttribute('href'));if(!c)return;
+    e.preventDefault();e.stopPropagation();pick(c.getAttribute('data-area'));
+    d.querySelectorAll('[data-pin].open [data-pop-close]').forEach(function(x){x.click()});
+    c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});c.focus({preventScroll:true});
+  })});
+})();
+</script>
+</body>
+</html>

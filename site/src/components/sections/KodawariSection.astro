@@ -1,0 +1,42 @@
+---
+import type { Ingredient, IngredientCategory, IngredientTranslation, Locale } from '../../data/types';
+import { labelName } from '../../data/select';
+import { messages } from '../../i18n/messages';
+import { sectionIds } from '../../site/routes';
+import BowlScene from './BowlScene.astro';
+import EmptyState from './EmptyState.astro';
+import SampleFlag from './SampleFlag.astro';
+
+interface Props {
+  locale: Locale;
+  items: Array<Ingredient & { translation: IngredientTranslation }>;
+  categories: readonly IngredientCategory[];
+}
+const { locale, items, categories } = Astro.props;
+const t = messages[locale];
+---
+<section id={sectionIds.kodawari} class="section" data-section={sectionIds.kodawari}>
+  <div class="shell">
+    <h2>{t.sections.kodawari}</h2>
+    <BowlScene locale={locale} />
+    {items.length === 0 ? (
+      <EmptyState message={t.empty} />
+    ) : (
+      <ul class="record-list">
+        {items.map((item) => {
+          const category = labelName(categories, item.categoryId, locale);
+          return (
+            <li>
+              <article>
+                <h3>{item.translation.name}</h3>
+                {category && <p>{category}</p>}
+                {item.translation.summary && <p>{item.translation.summary}</p>}
+                {item.approval === 'sample' && <SampleFlag label={t.sampleFlag} />}
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+  </div>
+</section>

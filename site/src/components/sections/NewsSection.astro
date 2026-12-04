@@ -1,0 +1,33 @@
+---
+import { homeNews } from '../../data/select';
+import type { Locale, NewsEntry } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { hrefFor, sectionIds } from '../../site/routes';
+import EmptyState from './EmptyState.astro';
+import NewsCard from './NewsCard.astro';
+
+interface Props {
+  locale: Locale;
+  items: NewsEntry[];
+}
+const { locale, items } = Astro.props;
+const t = messages[locale];
+const visible = homeNews(items);
+---
+<section id={sectionIds.news} class="section" data-section={sectionIds.news}>
+  <div class="shell">
+    <h2>{t.sections.news}</h2>
+    {visible.length === 0 ? (
+      <EmptyState message={t.empty} />
+    ) : (
+      <ul class="record-list">
+        {visible.map((item) => (
+          <li>
+            <NewsCard locale={locale} entry={item} heading="h3" />
+          </li>
+        ))}
+      </ul>
+    )}
+    <p><a href={hrefFor('news', locale)}>{t.newsPage.readAll}</a></p>
+  </div>
+</section>

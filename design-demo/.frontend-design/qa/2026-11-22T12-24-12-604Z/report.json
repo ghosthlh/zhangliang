@@ -1,0 +1,2797 @@
+{
+  "tool": "frontend-design-director/visual-check",
+  "schema_version": 1,
+  "url": "http://127.0.0.1:8092/design-demo/B_shokudo/menu.html",
+  "browser": "chrome via playwright-core (C:\\Users\\a6460\\AppData\\Local\\frontend-design-director\\runtime)",
+  "outDir": "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\.frontend-design\\qa\\2026-11-22T12-24-12-604Z",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "loadError": null,
+      "events": {
+        "console": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": []
+      },
+      "screenshots": {
+        "viewport": "390-viewport.png",
+        "full": "390-full.png"
+      },
+      "overflow": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "hasHorizontalScroll": false,
+        "offenders": []
+      }
+    }
+  ],
+  "states": [],
+  "focus": {
+    "width": 390,
+    "stops": 24,
+    "cycledBackToStart": true,
+    "truncated": false,
+    "steps": [
+      {
+        "selector": "a.hd-logo",
+        "role": "a",
+        "name": "張亮麻辣燙 チョウリョウマーラータン",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 16,
+          "y": 21,
+          "w": 188,
+          "h": 30
+        }
+      },
+      {
+        "selector": "button.burger",
+        "role": "button",
+        "name": "メニューを開く",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 330,
+          "y": 14,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "ホーム",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 62,
+          "y": 251,
+          "w": 37,
+          "h": 22
+        }
+      },
+      {
+        "selector": "button.zk-pill",
+        "role": "button",
+        "name": "すべて",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 16,
+          "y": 3401,
+          "w": 75,
+          "h": 48
+        }
+      },
+      {
+        "selector": "button.zk-pill",
+        "role": "button",
+        "name": "野菜",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 99,
+          "y": 3237,
+          "w": 62,
+          "h": 48
+        }
+      },
+      {
+        "selector": "button.zk-pill",
+        "role": "button",
+        "name": "肉類",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 169,
+          "y": 2810,
+          "w": 62,
+          "h": 48
+        }
+      },
+      {
+        "selector": "button.zk-pill",
+        "role": "button",
+        "name": "海鮮・団子",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 239,
+          "y": 1944,
+          "w": 101,
+          "h": 48
+        }
+      },
+      {
+        "selector": "button.zk-pill",
+        "role": "button",
+        "name": "豆製品",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 16,
+          "y": 1815,
+          "w": 75,
+          "h": 48
+        }
+      },
+      {
+        "selector": "button.zk-pill",
+        "role": "button",
+        "name": "麺・その他",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 99,
+          "y": 1649,
+          "w": 101,
+          "h": 48
+        }
+      },
+      {
+        "selector": "div.al-box.rv",
+        "role": "div",
+        "name": "スープ 小麦 そば 卵 乳 落花生 えび かに 麻辣 - ○ - ○ - - - トマト ○ - - - - - - きのこ - ○ - - - - - トムヤ",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": null,
+        "rect": {
+          "x": 16,
+          "y": 5882,
+          "w": 358,
+          "h": 367
+        }
+      },
+      {
+        "selector": "a#contact.btn.btn-main",
+        "role": "a",
+        "name": "お問い合わせ",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 54,
+          "y": 6733,
+          "w": 174,
+          "h": 54
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "LINE",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 16,
+          "y": 7005,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "Instagram",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 70,
+          "y": 6875,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "TikTok",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 124,
+          "y": 6563,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "X",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 178,
+          "y": 5880,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "小红書",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 232,
+          "y": 4619,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "メニュー・食べ方",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 16,
+          "y": 4502,
+          "w": 116,
+          "h": 34
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "店舗情報",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 158,
+          "y": 4354,
+          "w": 58,
+          "h": 34
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "張亮について",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 242,
+          "y": 3942,
+          "w": 86,
+          "h": 34
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "社会への取り組み",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 16,
+          "y": 3864,
+          "w": 116,
+          "h": 34
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "お知らせ",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 158,
+          "y": 3708,
+          "w": 58,
+          "h": 34
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "お問い合わせ",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 241,
+          "y": 3237,
+          "w": 87,
+          "h": 34
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "プライバシーポリシー",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 16,
+          "y": 2352,
+          "w": 130,
+          "h": 31
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "サイトのご利用について",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 172,
+          "y": 1706,
+          "w": 142,
+          "h": 31
+        }
+      }
+    ],
+    "focusOnHiddenElement": [],
+    "noVisibleStyleChange": [],
+    "unnamedControls": []
+  },
+  "style": {
+    "tokens": 33,
+    "spaceScale": [
+      8,
+      16,
+      24,
+      40,
+      56,
+      72,
+      120
+    ],
+    "colors": [
+      {
+        "selector": ".site-header",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".dd",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".dd",
+        "prop": "box-shadow",
+        "value": "rgba(43, 35, 32, 0.14) 0px 12px 32px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hd-contact",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".gnav",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".btn-main",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".btn-sub",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".sh-en, .sh .sh-en",
+        "prop": "color",
+        "value": "rgb(255, 255, 255) !important",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-card",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-chip",
+        "prop": "box-shadow",
+        "value": "rgba(0, 0, 0, 0.18) 0px 10px 24px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-note",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-note",
+        "prop": "text-shadow",
+        "value": "rgba(0, 0, 0, 0.5) 0px 1px 4px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".quick a",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".quick a",
+        "prop": "box-shadow",
+        "value": "rgba(43, 35, 32, 0.12) 0px 10px 30px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-tab .dot",
+        "prop": "box-shadow",
+        "value": "rgba(255, 255, 255, 0.45) 0px 0px 0px 5px inset",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-card",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".heat-guide span",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".scatter-bowl",
+        "prop": "box-shadow",
+        "value": "0 0 0 10px #fff,0 0 0 12px var(--ink)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ing-ico",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ing-txt",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".step-n",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".price",
+        "prop": "border-left",
+        "value": "2px dashed rgb(233, 201, 142)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".num + .num",
+        "prop": "border-left",
+        "value": "2px dashed rgb(227, 201, 143)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-card",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-card",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-dots",
+        "prop": "fill",
+        "value": "rgb(231, 222, 209)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-bowl::before",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-bowl::before",
+        "prop": "box-shadow",
+        "value": "rgb(255, 255, 255) 0px 6px 0px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-label",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pop",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".finder",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr",
+        "prop": "background",
+        "value": "rgb(6, 199, 85)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr .ic",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr .ic",
+        "prop": "color",
+        "value": "rgb(6, 199, 85)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".fc-card",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".sns a",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".sns a:hover",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-bottom",
+        "prop": "border-top",
+        "value": "1px solid rgb(226, 217, 204)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".spbar",
+        "prop": "box-shadow",
+        "value": "rgba(0, 0, 0, 0.25) 0px 10px 30px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".spbar a",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ph-card",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".decl .big span",
+        "prop": "background",
+        "value": "linear-gradient(transparent 62%, rgb(255, 217, 138) 62%)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".value .ic",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tl li",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nums4",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nums4 .num + .num",
+        "prop": "border-left",
+        "value": "2px dashed rgb(227, 201, 143)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".price",
+        "prop": "border-top",
+        "value": "2px dashed rgb(233, 201, 142)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nums4 .num:nth-child(n+3)",
+        "prop": "border-top",
+        "value": "2px dashed rgb(227, 201, 143)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ing",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".kv-media video",
+        "prop": "background",
+        "value": "rgb(32, 20, 14)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".kv-media video",
+        "prop": "box-shadow",
+        "value": "rgba(43, 39, 35, 0.5) 0px 24px 50px -24px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-row",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-kotsu",
+        "prop": "color",
+        "value": "rgb(138, 91, 50)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-kotsu",
+        "prop": "background",
+        "value": "rgb(246, 233, 216)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mild",
+        "prop": "border-top",
+        "value": "1px dashed rgba(0, 0, 0, 0.14)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-pill",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-ico",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".al-box",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".al-table th, .al-table td",
+        "prop": "border-bottom",
+        "value": "1px dashed rgba(0, 0, 0, 0.14)",
+        "sheet": "inline <style>"
+      }
+    ],
+    "fontSizes": [
+      {
+        "selector": ".lang",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "font-size",
+        "value": "17px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".lang",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ing-txt b",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ing-txt small",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pop small",
+        "prop": "font-size",
+        "value": "11px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pop-x",
+        "prop": "font-size",
+        "value": "20px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": "body",
+        "prop": "font-size",
+        "value": "16px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "font-size",
+        "value": "14.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nav-en",
+        "prop": "font-size",
+        "value": "10px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".dd a",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hd-contact",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nav-en",
+        "prop": "font-size",
+        "value": "11px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".btn",
+        "prop": "font-size",
+        "value": "15.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".sh-en, .sh .sh-en",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-card .kana",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-card p",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-chip",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-chip small",
+        "prop": "font-size",
+        "value": "11px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-note",
+        "prop": "font-size",
+        "value": "11px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".quick a",
+        "prop": "font-size",
+        "value": "17px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".quick small",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "font-size",
+        "value": "13.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-badge",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-no",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-info h3",
+        "prop": "font-size",
+        "value": "clamp(30px, 3.2vw, 44px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-kana",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-meta dt",
+        "prop": "font-size",
+        "value": "11.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-meta dd",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-note",
+        "prop": "font-size",
+        "value": "11.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".heat-guide",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".step-n",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".step p",
+        "prop": "font-size",
+        "value": "14.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".gift b",
+        "prop": "font-size",
+        "value": "18px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".gift p",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".price",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".price b",
+        "prop": "font-size",
+        "value": "22px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".num b",
+        "prop": "font-size",
+        "value": "clamp(34px, 3.6vw, 50px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".num > span",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tiny",
+        "prop": "font-size",
+        "value": "11.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-no",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-ttl",
+        "prop": "font-size",
+        "value": "22px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-txt",
+        "prop": "font-size",
+        "value": "14.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-more",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-label",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-label b",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".finder h3",
+        "prop": "font-size",
+        "value": "20px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".chips a",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".slist li",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".slist span",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nc-meta",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr b",
+        "prop": "font-size",
+        "value": "19px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr span",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".fc-card h2",
+        "prop": "font-size",
+        "value": "clamp(24px, 2.8vw, 34px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".fc-card p",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-nav ul",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-legal",
+        "prop": "font-size",
+        "value": "12.5px !important",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-bottom",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-demo",
+        "prop": "font-size",
+        "value": "11px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".spbar a",
+        "prop": "font-size",
+        "value": "11px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ph-card h1",
+        "prop": "font-size",
+        "value": "clamp(28px, 4vw, 48px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".crumb",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".decl .big",
+        "prop": "font-size",
+        "value": "clamp(28px, 3.6vw, 48px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".value h3",
+        "prop": "font-size",
+        "value": "20px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".value p",
+        "prop": "font-size",
+        "value": "14.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tl .yr",
+        "prop": "font-size",
+        "value": "clamp(28px, 2.6vw, 38px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tl h3",
+        "prop": "font-size",
+        "value": "18px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tl p",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".co-table th, .co-table td",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".quick a",
+        "prop": "font-size",
+        "value": "13.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-chip",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero h1",
+        "prop": "font-size",
+        "value": "clamp(30px, 8.6vw, 40px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-card p",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".num b",
+        "prop": "font-size",
+        "value": "30px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".kv-txt h2",
+        "prop": "font-size",
+        "value": "clamp(26px, 3vw, 38px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-name",
+        "prop": "font-size",
+        "value": "23px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-kana",
+        "prop": "font-size",
+        "value": "11.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-badge",
+        "prop": "font-size",
+        "value": "11.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-kotsu",
+        "prop": "font-size",
+        "value": "11.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-desc",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-m",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".heat-box h3",
+        "prop": "font-size",
+        "value": "18px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hs-row",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mild",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-pill",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-group h3",
+        "prop": "font-size",
+        "value": "16px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-card b",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-card small",
+        "prop": "font-size",
+        "value": "11.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-dot",
+        "prop": "font-size",
+        "value": "18px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".al-table",
+        "prop": "font-size",
+        "value": "13.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".al-table thead th",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      }
+    ],
+    "spacing": [
+      {
+        "selector": ".gnav",
+        "prop": "gap",
+        "value": "28px",
+        "sheet": "inline <style>",
+        "off": [
+          28
+        ]
+      },
+      {
+        "selector": ".gnav-list",
+        "prop": "gap",
+        "value": "4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "padding",
+        "value": "10px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          10,
+          12
+        ]
+      },
+      {
+        "selector": ".dd",
+        "prop": "padding",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".dd a",
+        "prop": "padding",
+        "value": "9px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          9,
+          14
+        ]
+      },
+      {
+        "selector": ".lang a",
+        "prop": "padding",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".gnav",
+        "prop": "padding",
+        "value": "12px 20px 40px",
+        "sheet": "inline <style>",
+        "off": [
+          12,
+          20
+        ]
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "padding",
+        "value": "18px 4px",
+        "sheet": "inline <style>",
+        "off": [
+          18,
+          4
+        ]
+      },
+      {
+        "selector": ".dd",
+        "prop": "padding",
+        "value": "0px 0px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".has-dd.open .dd",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".hd-sub",
+        "prop": "gap",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".soup-tabs",
+        "prop": "padding",
+        "value": "4px 2px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          10
+        ]
+      },
+      {
+        "selector": ".heat",
+        "prop": "gap",
+        "value": "5px",
+        "sheet": "inline <style>",
+        "off": [
+          5
+        ]
+      },
+      {
+        "selector": ".ing",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".ing-list",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".ing-list",
+        "prop": "margin-top",
+        "value": "28px",
+        "sheet": "inline <style>",
+        "off": [
+          28
+        ]
+      },
+      {
+        "selector": ".ing",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".map-pin",
+        "prop": "margin",
+        "value": "-22px 0px 0px -22px",
+        "sheet": "inline <style>",
+        "off": [
+          22,
+          22
+        ]
+      },
+      {
+        "selector": ".map-pop ul a",
+        "prop": "padding",
+        "value": "8px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".map-pop-ttl",
+        "prop": "padding",
+        "value": "4px 10px 6px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          10,
+          6
+        ]
+      },
+      {
+        "selector": ".map-pop",
+        "prop": "padding",
+        "value": "14px 16px calc(20px + env(safe-area-inset-bottom)) !important",
+        "sheet": "inline <style>",
+        "off": [
+          14,
+          20
+        ]
+      },
+      {
+        "selector": ".map-pop ul a",
+        "prop": "padding",
+        "value": "14px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          14,
+          10
+        ]
+      },
+      {
+        "selector": ".scatter-sticky",
+        "prop": "padding",
+        "value": "80px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          80
+        ]
+      },
+      {
+        "selector": ".hd-in",
+        "prop": "padding",
+        "value": "10px var(--gutter)",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "padding",
+        "value": "8px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".hd-contact",
+        "prop": "padding",
+        "value": "11px 20px",
+        "sheet": "inline <style>",
+        "off": [
+          11,
+          20
+        ]
+      },
+      {
+        "selector": ".btn",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".btn",
+        "prop": "padding",
+        "value": "0px 30px",
+        "sheet": "inline <style>",
+        "off": [
+          30
+        ]
+      },
+      {
+        "selector": ".sh-en, .sh .sh-en",
+        "prop": "padding",
+        "value": "2px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".sh-en, .sh .sh-en",
+        "prop": "margin-bottom",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".hero-card",
+        "prop": "padding",
+        "value": "clamp(24px, 3.4vw, 44px)",
+        "sheet": "inline <style>",
+        "off": [
+          44
+        ]
+      },
+      {
+        "selector": ".hero h1",
+        "prop": "margin",
+        "value": "6px 0px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          6,
+          14
+        ]
+      },
+      {
+        "selector": ".quick",
+        "prop": "gap",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".quick",
+        "prop": "margin",
+        "value": "-44px auto 0px",
+        "sheet": "inline <style>",
+        "off": [
+          44
+        ]
+      },
+      {
+        "selector": ".quick a",
+        "prop": "padding",
+        "value": "18px 22px",
+        "sheet": "inline <style>",
+        "off": [
+          18,
+          22
+        ]
+      },
+      {
+        "selector": ".soup-tabs",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".soup-tabs",
+        "prop": "margin-bottom",
+        "value": "22px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "padding",
+        "value": "14px 6px",
+        "sheet": "inline <style>",
+        "off": [
+          14,
+          6
+        ]
+      },
+      {
+        "selector": ".soup-info",
+        "prop": "padding",
+        "value": "clamp(28px, 4vw, 52px)",
+        "sheet": "inline <style>",
+        "off": [
+          28,
+          52
+        ]
+      },
+      {
+        "selector": ".soup-top",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".soup-top",
+        "prop": "margin-bottom",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".soup-badge",
+        "prop": "padding",
+        "value": "3px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          3,
+          12
+        ]
+      },
+      {
+        "selector": ".soup-desc",
+        "prop": "margin",
+        "value": "16px 0px 22px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".soup-meta",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".soup-meta > div",
+        "prop": "padding",
+        "value": "12px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          12,
+          14
+        ]
+      },
+      {
+        "selector": ".soup-meta dd",
+        "prop": "margin-top",
+        "value": "4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".soup-meta .heat",
+        "prop": "margin",
+        "value": "6px 0px 2px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".soup-note",
+        "prop": "margin-top",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".heat-guide span",
+        "prop": "padding",
+        "value": "4px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          10
+        ]
+      },
+      {
+        "selector": ".kodawari .sh",
+        "prop": "margin-bottom",
+        "value": "28px",
+        "sheet": "inline <style>",
+        "off": [
+          28
+        ]
+      },
+      {
+        "selector": ".scatter-stage",
+        "prop": "margin-top",
+        "value": "64px",
+        "sheet": "inline <style>",
+        "off": [
+          64
+        ]
+      },
+      {
+        "selector": ".ing-ico",
+        "prop": "padding",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".ing-txt",
+        "prop": "padding",
+        "value": "6px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          6,
+          12
+        ]
+      },
+      {
+        "selector": ".steps",
+        "prop": "gap",
+        "value": "36px",
+        "sheet": "inline <style>",
+        "off": [
+          36
+        ]
+      },
+      {
+        "selector": ".step-n",
+        "prop": "padding",
+        "value": "4px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          14
+        ]
+      },
+      {
+        "selector": ".step h3",
+        "prop": "margin",
+        "value": "16px 0px 4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".gift",
+        "prop": "gap",
+        "value": "22px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".gift",
+        "prop": "padding",
+        "value": "20px 28px",
+        "sheet": "inline <style>",
+        "off": [
+          20,
+          28
+        ]
+      },
+      {
+        "selector": ".price",
+        "prop": "padding-left",
+        "value": "22px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".story-grid",
+        "prop": "gap",
+        "value": "clamp(30px, 5vw, 70px)",
+        "sheet": "inline <style>",
+        "off": [
+          30,
+          70
+        ]
+      },
+      {
+        "selector": ".nums",
+        "prop": "margin",
+        "value": "28px 0px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          28,
+          10
+        ]
+      },
+      {
+        "selector": ".num",
+        "prop": "padding",
+        "value": "18px 8px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".cards3",
+        "prop": "gap",
+        "value": "20px",
+        "sheet": "inline <style>",
+        "off": [
+          20
+        ]
+      },
+      {
+        "selector": ".s-body",
+        "prop": "padding",
+        "value": "22px 24px 26px",
+        "sheet": "inline <style>",
+        "off": [
+          22,
+          26
+        ]
+      },
+      {
+        "selector": ".s-body",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".map-card",
+        "prop": "padding",
+        "value": "clamp(18px, 3vw, 40px)",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".map-pin-label",
+        "prop": "padding",
+        "value": "2px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".map-pin-label b",
+        "prop": "margin-left",
+        "value": "3px",
+        "sheet": "inline <style>",
+        "off": [
+          3
+        ]
+      },
+      {
+        "selector": ".finder",
+        "prop": "padding",
+        "value": "28px",
+        "sheet": "inline <style>",
+        "off": [
+          28
+        ]
+      },
+      {
+        "selector": ".chips a",
+        "prop": "padding",
+        "value": "0px 18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".chips b",
+        "prop": "margin-left",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".slist",
+        "prop": "padding-top",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".slist li",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".slist li",
+        "prop": "padding",
+        "value": "9px 2px",
+        "sheet": "inline <style>",
+        "off": [
+          9
+        ]
+      },
+      {
+        "selector": ".news-grid",
+        "prop": "gap",
+        "value": "28px",
+        "sheet": "inline <style>",
+        "off": [
+          28
+        ]
+      },
+      {
+        "selector": ".news-card",
+        "prop": "column-gap",
+        "value": "20px",
+        "sheet": "inline <style>",
+        "off": [
+          20
+        ]
+      },
+      {
+        "selector": ".news-card",
+        "prop": "padding",
+        "value": "18px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".nc-meta",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".line-bnr",
+        "prop": "gap",
+        "value": "18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".line-bnr",
+        "prop": "padding",
+        "value": "22px 26px",
+        "sheet": "inline <style>",
+        "off": [
+          22,
+          26
+        ]
+      },
+      {
+        "selector": ".fc-card",
+        "prop": "padding",
+        "value": "clamp(26px, 4vw, 44px)",
+        "sheet": "inline <style>",
+        "off": [
+          26,
+          44
+        ]
+      },
+      {
+        "selector": ".fc-card",
+        "prop": "margin",
+        "value": "clamp(16px, 4vw, 48px)",
+        "sheet": "inline <style>",
+        "off": [
+          48
+        ]
+      },
+      {
+        "selector": ".fc-card h2",
+        "prop": "margin",
+        "value": "6px 0px 8px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".fc-card p",
+        "prop": "margin-bottom",
+        "value": "20px",
+        "sheet": "inline <style>",
+        "off": [
+          20
+        ]
+      },
+      {
+        "selector": ".ft-catch",
+        "prop": "margin",
+        "value": "12px 0px 16px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".sns",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".ft-nav ul",
+        "prop": "gap",
+        "value": "6px 26px",
+        "sheet": "inline <style>",
+        "off": [
+          6,
+          26
+        ]
+      },
+      {
+        "selector": ".ft-nav a",
+        "prop": "padding",
+        "value": "4px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".ft-legal",
+        "prop": "margin-top",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".ft-bottom",
+        "prop": "margin-top",
+        "value": "36px",
+        "sheet": "inline <style>",
+        "off": [
+          36
+        ]
+      },
+      {
+        "selector": ".ft-bottom",
+        "prop": "padding-top",
+        "value": "18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".spbar",
+        "prop": "padding",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".spbar a",
+        "prop": "padding",
+        "value": "6px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": "body",
+        "prop": "padding-bottom",
+        "value": "84px",
+        "sheet": "inline <style>",
+        "off": [
+          84
+        ]
+      },
+      {
+        "selector": ".ph-card",
+        "prop": "padding",
+        "value": "20px 30px",
+        "sheet": "inline <style>",
+        "off": [
+          20,
+          30
+        ]
+      },
+      {
+        "selector": ".crumb",
+        "prop": "margin-top",
+        "value": "4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".decl",
+        "prop": "gap",
+        "value": "clamp(30px, 5vw, 70px)",
+        "sheet": "inline <style>",
+        "off": [
+          30,
+          70
+        ]
+      },
+      {
+        "selector": ".value",
+        "prop": "padding",
+        "value": "26px",
+        "sheet": "inline <style>",
+        "off": [
+          26
+        ]
+      },
+      {
+        "selector": ".value .ic",
+        "prop": "margin-bottom",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".tl li",
+        "prop": "padding",
+        "value": "28px 24px",
+        "sheet": "inline <style>",
+        "off": [
+          28
+        ]
+      },
+      {
+        "selector": ".tl h3",
+        "prop": "margin",
+        "value": "8px 0px 4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".nums4 .num",
+        "prop": "padding",
+        "value": "34px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          34,
+          10
+        ]
+      },
+      {
+        "selector": ".co-table th, .co-table td",
+        "prop": "padding",
+        "value": "20px 16px",
+        "sheet": "inline <style>",
+        "off": [
+          20
+        ]
+      },
+      {
+        "selector": ".quick",
+        "prop": "margin-top",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".quick a",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".quick a",
+        "prop": "padding",
+        "value": "14px 6px",
+        "sheet": "inline <style>",
+        "off": [
+          14,
+          6
+        ]
+      },
+      {
+        "selector": ".steps",
+        "prop": "gap",
+        "value": "18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".step",
+        "prop": "column-gap",
+        "value": "18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".price",
+        "prop": "padding-top",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".soup-tabs",
+        "prop": "margin",
+        "value": "0 calc(var(--gutter)*-1) 18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".soup-tabs",
+        "prop": "padding",
+        "value": "4px var(--gutter) 10px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          10
+        ]
+      },
+      {
+        "selector": ".ing",
+        "prop": "padding",
+        "value": "14px 8px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".hero-card",
+        "prop": "padding",
+        "value": "22px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".sh",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".fc",
+        "prop": "margin-left",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".fc",
+        "prop": "margin-right",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".kv-in",
+        "prop": "gap",
+        "value": "clamp(28px, 5vw, 56px)",
+        "sheet": "inline <style>",
+        "off": [
+          28
+        ]
+      },
+      {
+        "selector": ".kv-txt p",
+        "prop": "margin-top",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".mr-list",
+        "prop": "gap",
+        "value": "18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".mr-row",
+        "prop": "padding",
+        "value": "16px 16px 18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".mr-top",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".mr-badge",
+        "prop": "padding",
+        "value": "3px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          3,
+          12
+        ]
+      },
+      {
+        "selector": ".mr-kotsu",
+        "prop": "padding",
+        "value": "3px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          3,
+          12
+        ]
+      },
+      {
+        "selector": ".mr-desc",
+        "prop": "margin-top",
+        "value": "4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".mr-meta",
+        "prop": "gap",
+        "value": "6px 22px",
+        "sheet": "inline <style>",
+        "off": [
+          6,
+          22
+        ]
+      },
+      {
+        "selector": ".heat-box",
+        "prop": "padding",
+        "value": "26px 28px",
+        "sheet": "inline <style>",
+        "off": [
+          26,
+          28
+        ]
+      },
+      {
+        "selector": ".heat-box",
+        "prop": "margin",
+        "value": "22px auto 0px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".heat-box h3",
+        "prop": "margin-bottom",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".hs",
+        "prop": "gap",
+        "value": "12px 40px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".hs-row",
+        "prop": "gap",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".hs-dots",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".mild",
+        "prop": "margin-top",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".mild",
+        "prop": "padding-top",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".zk-filter",
+        "prop": "margin-bottom",
+        "value": "26px",
+        "sheet": "inline <style>",
+        "off": [
+          26
+        ]
+      },
+      {
+        "selector": ".zk-pill",
+        "prop": "padding",
+        "value": "12px 18px",
+        "sheet": "inline <style>",
+        "off": [
+          12,
+          18
+        ]
+      },
+      {
+        "selector": ".zk-group",
+        "prop": "margin-bottom",
+        "value": "30px",
+        "sheet": "inline <style>",
+        "off": [
+          30
+        ]
+      },
+      {
+        "selector": ".zk-group h3",
+        "prop": "margin-bottom",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".zk-grid",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".zk-card",
+        "prop": "padding",
+        "value": "16px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".zk-card small",
+        "prop": "margin-top",
+        "value": "4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".al-box",
+        "prop": "padding",
+        "value": "10px 22px",
+        "sheet": "inline <style>",
+        "off": [
+          10,
+          22
+        ]
+      },
+      {
+        "selector": ".al-table th, .al-table td",
+        "prop": "padding",
+        "value": "12px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          12,
+          10
+        ]
+      },
+      {
+        "selector": ".mr-row",
+        "prop": "padding",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      }
+    ],
+    "svgColors": [
+      "path fill=\"#E9F2D8\"",
+      "path fill=\"#7FB069\"",
+      "path fill=\"#A6CD86\"",
+      "circle fill=\"#F3E6D0\"",
+      "circle fill=\"#fff\"",
+      "circle stroke=\"#C9AE86\"",
+      "g fill=\"#fff\"",
+      "g stroke=\"#C9AE86\"",
+      "path fill=\"#C98F5C\"",
+      "path fill=\"#F6EBDD\"",
+      "circle fill=\"#E8C29C\"",
+      "path fill=\"#F2A08F\"",
+      "path stroke=\"#FCE3DA\"",
+      "path fill=\"#EF6B4F\"",
+      "path stroke=\"#EF6B4F\"",
+      "circle fill=\"#B9774F\"",
+      "circle fill=\"#CF9470\"",
+      "g fill=\"#8E5536\"",
+      "path fill=\"#F4D9A6\"",
+      "path stroke=\"#E2BB72\"",
+      "path stroke=\"#E7DCCB\""
+    ],
+    "counts": {
+      "radius": 21,
+      "shadow": 19,
+      "lineHeight": 10,
+      "letterSpacing": 8,
+      "duration": 19
+    },
+    "skipped": [
+      "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap (cross-origin, not readable)"
+    ]
+  },
+  "typeSteps": [
+    {
+      "width": 390,
+      "steps": [
+        {
+          "size": 7.6,
+          "elements": 1
+        },
+        {
+          "size": 10.4,
+          "elements": 21
+        },
+        {
+          "size": 11,
+          "elements": 1
+        },
+        {
+          "size": 11.5,
+          "elements": 34
+        },
+        {
+          "size": 12,
+          "elements": 13
+        },
+        {
+          "size": 12.5,
+          "elements": 23
+        },
+        {
+          "size": 13,
+          "elements": 29
+        },
+        {
+          "size": 13.5,
+          "elements": 48
+        },
+        {
+          "size": 14,
+          "elements": 36
+        },
+        {
+          "size": 14.5,
+          "elements": 3
+        },
+        {
+          "size": 15,
+          "elements": 2
+        },
+        {
+          "size": 15.5,
+          "elements": 1
+        },
+        {
+          "size": 16,
+          "elements": 11
+        },
+        {
+          "size": 18,
+          "elements": 22
+        },
+        {
+          "size": 22,
+          "elements": 1
+        },
+        {
+          "size": 23,
+          "elements": 7
+        },
+        {
+          "size": 24,
+          "elements": 1
+        },
+        {
+          "size": 28,
+          "elements": 5
+        }
+      ]
+    }
+  ],
+  "images": {
+    "count": 15,
+    "missingAlt": [],
+    "broken": [],
+    "remote": [],
+    "oversized": [],
+    "upscaled": [],
+    "repeated": [],
+    "interfaceCut": [],
+    "distorted": [],
+    "heavyCrop": [
+      "http://127.0.0.1:8092/design-demo/assets/img/official/real-handbowl.jpg (39% of the picture cut off or squashed: 1400×1400 in a 358×220 box, object-fit cover)"
+    ],
+    "heavy": [],
+    "uncredited": [],
+    "noPurpose": [],
+    "placeholders": [],
+    "generated": 0,
+    "credited": 0
+  },
+  "findings": [
+    "check: 61 colour value(s) written outside tokens; define a named token for each role",
+    "check: 91 font size(s) written outside tokens; use the type scale or add a named step",
+    "check: 145 spacing value(s) off the project's own scale (8, 16, 24, 40, 56, 72, 120px)",
+    "check: 21 distinct radius values; review whether each has a role",
+    "check: 19 distinct shadow values; review whether each has a role",
+    "check: 10 distinct lineHeight values; review whether each has a role",
+    "check: 8 distinct letterSpacing values; review whether each has a role",
+    "check: 19 distinct duration values; review whether each has a role",
+    "check: 21 SVG fill/stroke colour(s) written inline; prefer currentColor or tokens for icons",
+    "check: 18 rendered font sizes at 390px; review the type scale",
+    "check: 1 picture(s) lose over a third to a cover crop; make sure what remains is the subject. If it is an interface, mark it \"interface\": true in credits.json"
+  ]
+}

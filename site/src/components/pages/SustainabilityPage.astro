@@ -1,0 +1,34 @@
+---
+import type { Locale } from '../../data/types';
+import { getPublishedContent } from '../../data/content';
+import { messages } from '../../i18n/messages';
+import { siteModeFromAstro } from '../../site/mode';
+import { hrefForIdentity } from '../../site/routes';
+import Breadcrumbs from '../site/Breadcrumbs.astro';
+import PageToc from '../site/PageToc.astro';
+import ResponsibilityBlocks from '../sections/ResponsibilityBlocks.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const content = await getPublishedContent(locale);
+const t = messages[locale];
+const toc = content.responsibility.map((item) => ({ href: `#${item.id}`, label: item.title }));
+const newsHref = hrefForIdentity({ kind: 'news-category', category: 'responsibility' }, locale, siteModeFromAstro());
+---
+<div class="page-intro">
+  <div class="shell">
+    <Breadcrumbs locale={locale} pageKey="sustainability" />
+    <h1>{t.headings.sustainability}</h1>
+    <PageToc label={t.tocLabel} items={toc} />
+  </div>
+</div>
+<ResponsibilityBlocks locale={locale} items={content.responsibility} variant="detail" />
+{newsHref && (
+  <section class="section" data-section="responsibility-news">
+    <div class="shell">
+      <p><a href={newsHref}>{t.newsPage.responsibilityLink}</a></p>
+    </div>
+  </section>
+)}

@@ -1,0 +1,25 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { hrefFor, type UtilityPageKey } from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+  pageKey: Extract<UtilityPageKey, 'privacy' | 'terms'>;
+}
+const { locale, pageKey } = Astro.props;
+const t = messages[locale];
+const pending = pageKey === 'privacy' ? t.policy.pendingPrivacy : t.policy.pendingTerms;
+---
+<div class="page-intro">
+  <div class="shell">
+    <nav class="breadcrumbs" aria-label={t.breadcrumbLabel}>
+      <ol>
+        <li><a href={hrefFor('home', locale)}>{t.nav.home}</a></li>
+        <li aria-current="page">{t.headings[pageKey]}</li>
+      </ol>
+    </nav>
+    <h1>{t.headings[pageKey]}</h1>
+    <p class="status-note">{pending}</p>
+  </div>
+</div>

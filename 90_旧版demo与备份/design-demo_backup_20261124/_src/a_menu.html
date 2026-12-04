@@ -1,0 +1,89 @@
+<body>
+{{HEADER}}
+<main>
+<section class="ph" aria-labelledby="ph-ttl">
+  <div class="wrap ph-grid">
+    <div class="rv"><span class="sticker">MENU</span><h1 id="ph-ttl">メニュー・食べ方</h1><nav class="crumb" aria-label="パンくず"><a href="index.html">ホーム</a><span aria-hidden="true">›</span><span aria-current="page">メニュー・食べ方</span></nav></div>
+    <div class="ph-pic rv" style="--d:1"><img src="{{IMG}}official/real-handbowl.jpg" alt="具だくさんの麻辣燙（イメージ）"></div>
+  </div>
+</section>
+
+<section class="sec menu-soup" id="menu-soup" aria-labelledby="ms-ttl">
+  <div class="wrap">
+    <div class="sh rv"><p class="sh-en">SOUP</p><h2 id="ms-ttl" class="disp">スープと辛さ</h2><p>6種類のスープと季節限定。辛さは0〜4で調整できます。</p></div>
+    <ul class="mr-list">{{SOUP_MENU_ROWS}}</ul>
+    <div class="heat-box rv">
+      <h3>辛さの目安</h3>
+      <ol class="hs">{{HEAT_SCALE}}</ol>
+      <p class="mild">{{MILD_COMBO}}</p>
+    </div>
+    
+  </div>
+</section>
+
+<section class="sec zukan" id="zukan" aria-labelledby="zk-ttl">
+  <div class="wrap">
+    <div class="sh rv"><p class="sh-en">INGREDIENTS</p><h2 id="zk-ttl" class="disp">食材図鑑</h2></div>
+    <div class="zk-filter rv" role="group" aria-label="食材のカテゴリで絞り込み">
+      <button type="button" class="zk-pill" data-zk="all" aria-pressed="true">すべて</button>
+      <button type="button" class="zk-pill" data-zk="野菜" aria-pressed="false">野菜</button>
+      <button type="button" class="zk-pill" data-zk="肉類" aria-pressed="false">肉類</button>
+      <button type="button" class="zk-pill" data-zk="海鮮・団子" aria-pressed="false">海鮮・団子</button>
+      <button type="button" class="zk-pill" data-zk="豆製品" aria-pressed="false">豆製品</button>
+      <button type="button" class="zk-pill" data-zk="麺・その他" aria-pressed="false">麺・その他</button>
+    </div>
+    {{ZUKAN}}
+    
+  </div>
+</section>
+
+<section class="sec howto" id="howto" aria-labelledby="howto-ttl">
+  <div class="wrap">
+    <div class="sh rv"><p class="sh-en">HOW TO ORDER</p><h2 id="howto-ttl" class="disp">はじめての方へ：食べ方</h2></div>
+    <ol class="steps">
+      <li class="step rv"><div class="step-img"><img src="{{IMG}}ingredients-market.jpg" alt="食材の棚（イメージ）" loading="lazy"></div><span class="step-n">1</span><h3>食材をえらぶ</h3><p>カゴとトングで、好きなものを好きなだけ。</p></li>
+      <li class="step rv" style="--d:1"><div class="step-img"><img src="{{IMG}}official/real-kitchen.jpg" alt="店内で調理する様子（公式写真・仮）" loading="lazy"></div><span class="step-n">2</span><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープと辛さを選びます。</p></li>
+      <li class="step rv" style="--d:2"><div class="step-img"><img src="{{IMG}}ingredients-sauce.jpg" alt="調味料コーナーのイメージ" loading="lazy"></div><span class="step-n">3</span><h3>小料台で仕上げ</h3><p>ごま・パクチー・にんにくなど、自由に味を足して。</p></li>
+    </ol>
+    <div class="gift rv"><img src="{{IMG}}icecream.jpg" alt="" loading="lazy"><p><b>食後はミニソフトをどうぞ。</b>お食事のあとに、ちいさなデザートをご用意しています。</p></div>
+    <p class="price-note">価格の目安：100gあたり〇〇円（税込）〜／一人前の目安〇〇〇円前後　※計価ルールは確認中</p>
+  </div>
+</section>
+
+<section class="sec allergy" id="allergy" aria-labelledby="al-ttl">
+  <div class="wrap">
+    <div class="sh rv"><p class="sh-en">ALLERGY</p><h2 id="al-ttl" class="disp">アレルギー情報</h2><p>主な特定原材料（7品目）の一覧。</p></div>
+    <div class="al-box rv"><table class="al-table">
+      <thead><tr><th scope="col">スープ</th><th scope="col">小麦</th><th scope="col">そば</th><th scope="col">卵</th><th scope="col">乳</th><th scope="col">落花生</th><th scope="col">えび</th><th scope="col">かに</th></tr></thead>
+      <tbody>{{ALLERGEN}}</tbody>
+    </table></div>
+    <p class="tiny">※原材料の詳細は確認中（デモ表記）。最終確認は店舗スタッフまで。</p>
+  </div>
+</section>
+
+<section class="fc" id="franchise" aria-labelledby="fc-ttl">
+  <div class="wrap">
+    <div class="fc-box rv">
+      <div class="fc-img"><img src="{{IMG}}official/real-franchisee.jpg" alt="笑顔のスタッフ（イメージ）" loading="lazy"></div>
+      <div><p class="sh-en" style="justify-content:flex-start">PARTNERSHIP</p><h2 id="fc-ttl" class="disp">一緒に広げませんか</h2><p>あたたかい一杯を、あなたの街にも。フランチャイズ加盟について、お気軽にご相談ください。</p></div>
+      <a class="btn btn-main" href="#contact" id="contact">お問い合わせ</a>
+    </div>
+  </div>
+</section>
+</main>
+{{FOOTER}}
+{{SCRIPTS}}
+<script>
+(function(){
+  var pills=document.querySelectorAll('.zk-pill');
+  pills.forEach(function(p){p.addEventListener('click',function(){
+    pills.forEach(function(x){x.setAttribute('aria-pressed',x===p)});
+    var cat=p.getAttribute('data-zk');
+    document.querySelectorAll('.zk-group').forEach(function(g){
+      g.hidden=(cat!=='all'&&g.getAttribute('data-cat')!==cat);
+    });
+  })});
+})();
+</script>
+</body>
+</html>

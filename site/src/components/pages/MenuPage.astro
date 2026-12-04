@@ -1,0 +1,36 @@
+---
+import type { Locale } from '../../data/types';
+import { getPublishedContent } from '../../data/content';
+import { messages } from '../../i18n/messages';
+import { sectionIds } from '../../site/routes';
+import Breadcrumbs from '../site/Breadcrumbs.astro';
+import PageToc from '../site/PageToc.astro';
+import AllergySection from '../sections/AllergySection.astro';
+import HowtoSection from '../sections/HowtoSection.astro';
+import SoupSection from '../sections/SoupSection.astro';
+import ZukanSection from '../sections/ZukanSection.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const content = await getPublishedContent(locale);
+const t = messages[locale];
+const toc = [
+  { href: `#${sectionIds.menuSoup}`, label: t.sections.menuSoup },
+  { href: `#${sectionIds.zukan}`, label: t.sections.zukan },
+  { href: `#${sectionIds.howto}`, label: t.sections.howto },
+  { href: `#${sectionIds.allergy}`, label: t.sections.allergy },
+];
+---
+<div class="page-intro">
+  <div class="shell">
+    <Breadcrumbs locale={locale} pageKey="menu" />
+    <h1>{t.headings.menu}</h1>
+    <PageToc label={t.tocLabel} items={toc} />
+  </div>
+</div>
+<SoupSection locale={locale} id={sectionIds.menuSoup} title={t.sections.menuSoup} items={content.broths} linked={false} />
+<ZukanSection locale={locale} items={content.ingredients} categories={content.categories} />
+<HowtoSection locale={locale} variant="full" />
+<AllergySection locale={locale} />

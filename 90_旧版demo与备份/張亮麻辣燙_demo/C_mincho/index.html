@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>張亮麻辣燙 チョウリョウマーラータン｜自分だけの一杯を、あたたかく。</title>
+<meta name="description" content="張亮麻辣燙（チョウリョウマーラータン）日本公式サイト デザインデモ（余白と明朝）">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+.sr,.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--focus,#E8481C);outline-offset:3px;border-radius:4px}
+/* header mechanics */
+.site-header{position:sticky;top:0;z-index:50;transition:background-color .3s,box-shadow .3s,padding .3s}
+.hd-in{display:flex;align-items:center;gap:24px}
+.hd-logo{flex:none;display:block}
+.hd-logo .logo{height:30px;width:auto}
+.gnav{display:flex;align-items:center;gap:28px;margin-left:auto}
+.gnav-list{display:flex;gap:4px}
+.gnav-list>li{position:relative;display:flex;align-items:center}
+.nav-a{display:flex;flex-direction:column;align-items:center;white-space:nowrap;text-decoration:none;padding:10px 12px;line-height:1.2}
+.dd-btn{display:none}
+.dd{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);min-width:180px;padding:10px;opacity:0;visibility:hidden;transition:.2s}
+.has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dd a{display:block;padding:9px 14px;white-space:nowrap;text-decoration:none;border-radius:8px}
+.hd-sub{display:flex;align-items:center;gap:16px}
+.lang{display:flex;gap:2px;font-size:12px}
+.lang a{text-decoration:none;padding:6px 6px;opacity:.6;white-space:nowrap}
+.lang a[aria-current]{opacity:1;font-weight:700}
+.hd-contact{white-space:nowrap;text-decoration:none}
+.burger{display:none;position:relative;width:44px;height:44px;border:0;background:none;margin-left:auto}
+.burger span:not(.sr){position:absolute;left:11px;right:11px;height:2px;background:currentColor;border-radius:2px;transition:.25s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:25px}
+.menu-open .burger span:nth-child(1){top:21px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:21px;transform:rotate(-45deg)}
+@media (max-width:1080px){
+  .burger{display:block}
+  .gnav{position:fixed;inset:var(--hd-h,64px) 0 0 0;flex-direction:column;align-items:stretch;gap:0;padding:12px 20px 40px;overflow:auto;
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:.25s;margin:0}
+  .menu-open .gnav{opacity:1;visibility:visible;transform:none}
+  .menu-open{overflow:hidden}
+  .gnav-list{flex-direction:column;gap:0}
+  .gnav-list>li{flex-wrap:wrap;border-bottom:1px solid var(--line,rgba(0,0,0,.1))}
+  .nav-a{flex:1;flex-direction:row;gap:12px;align-items:baseline;padding:18px 4px;font-size:17px}
+  .dd-btn{display:block;width:48px;height:48px;border:0;background:none;position:relative}
+  .dd-btn::before,.dd-btn::after{content:"";position:absolute;left:17px;top:23px;width:14px;height:2px;background:currentColor;transition:.2s}
+  .dd-btn::after{transform:rotate(90deg)}
+  .has-dd.open .dd-btn::after{transform:rotate(0)}
+  .dd{position:static;transform:none;opacity:1;visibility:visible;display:none;width:100%;min-width:0;padding:0 0 12px;box-shadow:none;background:none}
+  .has-dd:hover .dd,.has-dd:focus-within .dd{transform:none}
+  .has-dd.open .dd{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .hd-sub{flex-direction:column;align-items:stretch;gap:14px;padding-top:24px}
+  .lang{justify-content:center;font-size:14px}
+  .hd-contact{text-align:center}
+}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.js .rv.is-in{opacity:1;transform:none}
+/* soup switcher */
+.soup-stage{position:relative}
+.soup-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04) rotate(-6deg);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.soup-img.is-active{opacity:1;transform:none}
+.soup-tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 10px}
+.soup-tabs::-webkit-scrollbar{display:none}
+.soup-tab{flex:none;scroll-snap-align:start;white-space:nowrap;min-height:44px}
+.heat{display:flex;gap:5px}
+.heat i{width:22px;height:8px;border-radius:4px;background:var(--heat-off,#eee);transition:background-color .3s}
+.heat i.on{background:var(--soup-c,#E8481C)}
+.soup-fade{transition:opacity .25s}
+.soup-fade.out{opacity:0}
+/* ingredient scatter */
+.ing-ico{width:56px;height:56px;flex:none;--ing-line:#5a3f2e}
+.scatter{position:relative}
+.scatter-stage{position:relative;margin:0 auto}
+.scatter-bowl{position:relative;z-index:2;border-radius:50%;overflow:hidden}
+.scatter-bowl img{width:100%;height:100%;object-fit:cover}
+.ing-list{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ing{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:10px;width:max-content;max-width:240px;
+  transform:translate(-50%,-50%) translate(calc(var(--tx)*var(--p,0)*var(--u,7px)),calc(var(--ty)*var(--p,0)*var(--uy,var(--u,7px)))) scale(calc(.45 + .55*var(--p,0)));
+  opacity:clamp(0,calc(var(--p,0)*3 - .2),1)}
+.ing[data-side="l"]{flex-direction:row-reverse;text-align:right}
+.ing-txt{display:flex;flex-direction:column;gap:2px;opacity:clamp(0,calc(var(--p,0)*4 - 2.6),1);transition:opacity .2s}
+.ing-txt b{font-size:15px;white-space:nowrap}
+.ing-txt small{font-size:12px;line-height:1.5;max-width:15em}
+@media (min-width:821px){
+  .scatter{height:230vh}
+  .scatter-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+}
+@media (max-width:820px){
+  .scatter-stage{width:auto!important;aspect-ratio:auto!important;margin-top:24px!important}
+  .scatter-stage::before,.scatter-stage::after{display:none!important}
+  .scatter-bowl{width:min(280px,72vw);height:auto;aspect-ratio:1;margin:0 auto}
+  .ing-list{position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;pointer-events:auto}
+  .ing{position:relative;left:auto;top:auto;transform:scale(.6);opacity:0;width:auto;max-width:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1),opacity .4s;transition-delay:calc(var(--i)*110ms);flex-direction:column;text-align:center;gap:6px}
+  .ing[data-side="l"]{flex-direction:column;text-align:center}
+  .ing-txt{opacity:1}
+  .scatter.is-in .ing{transform:none;opacity:1}
+  .no-js .ing{transform:none;opacity:1}
+}
+/* map */
+.map{position:relative;width:100%}
+.map-dots{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{position:absolute;margin:-22px 0 0 -22px;z-index:2}
+.map-pin.open{z-index:5}
+.map-pin-btn{position:relative;display:block;border:0;background:none;padding:0;width:44px;height:44px}
+.map-pin-label{position:absolute;white-space:nowrap;top:50%;transform:translateY(-50%)}
+.map-pin[data-dir="r"] .map-pin-label{left:calc(100% + 2px)}
+.map-pin[data-dir="l"] .map-pin-label{right:calc(100% + 2px)}
+.map-pin[data-dir="t"] .map-pin-label{left:50%;top:auto;bottom:calc(100% + 2px);transform:translateX(-50%)}
+.map-pop{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,6px);min-width:220px;opacity:0;visibility:hidden;transition:.2s;z-index:6}
+.map-pin.open .map-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.map-pop ul a{display:flex;flex-direction:column;padding:8px 10px;text-decoration:none;border-radius:8px}
+.map-pop small{font-size:11px;opacity:.7}
+.map-pop-ttl{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:4px 10px 6px}
+.map-pop-x{border:0;background:none;font-size:20px;width:36px;height:36px;display:none}
+@media (max-width:820px){
+  .map-pop{position:fixed;left:0;right:0;bottom:0;top:auto;transform:translateY(100%);min-width:0;border-radius:20px 20px 0 0!important;padding:14px 16px calc(20px + env(safe-area-inset-bottom))!important;z-index:80}
+  .map-pin.open .map-pop{transform:none}
+  .map-pop-x{display:block}
+  .map-pop ul a{padding:14px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .ing{--p:1!important}
+  .scatter{height:auto!important}
+  .scatter-sticky{position:static!important;height:auto!important;padding:80px 0}
+}
+
+/* ===== C：余白と明朝（Editorial） — kinari paper, Mincho, vertical writing, thin rules ===== */
+:root{
+  --bg:#F4EEE4;--paper:#FBF8F2;--ink:#2F2723;--sub:#6C6158;--line:rgba(47,39,35,.18);--line-s:rgba(47,39,35,.1);
+  --shu:#C8452B;--brand:#E8481C;--matcha:#7F8A5C;--focus:#C8452B;--heat-off:rgba(47,39,35,.12);
+  --f-min:"Shippori Mincho B1","Yu Mincho","Hiragino Mincho ProN",serif;--f-body:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+  --t-hero:clamp(34px,4.6vw,64px);--t-h2:clamp(26px,3vw,40px);--t-h3:clamp(19px,1.6vw,23px);
+  --space-1:8px;--space-2:16px;--space-3:28px;--space-4:48px;--space-5:72px;--space-6:clamp(96px,12vw,170px);
+  --gutter:clamp(20px,5vw,80px);--max:1280px;
+}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:2;letter-spacing:.06em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.min{font-family:var(--f-min);font-weight:600;letter-spacing:.1em;line-height:1.6}
+.en-i{font-family:var(--f-min);font-style:italic;letter-spacing:.12em;font-size:13px;color:var(--sub)}
+/* header */
+.site-header{background:var(--bg)}
+.site-header.is-compact{background:rgba(244,238,228,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line-s)}
+.hd-in{max-width:1440px;margin:0 auto;padding:18px var(--gutter)}
+.is-compact .hd-in{padding-top:10px;padding-bottom:10px}
+.nav-a{font-family:var(--f-min);font-weight:600;font-size:14.5px;letter-spacing:.12em;padding:8px 14px}
+.nav-en{font-family:var(--f-min);font-style:italic;font-size:10.5px;color:var(--shu);letter-spacing:.14em;font-weight:500}
+.nav-a:hover{color:var(--shu)}
+.dd{background:var(--paper);border:1px solid var(--line);border-radius:2px}
+.dd a{font-size:14px;border-radius:0}.dd a:hover{color:var(--shu)}
+.hd-contact{font-family:var(--f-min);font-weight:600;font-size:14px;letter-spacing:.14em;border:1px solid var(--ink);padding:10px 22px;transition:.2s}
+.hd-contact:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:1080px){.gnav{background:var(--bg)}.site-header{background:rgba(244,238,228,.92)}.nav-en{order:2}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:18px;min-height:54px;padding:0 30px;font-family:var(--f-min);font-weight:600;letter-spacing:.14em;font-size:15px;text-decoration:none;border:1px solid var(--ink);transition:background-color .3s,color .3s}
+.btn::after{content:"";width:30px;height:1px;background:currentColor;transition:width .3s}
+.btn:hover::after{width:44px}
+.btn-main{background:var(--ink);color:var(--paper)}
+.btn-main:hover{background:var(--shu);border-color:var(--shu)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+/* chapter head */
+.sec{padding:var(--space-6) 0;position:relative}
+.ch{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,60px);align-items:start;margin-bottom:var(--space-5)}
+.ch-no{font-family:var(--f-min);font-weight:500;font-size:clamp(60px,7vw,110px);line-height:.9;color:var(--shu);opacity:.9}
+.ch h2{font-family:var(--f-min);font-weight:600;font-size:var(--t-h2);letter-spacing:.14em;line-height:1.5;margin:6px 0 12px}
+.ch p.lead{color:var(--sub);max-width:34em}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 0px);display:grid;grid-template-columns:minmax(300px,38%) 1fr;min-height:calc(100svh - var(--hd-h,80px))}
+.hero-text{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px var(--gutter) 60px}
+.hero h1{writing-mode:vertical-rl;font-family:var(--f-min);font-weight:600;font-size:var(--t-hero);letter-spacing:.24em;line-height:1.7;height:max-content;font-size:clamp(32px,min(4.4vw,6.2vh),64px)}
+.hero h1 .s{color:var(--shu)}
+.hero-sub{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:40px;text-align:center}
+.hero-sub p{font-size:14px;color:var(--sub);max-width:22em}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 20s ease-out both}
+@keyframes zoom{from{transform:scale(1.12)}to{transform:none}}
+.hero-cap{position:absolute;left:24px;bottom:22px;color:#fff;font-family:var(--f-min);font-size:12px;letter-spacing:.2em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.hero-kana{position:absolute;left:var(--gutter);bottom:40px;writing-mode:vertical-rl;font-family:var(--f-min);font-size:12px;letter-spacing:.5em;color:var(--sub)}
+.scroll-cue{position:absolute;right:var(--gutter);bottom:0;width:1px;height:80px;background:var(--line);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{to{top:100%}}
+/* soup */
+.soup-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,100px);align-items:start}
+.soup-tabs{flex-direction:column;gap:0;overflow:visible;border-top:1px solid var(--line);padding:0}
+.soup-tab{display:grid;grid-template-columns:2.6em 1fr auto;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 4px;font-family:var(--f-min);font-weight:600;font-size:17px;letter-spacing:.12em;transition:color .2s,background-color .3s;counter-increment:st}
+.soup-tabs{counter-reset:st}
+.soup-tab::before{content:counter(st,decimal-leading-zero);font-size:12px;color:var(--sub);font-style:italic;letter-spacing:.1em}
+.soup-tab .dot{order:3;width:8px;height:8px;border-radius:50%;background:var(--soup);opacity:.4;transition:opacity .2s,transform .2s}
+.soup-tab:hover{color:var(--shu)}
+.soup-tab[aria-selected="true"]{color:var(--shu)}
+.soup-tab[aria-selected="true"] .dot{opacity:1;transform:scale(1.6)}
+.soup-tab[data-seasonal]{font-size:15px}
+.soup-tab[data-seasonal]::before{content:"季";font-style:normal;color:var(--matcha)}
+.soup-fig{position:sticky;top:120px}
+.soup-fig .soup-stage{aspect-ratio:4/5;overflow:hidden}
+.soup-fig .soup-img{transform:scale(1.08)}
+.soup-fig .soup-img.is-active{transform:none}
+.soup-cap{display:grid;grid-template-columns:1fr auto;gap:6px 20px;margin-top:22px;align-items:end}
+.soup-cap h3{font-family:var(--f-min);font-weight:600;font-size:clamp(28px,3vw,40px);letter-spacing:.14em;line-height:1.3}
+.soup-kana{font-size:12.5px;color:var(--sub);letter-spacing:.2em;display:block}
+.soup-badge{border:1px solid var(--shu);color:var(--shu);font-family:var(--f-min);font-size:12px;padding:2px 10px;letter-spacing:.14em;align-self:center}
+.soup-desc{grid-column:1/-1;margin-top:10px}
+.soup-meta{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:14px}
+.soup-meta>div{padding:14px 12px 0 0}
+.soup-meta>div+div{border-left:1px solid var(--line-s);padding-left:14px}
+.soup-meta dt{font-size:11.5px;color:var(--sub);letter-spacing:.14em}
+.soup-meta dd{font-size:13.5px;line-height:1.7}
+.soup-meta .heat{margin:4px 0}.soup-meta .heat i{width:14px;height:3px;border-radius:0}
+.soup-note{grid-column:1/-1;font-size:11.5px;color:var(--sub)}
+.soup-left .btn{margin-top:36px}
+/* kodawari */
+.kodawari{background:var(--paper)}
+.kodawari .ch{margin-bottom:var(--space-2)}
+.scatter-stage{width:min(330px,27vw);aspect-ratio:1;--u:.58vw;--uy:clamp(4px,.56vh,5.6px);margin-top:60px}
+.scatter-stage::before,.scatter-stage::after{content:"";position:absolute;inset:-18%;border:1px solid var(--line-s);border-radius:50%}
+.scatter-stage::after{inset:-40%;border-style:dashed}
+.scatter-bowl{width:100%;height:100%}
+.ing-ico{width:58px;height:58px;background:var(--bg);border-radius:50%;padding:7px;box-shadow:0 0 0 1px var(--line)}
+.ing-txt b{font-family:var(--f-min);font-weight:600;letter-spacing:.14em}
+.ing-txt small{color:var(--sub)}
+/* howto */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step{padding:40px clamp(18px,2.6vw,40px) 44px}
+.step+.step{border-left:1px solid var(--line)}
+.step-n{font-family:var(--f-min);font-size:46px;color:var(--shu);line-height:1}
+.step-img{aspect-ratio:3/2;overflow:hidden;margin:20px 0}
+.step-img img{width:100%;height:100%;object-fit:cover}
+.step h3{font-family:var(--f-min);font-weight:600;font-size:var(--t-h3);letter-spacing:.12em}
+.step p{font-size:14px;color:var(--sub);margin-top:6px}
+.gift{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.gift img{width:96px;height:96px;object-fit:cover;border-radius:50%}
+.gift b{font-family:var(--f-min);font-weight:600;font-size:19px;letter-spacing:.12em;display:block}
+.gift p{font-size:14px;color:var(--sub)}
+.price{text-align:right;font-size:12.5px;color:var(--sub)}
+.price b{font-family:var(--f-min);font-size:22px;color:var(--ink);display:block}
+/* story */
+.story{overflow:hidden}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:center}
+.collage{position:relative;aspect-ratio:1/1.05}
+.collage .c1{position:absolute;left:0;top:0;width:72%;aspect-ratio:3/4;object-fit:cover}
+.collage .c2{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:1;object-fit:cover;box-shadow:0 0 0 10px var(--bg)}
+.story-v{display:flex;gap:clamp(24px,4vw,50px);flex-direction:row-reverse;justify-content:flex-end}
+.story-v h2{writing-mode:vertical-rl;font-family:var(--f-min);font-weight:600;font-size:clamp(22px,2.2vw,32px);letter-spacing:.2em;line-height:1.7;height:max-content;flex:none}
+.story-grid>*,.soup-grid>*,.store-grid>*{min-width:0}
+.story-v .body p{color:var(--sub)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:28px 0 12px}
+.num{padding:16px 0 14px;text-align:center}
+.num+.num{border-left:1px solid var(--line-s)}
+.num b{display:block;font-family:var(--f-min);font-weight:500;font-size:clamp(32px,3.4vw,48px);line-height:1.2}
+.num b small{font-size:.5em;color:var(--shu)}
+.num>span{font-size:12px;color:var(--sub);letter-spacing:.14em}
+.tiny{font-size:11.5px;color:var(--sub);letter-spacing:.04em;line-height:1.8}
+/* social */
+.social{background:var(--paper)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px)}
+.s-card{position:relative;display:flex;flex-direction:column;text-decoration:none;padding-top:30px}
+.s-kan{display:none;position:absolute;right:-6px;top:-30px;font-family:var(--f-min);font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(200,69,43,.35);z-index:0;pointer-events:none}
+.s-img{position:relative;z-index:1;display:block;aspect-ratio:4/5;overflow:hidden}
+.s-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.s-card:hover .s-img img{transform:scale(1.05)}
+.s-en{font-family:var(--f-min);font-style:italic;font-size:12.5px;color:var(--shu);margin-top:20px;letter-spacing:.14em}
+.s-ttl{font-family:var(--f-min);font-weight:600;font-size:24px;letter-spacing:.16em}
+.s-txt{font-size:14px;color:var(--sub);margin-top:6px;line-height:1.9}
+.s-more{font-family:var(--f-min);font-size:13.5px;margin-top:14px;letter-spacing:.14em;display:inline-flex;align-items:center;gap:12px}
+.s-more::after{content:"";width:26px;height:1px;background:currentColor;transition:width .3s}
+.s-card:hover .s-more::after{width:42px}
+/* stores */
+.store-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,90px);align-items:center}
+.map-dots{fill:rgba(47,39,35,.22)}
+.map-pin-bowl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:var(--shu);box-shadow:0 0 0 6px rgba(200,69,43,.16);transition:box-shadow .3s}
+.map-pin-btn:hover .map-pin-bowl,.map-pin.open .map-pin-bowl{box-shadow:0 0 0 12px rgba(200,69,43,.2)}
+.map-pin-label{background:var(--shu);color:#fff;font-family:var(--f-min);font-weight:600;font-size:13px;letter-spacing:.14em;padding:4px 10px 4px 12px;border-radius:2px}
+.map-pin-label b{font-size:16px;margin:0 2px 0 6px}
+.map-pop{background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:8px}
+.map-pop-ttl{font-family:var(--f-min)}
+.map-pop ul a:hover{color:var(--shu)}
+.area{border-top:1px solid var(--line)}
+.area li{display:grid;grid-template-columns:5em 1fr auto;gap:12px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.area b{font-family:var(--f-min);font-weight:600;font-size:19px;letter-spacing:.14em}
+.area span{font-size:13.5px;color:var(--sub)}
+.area em{font-style:normal;font-family:var(--f-min);font-size:22px;color:var(--shu)}
+/* news */
+.news{background:var(--paper)}
+.news-list{border-top:1px solid var(--ink)}
+.news-card{display:grid;grid-template-columns:7.5em 9em 1fr 40px;align-items:center;gap:16px;padding:24px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background-color .3s,padding .3s}
+.news-card:hover{background:var(--bg);padding-left:14px}
+.nc-img{display:none}
+.nc-meta{display:contents}
+.nc-meta time{font-family:var(--f-min);font-size:14px;letter-spacing:.1em}
+.nc-cat{font-size:12px;border:1px solid var(--line);padding:2px 10px;justify-self:start;color:var(--sub)}
+.nc-ttl{font-family:var(--f-min);font-weight:600;font-size:16.5px;letter-spacing:.08em}
+.news-card::after{content:"";width:24px;height:1px;background:var(--ink);justify-self:end}
+.news-foot{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(24px,4vw,60px);margin-top:var(--space-5);align-items:center}
+.line-bnr{display:flex;gap:20px;align-items:center;border:1px solid #06C755;padding:24px;text-decoration:none}
+.line-bnr .ic{width:54px;height:54px;border-radius:50%;background:#06C755;color:#fff;display:grid;place-items:center;flex:none}
+.line-bnr b{font-family:var(--f-min);font-weight:600;font-size:18px;letter-spacing:.1em;display:block}
+.line-bnr span{font-size:13px;color:var(--sub)}
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.insta a{display:block;aspect-ratio:1;overflow:hidden}.insta img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:transform .8s}.insta a:hover img{transform:scale(1.08)}
+/* franchise */
+.fc{padding:var(--space-6) 0}
+.fc-grid{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:var(--paper);border:1px solid var(--line)}
+.fc-img{min-height:340px;position:relative}
+.fc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fc-body{padding:clamp(28px,5vw,70px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px;position:relative}
+.fc-body h2{font-family:var(--f-min);font-weight:600;font-size:clamp(24px,2.6vw,34px);letter-spacing:.16em}
+.fc-body p{color:var(--sub);font-size:14.5px}
+.stamp{position:absolute;right:28px;top:28px;width:58px;height:58px;border:2px solid var(--shu);color:var(--shu);font-family:var(--f-min);font-weight:700;font-size:15px;line-height:1.15;display:grid;place-items:center;text-align:center;transform:rotate(6deg);border-radius:4px;letter-spacing:0}
+/* footer */
+.site-footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:var(--space-5) 0 var(--space-3)}
+.site-footer::before{content:"張亮麻辣燙";position:absolute;right:-.1em;bottom:-.28em;font-family:var(--f-min);font-weight:700;font-size:clamp(90px,16vw,240px);color:rgba(47,39,35,.04);letter-spacing:.06em;white-space:nowrap;pointer-events:none}
+.ft-in,.ft-bottom,.ft-demo{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.ft-in{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.ft-logo{height:28px;width:auto}
+.ft-catch{font-family:var(--f-min);font-weight:600;letter-spacing:.16em;margin:16px 0}
+.sns{display:flex;gap:6px}.sns a{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%}.sns a:hover{border-color:var(--shu);color:var(--shu)}
+.ft-nav ul{display:grid;grid-template-columns:repeat(2,auto);gap:4px 44px;font-family:var(--f-min);font-size:14px;letter-spacing:.1em}
+.ft-nav a{text-decoration:none;padding:4px 0;display:inline-block}.ft-nav a:hover{color:var(--shu)}
+.ft-legal{margin-top:16px;font-family:var(--f-body)!important;font-size:12px!important;color:var(--sub)}
+.ft-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:44px;font-size:11.5px;color:var(--sub)}
+.ft-demo{font-size:11px;color:var(--sub);margin-top:6px}
+/* about */
+.ph{position:relative;display:grid;grid-template-columns:1fr 1.3fr;min-height:min(56vh,500px)}
+.ph-text{padding:40px var(--gutter) 50px;display:flex;flex-direction:column;justify-content:flex-end}
+.ph h1{font-family:var(--f-min);font-weight:600;font-size:clamp(32px,4.4vw,58px);letter-spacing:.2em;line-height:1.4}
+.crumb{display:flex;gap:10px;font-size:12px;color:var(--sub);margin-top:16px}.crumb a{text-decoration:none}
+.ph-img{position:relative;overflow:hidden}
+.ph-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.manifest{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,7vw,120px);align-items:start}
+.manifest h2{writing-mode:vertical-rl;font-family:var(--f-min);font-weight:600;font-size:clamp(28px,3.2vw,44px);letter-spacing:.24em;line-height:1.8;height:12.5em}
+.manifest h2 .s{color:var(--shu)}
+.manifest .body>p{max-width:34em;font-size:16px}
+.values{margin-top:44px;border-top:1px solid var(--line)}
+.value{display:grid;grid-template-columns:72px 15em 1fr;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.value .ic .ing-ico{width:60px;height:60px}
+.value h3{font-family:var(--f-min);font-weight:600;font-size:20px;letter-spacing:.14em}
+.value p{font-size:14.5px;color:var(--sub)}
+.tl{border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:minmax(120px,20%) 1fr;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.tl .yr{font-family:var(--f-min);font-size:clamp(34px,4vw,58px);font-weight:500;line-height:1;color:var(--shu)}
+.tl h3{font-family:var(--f-min);font-weight:600;font-size:22px;letter-spacing:.14em}
+.tl p{color:var(--sub);font-size:14.5px}
+.nums4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.nums4 .num{padding:40px 8px}
+.co-table{width:100%;border-collapse:collapse;border-top:1px solid var(--ink)}
+.co-table th,.co-table td{padding:22px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+.co-table th{width:12em;font-family:var(--f-min);font-weight:600;letter-spacing:.16em}
+/* responsive */
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-img{order:-1;height:62svh;margin-top:0}
+  .hero-text{padding:48px var(--gutter) 64px}
+  .hero h1{height:auto;writing-mode:horizontal-tb;font-size:clamp(30px,8vw,44px);letter-spacing:.14em;text-align:center}
+  .hero-kana,.scroll-cue{display:none}
+  .soup-grid,.story-grid,.store-grid,.news-foot,.fc-grid,.ph{grid-template-columns:1fr}
+  .soup-fig{position:static}
+  .steps,.cards3{grid-template-columns:1fr}
+  .step+.step{border-left:0;border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:1fr 120px;column-gap:20px;padding:28px 0}
+  .step-img{aspect-ratio:1}
+  .step-img{grid-column:2;grid-row:1/4;margin:0}
+  .gift{grid-template-columns:auto 1fr}.price{grid-column:1/-1;text-align:left}
+  .story-v{flex-direction:column}
+  .story-v h2{writing-mode:horizontal-tb;height:auto}
+  .news-card{grid-template-columns:auto 1fr;gap:4px 14px}
+  .nc-ttl{grid-column:1/-1}
+  .news-card::after{display:none}
+  .insta{grid-template-columns:repeat(3,1fr)}
+  .ph{min-height:0}
+  .ph-text{padding:40px var(--gutter) 30px}
+  .ph-img{height:200px}
+  .manifest{grid-template-columns:1fr}
+  .manifest h2{writing-mode:horizontal-tb;height:auto}
+  .nums4{grid-template-columns:1fr 1fr}
+  .nums4 .num:nth-child(3){border-left:0}
+  .nums4 .num:nth-child(n+3){border-top:1px solid var(--line-s)}
+  .value{grid-template-columns:64px 1fr;gap:4px 18px}
+  .value p{grid-column:2}
+  .s-kan{font-size:110px;top:-10px}
+}
+@media (max-width:820px){
+  .soup-tabs{flex-direction:row;overflow-x:auto;border-top:0;margin:0 calc(var(--gutter)*-1) 22px;padding:0 var(--gutter);gap:0;border-bottom:1px solid var(--line)}
+  .soup-tab{display:flex;width:auto;padding:12px 16px;border-bottom:2px solid transparent;font-size:15px}
+  .soup-tab::before{display:none}
+  .soup-tab .dot{order:0}
+  .soup-tab[aria-selected="true"]{border-bottom-color:var(--shu)}
+  .soup-left .btn{display:none}
+  .soup-grid{gap:0}
+  .scatter-stage{width:min(270px,70vw)}
+  .scatter-stage::after{display:none}
+  .ing{border-top:1px solid var(--line);padding-top:14px}
+  .ch{grid-template-columns:1fr;gap:4px}
+  .ch-no{font-size:56px}
+  .tl li{grid-template-columns:1fr;gap:4px}
+  .co-table th,.co-table td{display:block;width:auto;padding:6px 0}
+  .co-table th{padding-top:18px}
+  .soup-meta{grid-template-columns:1fr 1fr}
+  .soup-meta>div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line-s);margin-top:10px}
+  .btn{width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<header class="site-header" data-header>
+  <div class="hd-in">
+    <a class="hd-logo" href="index.html"><img class="logo" src="../assets/img/logo_jp.png" alt="張亮麻辣燙 チョウリョウマーラータン" width="252" height="40"></a>
+    <nav class="gnav" id="gnav" aria-label="グローバルナビゲーション">
+      <ul class="gnav-list"><li class="has-dd" data-dd><a href="#soup" class="nav-a"><span class="nav-en" aria-hidden="true">MENU</span>メニュー</a><button type="button" class="dd-btn" aria-expanded="false" aria-label="メニューの項目を開く"></button><ul class="dd"><li><a href="#soup">スープ</a></li><li><a href="#kodawari">食材</a></li><li><a href="#howto">食べ方・価格</a></li><li><a href="#howto">アレルギー情報</a></li></ul></li><li><a href="#stores" class="nav-a"><span class="nav-en" aria-hidden="true">SHOP</span>店舗情報</a></li><li><a href="about.html" class="nav-a"><span class="nav-en" aria-hidden="true">ABOUT</span>張亮について</a></li><li><a href="#social" class="nav-a"><span class="nav-en" aria-hidden="true">SOCIAL</span>社会への取り組み</a></li><li><a href="#news" class="nav-a"><span class="nav-en" aria-hidden="true">NEWS</span>お知らせ</a></li></ul>
+      <div class="hd-sub">
+        <div class="lang" role="group" aria-label="言語"><a href="#" aria-current="true">日本語</a><a href="#">EN</a><a href="#">中文</a></div>
+        <a class="hd-contact" href="#contact">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="gnav" data-menu-toggle><span></span><span></span><span class="sr">メニューを開く</span></button>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-ttl">
+  <div class="hero-text">
+    <h1 id="hero-ttl" class="rv">自分だけの<span class="s">一杯</span>を、<br>あたたかく。</h1>
+    <div class="hero-sub rv" style="--d:2">
+      <p>好きな食材を、好きなだけ。<br>スープと辛さを選んだら、あなたのためにひと鍋ずつ。</p>
+      <div class="hero-btns"><a class="btn btn-main" href="#soup">メニューを見る</a><a class="btn btn-line" href="#stores">お店を探す</a></div>
+    </div>
+    <p class="hero-kana" aria-hidden="true">チョウリョウマーラータン</p>
+  </div>
+  <div class="hero-img">
+    <img src="../assets/img/soup-mala.jpg" alt="麻辣スープの一杯（イメージ）">
+    <p class="hero-cap">No.01　麻辣 ／ 本番はブランド動画に差し替え</p>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<section class="sec soup" id="soup" aria-labelledby="soup-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">壱</span><div><p class="en-i">Soup</p><h2 id="soup-ttl">スープを選ぶ</h2><p class="lead">七つのスープと、季節の一杯。辛さはお好みで、0から調整できます。</p></div></div>
+    <div class="soup-grid">
+      <div class="soup-left">
+        <div class="soup-tabs" role="tablist" aria-label="スープの種類"><button type="button" role="tab" class="soup-tab" id="tab-mala" aria-selected="true" aria-controls="soup-panel" data-soup="0" style="--soup:#E9573A"><span class="dot" aria-hidden="true"></span>麻辣</button>
+<button type="button" role="tab" class="soup-tab" id="tab-tomato" aria-selected="false" aria-controls="soup-panel" data-soup="1" style="--soup:#F08A3C"><span class="dot" aria-hidden="true"></span>トマト</button>
+<button type="button" role="tab" class="soup-tab" id="tab-kinoko" aria-selected="false" aria-controls="soup-panel" data-soup="2" style="--soup:#B8936A"><span class="dot" aria-hidden="true"></span>きのこ</button>
+<button type="button" role="tab" class="soup-tab" id="tab-tomyum" aria-selected="false" aria-controls="soup-panel" data-soup="3" style="--soup:#E46A4E"><span class="dot" aria-hidden="true"></span>トムヤムクン風</button>
+<button type="button" role="tab" class="soup-tab" id="tab-kin" aria-selected="false" aria-controls="soup-panel" data-soup="4" style="--soup:#E7A93A"><span class="dot" aria-hidden="true"></span>酸辣金湯</button>
+<button type="button" role="tab" class="soup-tab" id="tab-xiangguo" aria-selected="false" aria-controls="soup-panel" data-soup="5" style="--soup:#C8452B"><span class="dot" aria-hidden="true"></span>四川麻辣香鍋</button>
+<button type="button" role="tab" class="soup-tab" id="tab-paitan" aria-selected="false" aria-controls="soup-panel" data-soup="6" style="--soup:#C9B79A"><span class="dot" aria-hidden="true"></span>牛骨白湯</button>
+<button type="button" role="tab" class="soup-tab" id="tab-season" aria-selected="false" aria-controls="soup-panel" data-soup="7" data-seasonal style="--soup:#B4632F"><span class="dot" aria-hidden="true"></span>秋の香り麻辣まぜ麺</button></div>
+        <a class="btn btn-line" href="#">スープと辛さの詳細へ</a>
+      </div>
+      <figure class="soup-fig" id="soup-panel" role="tabpanel" aria-live="polite">
+        <div class="soup-stage"><img class="soup-img is-active" src="../assets/img/soup-mala.jpg" alt="麻辣スープのイメージ" data-soup-img="0">
+<img class="soup-img" src="../assets/img/soup-tomato.jpg" alt="トマトスープのイメージ" loading="lazy" data-soup-img="1">
+<img class="soup-img" src="../assets/img/soup-kinoko.jpg" alt="きのこスープのイメージ" loading="lazy" data-soup-img="2">
+<img class="soup-img" src="../assets/img/soup-tomyam.jpg" alt="トムヤムクン風スープのイメージ" loading="lazy" data-soup-img="3">
+<img class="soup-img" src="../assets/img/soup-golden.jpg" alt="酸辣金湯スープのイメージ" loading="lazy" data-soup-img="4">
+<img class="soup-img" src="../assets/img/soup-xiangguo.jpg" alt="四川麻辣香鍋スープのイメージ" loading="lazy" data-soup-img="5">
+<img class="soup-img" src="../assets/img/soup-hakutang.jpg" alt="牛骨白湯スープのイメージ" loading="lazy" data-soup-img="6">
+<img class="soup-img" src="../assets/img/seasonal-banmen.jpg" alt="秋の香り麻辣まぜ麺スープのイメージ" loading="lazy" data-soup-img="7"></div>
+        <figcaption class="soup-cap soup-fade">
+          <h3><span data-soup-name>麻辣</span><span class="soup-kana" data-soup-kana>マーラー</span></h3>
+          <span class="soup-badge" data-soup-badge>人気No.1</span>
+          <p class="soup-desc" data-soup-desc></p>
+          <dl class="soup-meta">
+            <div><dt>辛さ</dt><dd><span class="heat" data-heat><i></i><i></i><i></i><i></i></span><span data-soup-heatlabel></span></dd></div>
+            <div><dt>ベース</dt><dd data-soup-base></dd></div>
+            <div><dt>おすすめ</dt><dd data-soup-who></dd></div>
+          </dl>
+          <p class="soup-note" data-soup-note></p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="kodawari scatter" id="kodawari" data-scatter aria-labelledby="kd-ttl">
+  <div class="scatter-sticky">
+    <div class="wrap">
+      <div class="ch"><span class="ch-no" aria-hidden="true">弐</span><div><p class="en-i">Kodawari</p><h2 id="kd-ttl">一杯の中の、こだわり</h2><p class="lead">毎朝炊く牛骨スープに、好きな具材を。</p></div></div>
+      <div class="scatter-stage">
+        <div class="scatter-bowl"><img src="../assets/img/soup-hakutang.jpg" alt="牛骨スープの一杯（イメージ）" loading="lazy"></div>
+        <ul class="ing-list"><li class="ing" data-side="l" style="--tx:-40;--ty:-36;--i:0"><svg class="ing-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 34c4-12 18-18 30-16 9 1 15 6 14 13-1 8-11 13-24 14-13 1-23-3-20-11z" fill="#F2A08F"/><path d="M18 30c6-4 12-5 18-3M22 38c5 1 12 0 18-4M40 24c2 3 2 6 0 9" fill="none" stroke="#FCE3DA" stroke-width="2.4" stroke-linecap="round"/><path d="M10 34c4-12 18-18 30-16 9 1 15 6 14 13-1 8-11 13-24 14-13 1-23-3-20-11z" fill="none" stroke="var(--ing-line)" stroke-width="2"/></svg><span class="ing-txt"><b>牛肉スライス</b><small>牛骨スープと相性抜群の、やわらかな薄切り。</small></span></li>
+<li class="ing" data-side="r" style="--tx:40;--ty:-36;--i:1"><svg class="ing-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 20c10-4 30-4 40 2-2 8-2 16 2 24-12 4-30 4-42-2 3-8 3-16 0-24z" fill="#F4D9A6"/><path d="M14 30c10 3 24 3 36 0M15 38c10 2 22 2 33 0" fill="none" stroke="#E2BB72" stroke-width="2" stroke-linecap="round"/><path d="M12 20c10-4 30-4 40 2-2 8-2 16 2 24-12 4-30 4-42-2 3-8 3-16 0-24z" fill="none" stroke="var(--ing-line)" stroke-width="2"/></svg><span class="ing-txt"><b>湯葉</b><small>スープをたっぷり含む、もちっと食感。</small></span></li>
+<li class="ing" data-side="r" style="--tx:50;--ty:-12;--i:2"><svg class="ing-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 58c-3-10-4-22 0-34 4 12 3 24 0 34z" fill="#E9F2D8"/><path d="M30 26C16 22 10 10 18 4c8 4 13 12 12 22zM34 26c14-4 20-16 12-22-8 4-13 12-12 22z" fill="#7FB069"/><path d="M32 58c-6-8-14-14-16-26 6 2 12 8 14 16M32 58c6-8 14-14 16-26-6 2-12 8-14 16" fill="#A6CD86"/><path d="M32 58c-3-10-4-22 0-34 4 12 3 24 0 34zM30 26C16 22 10 10 18 4c8 4 13 12 12 22zM34 26c14-4 20-16 12-22-8 4-13 12-12 22z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/></svg><span class="ing-txt"><b>チンゲン菜</b><small>シャキッと青い、定番の葉もの。</small></span></li>
+<li class="ing" data-side="r" style="--tx:50;--ty:12;--i:3"><svg class="ing-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30c0-10 8-16 18-16s18 6 18 16c-6 3-30 3-36 0z" fill="#C98F5C"/><path d="M26 32c0 10-1 18-3 24h18c-2-6-3-14-3-24" fill="#F6EBDD"/><circle cx="25" cy="22" r="2.2" fill="#E8C29C"/><circle cx="37" cy="20" r="1.8" fill="#E8C29C"/><path d="M14 30c0-10 8-16 18-16s18 6 18 16c-6 3-30 3-36 0zM26 32c0 10-1 18-3 24h18c-2-6-3-14-3-24" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/></svg><span class="ing-txt"><b>きのこ</b><small>えのき・しめじ。うま味のもと。</small></span></li>
+<li class="ing" data-side="r" style="--tx:40;--ty:36;--i:4"><svg class="ing-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#F3E6D0"/><circle cx="32" cy="32" r="22" fill="none" stroke="var(--ing-line)" stroke-width="2"/><circle cx="32" cy="32" r="4.5" fill="#fff" stroke="#C9AE86" stroke-width="1.6"/><g fill="#fff" stroke="#C9AE86" stroke-width="1.6"><circle cx="32" cy="18" r="4"/><circle cx="44" cy="25" r="4"/><circle cx="44" cy="39" r="4"/><circle cx="32" cy="46" r="4"/><circle cx="20" cy="39" r="4"/><circle cx="20" cy="25" r="4"/></g></svg><span class="ing-txt"><b>れんこん</b><small>煮てもシャキシャキ、食感のアクセント。</small></span></li>
+<li class="ing" data-side="l" style="--tx:-40;--ty:36;--i:5"><svg class="ing-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="19" fill="#B9774F"/><circle cx="26" cy="28" r="5" fill="#CF9470"/><g fill="#8E5536"><circle cx="38" cy="30" r="1.6"/><circle cx="30" cy="42" r="1.6"/><circle cx="41" cy="40" r="1.4"/><circle cx="22" cy="37" r="1.4"/></g><circle cx="32" cy="34" r="19" fill="none" stroke="var(--ing-line)" stroke-width="2"/></svg><span class="ing-txt"><b>肉団子</b><small>ひとつ入れると、満足感がぐっと上がる。</small></span></li>
+<li class="ing" data-side="l" style="--tx:-50;--ty:12;--i:6"><svg class="ing-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22c8-6 14 6 22 0s14 6 22 0 8 2 8 2M6 32c8-6 14 6 22 0s14 6 22 0 8 2 8 2M8 42c8-6 14 6 22 0s14 6 22 0" fill="none" stroke="#E7DCCB" stroke-width="5" stroke-linecap="round"/><path d="M8 22c8-6 14 6 22 0s14 6 22 0M6 32c8-6 14 6 22 0s14 6 22 0M8 42c8-6 14 6 22 0s14 6 22 0" fill="none" stroke="var(--ing-line)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></svg><span class="ing-txt"><b>春雨</b><small>つるっと太め。スープをよくまとう。</small></span></li>
+<li class="ing" data-side="l" style="--tx:-50;--ty:-12;--i:7"><svg class="ing-ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 30c0-10 6-16 14-16s14 6 14 16v4H18z" fill="#EF6B4F"/><path d="M18 34c-2 8-6 12-8 16M24 34c0 8-2 14-4 18M30 34v18M36 34c0 8 2 14 4 18M42 34c2 8 4 12 6 16" fill="none" stroke="#EF6B4F" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="25" r="2" fill="var(--ing-line)"/><circle cx="37" cy="25" r="2" fill="var(--ing-line)"/><path d="M18 30c0-10 6-16 14-16s14 6 14 16v4H18z" fill="none" stroke="var(--ing-line)" stroke-width="2"/></svg><span class="ing-txt"><b>タコさんウインナー</b><small>お子さまにも人気の、ちいさな楽しみ。</small></span></li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec howto" id="howto" aria-labelledby="howto-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">参</span><div><p class="en-i">How to order</p><h2 id="howto-ttl">はじめての方へ：食べ方</h2><p class="lead">はじめてでも、迷わない。注文は三つの手順です。</p></div></div>
+    <ol class="steps rv">
+      <li class="step"><span class="step-n">一</span><div class="step-img"><img src="../assets/img/ingredients-market.jpg" alt="食材の棚（イメージ）" loading="lazy"></div><h3>食材をえらぶ</h3><p>カゴとトングを手に、好きな食材を好きなだけ。</p></li>
+      <li class="step"><span class="step-n">二</span><div class="step-img"><img src="../assets/img/kitchen-prep.jpg" alt="計量のイメージ" loading="lazy"></div><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープと辛さを選びます。</p></li>
+      <li class="step"><span class="step-n">三</span><div class="step-img"><img src="../assets/img/steamers.jpg" alt="調味料のイメージ" loading="lazy"></div><h3>小料台で仕上げる</h3><p>ごま、パクチー、にんにく。自由に味を足して。</p></li>
+    </ol>
+    <div class="gift rv"><img src="../assets/img/icecream.jpg" alt="" loading="lazy"><div><b>食後に、ミニソフトを。</b><p>お食事のあとの、ちいさな楽しみをご用意しています。</p></div><p class="price">100gあたり<b>〇〇円〜</b>税込／計価ルールは確認中</p></div>
+  </div>
+</section>
+
+<section class="sec story" id="story" aria-labelledby="story-ttl">
+  <div class="wrap story-grid">
+    <div class="collage rv"><img class="c1" src="../assets/img/storefront-japan.jpg" alt="店舗の外観（イメージ）" loading="lazy"><img class="c2" src="../assets/img/interior-wood.jpg" alt="店内（イメージ）" loading="lazy"></div>
+    <div class="story-v rv" style="--d:1">
+      <h2 id="story-ttl">二〇〇八年の一杯から、<br>日本の街角へ。</h2>
+      <div class="body">
+        <p class="en-i">Our story — 肆</p>
+        <p>張亮麻辣燙は二〇〇八年に生まれました。二〇一六年、海外ではじめてのお店を東京にひらき、いまは日本の各地へ少しずつ広げています。変わらないのは、ひとりひとりの「好き」に合わせた、あたたかい一杯です。</p>
+        <div class="nums">
+          <div class="num"><b><span data-count="20">20</span><small>+</small></b><span>国・地域</span></div>
+          <div class="num"><b><span data-count="100">100</span><small>+</small></b><span>海外の店舗</span></div>
+          <div class="num"><b><span data-count="25">25</span></b><span>日本の店舗</span></div>
+        </div>
+        <p class="tiny">※数値はデモ用の仮表記です（出典・時点は確認後に記載）</p>
+        <a class="btn btn-line" href="about.html" style="margin-top:24px">張亮について</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec social" id="social" aria-labelledby="social-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">伍</span><div><p class="en-i">Social</p><h2 id="social-ttl">社会への取り組み</h2><p class="lead">食べる人、働く人、お店のある街。そのどれにも、やさしいお店でありたい。</p></div></div>
+    <div class="cards3"><a class="s-card rv" style="--d:0" href="#"><span class="s-kan" aria-hidden="true">一</span><span class="s-img"><img src="../assets/img/kitchen-prep.jpg" alt="" loading="lazy"></span><span class="s-en">Food & Safety</span><span class="s-ttl">食と安心</span><span class="s-txt">毎日の衛生管理と食材のていねいな補充。自分で量を選べるから、食べすぎず、ちょうどいい一杯に。</span><span class="s-more">詳しく見る</span></a>
+<a class="s-card rv" style="--d:1" href="#"><span class="s-kan" aria-hidden="true">二</span><span class="s-img"><img src="../assets/img/ingredients-market.jpg" alt="" loading="lazy"></span><span class="s-en">Environment</span><span class="s-ttl">環境</span><span class="s-txt">量り売りで、食べきれる分だけ。食品ロスを減らし、テイクアウトには環境に配慮した容器を使っています。</span><span class="s-more">詳しく見る</span></a>
+<a class="s-card rv" style="--d:2" href="#"><span class="s-kan" aria-hidden="true">三</span><span class="s-img"><img src="../assets/img/team-outdoor.jpg" alt="" loading="lazy"></span><span class="s-en">Community</span><span class="s-ttl">地域と人</span><span class="s-txt">日本の各地で、ともに働く仲間を育てています。お店のある街の行事にも、少しずつ参加しています。</span><span class="s-more">詳しく見る</span></a></div>
+  </div>
+</section>
+
+<section class="sec" id="stores" aria-labelledby="stores-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">陸</span><div><p class="en-i">Shop</p><h2 id="stores-ttl">店舗情報</h2><p class="lead">朱色の印にふれると、そのエリアのお店が見られます。</p></div></div>
+    <div class="store-grid">
+      <div class="rv"><div class="map" style="aspect-ratio:461/501"><svg class="map-dots" viewBox="0 0 461 501" role="img" aria-label="店舗のある主なエリアを示した日本の簡略図"><g><circle cx="40.0" cy="491.4" r="3.3"/><circle cx="30.0" cy="481.4" r="3.3"/><circle cx="40.0" cy="481.4" r="3.3"/><circle cx="50.0" cy="481.4" r="3.3"/><circle cx="30.0" cy="471.4" r="3.3"/><circle cx="40.0" cy="471.4" r="3.3"/><circle cx="50.0" cy="471.4" r="3.3"/><circle cx="60.0" cy="471.4" r="3.3"/><circle cx="30.0" cy="461.4" r="3.3"/><circle cx="40.0" cy="461.4" r="3.3"/><circle cx="50.0" cy="461.4" r="3.3"/><circle cx="60.0" cy="461.4" r="3.3"/><circle cx="20.0" cy="451.4" r="3.3"/><circle cx="30.0" cy="451.4" r="3.3"/><circle cx="40.0" cy="451.4" r="3.3"/><circle cx="50.0" cy="451.4" r="3.3"/><circle cx="60.0" cy="451.4" r="3.3"/><circle cx="20.0" cy="441.4" r="3.3"/><circle cx="30.0" cy="441.4" r="3.3"/><circle cx="40.0" cy="441.4" r="3.3"/><circle cx="50.0" cy="441.4" r="3.3"/><circle cx="60.0" cy="441.4" r="3.3"/><circle cx="20.0" cy="431.4" r="3.3"/><circle cx="30.0" cy="431.4" r="3.3"/><circle cx="40.0" cy="431.4" r="3.3"/><circle cx="50.0" cy="431.4" r="3.3"/><circle cx="60.0" cy="431.4" r="3.3"/><circle cx="100.0" cy="431.4" r="3.3"/><circle cx="10.0" cy="421.4" r="3.3"/><circle cx="20.0" cy="421.4" r="3.3"/><circle cx="30.0" cy="421.4" r="3.3"/><circle cx="40.0" cy="421.4" r="3.3"/><circle cx="50.0" cy="421.4" r="3.3"/><circle cx="60.0" cy="421.4" r="3.3"/><circle cx="90.0" cy="421.4" r="3.3"/><circle cx="100.0" cy="421.4" r="3.3"/><circle cx="110.0" cy="421.4" r="3.3"/><circle cx="120.0" cy="421.4" r="3.3"/><circle cx="20.0" cy="411.4" r="3.3"/><circle cx="30.0" cy="411.4" r="3.3"/><circle cx="40.0" cy="411.4" r="3.3"/><circle cx="50.0" cy="411.4" r="3.3"/><circle cx="60.0" cy="411.4" r="3.3"/><circle cx="90.0" cy="411.4" r="3.3"/><circle cx="100.0" cy="411.4" r="3.3"/><circle cx="110.0" cy="411.4" r="3.3"/><circle cx="120.0" cy="411.4" r="3.3"/><circle cx="130.0" cy="411.4" r="3.3"/><circle cx="180.0" cy="411.4" r="3.3"/><circle cx="40.0" cy="401.4" r="3.3"/><circle cx="50.0" cy="401.4" r="3.3"/><circle cx="100.0" cy="401.4" r="3.3"/><circle cx="110.0" cy="401.4" r="3.3"/><circle cx="120.0" cy="401.4" r="3.3"/><circle cx="130.0" cy="401.4" r="3.3"/><circle cx="140.0" cy="401.4" r="3.3"/><circle cx="170.0" cy="401.4" r="3.3"/><circle cx="180.0" cy="401.4" r="3.3"/><circle cx="190.0" cy="401.4" r="3.3"/><circle cx="50.0" cy="391.4" r="3.3"/><circle cx="60.0" cy="391.4" r="3.3"/><circle cx="70.0" cy="391.4" r="3.3"/><circle cx="80.0" cy="391.4" r="3.3"/><circle cx="100.0" cy="391.4" r="3.3"/><circle cx="110.0" cy="391.4" r="3.3"/><circle cx="120.0" cy="391.4" r="3.3"/><circle cx="130.0" cy="391.4" r="3.3"/><circle cx="140.0" cy="391.4" r="3.3"/><circle cx="170.0" cy="391.4" r="3.3"/><circle cx="180.0" cy="391.4" r="3.3"/><circle cx="190.0" cy="391.4" r="3.3"/><circle cx="200.0" cy="391.4" r="3.3"/><circle cx="50.0" cy="381.4" r="3.3"/><circle cx="60.0" cy="381.4" r="3.3"/><circle cx="70.0" cy="381.4" r="3.3"/><circle cx="80.0" cy="381.4" r="3.3"/><circle cx="90.0" cy="381.4" r="3.3"/><circle cx="120.0" cy="381.4" r="3.3"/><circle cx="170.0" cy="381.4" r="3.3"/><circle cx="180.0" cy="381.4" r="3.3"/><circle cx="190.0" cy="381.4" r="3.3"/><circle cx="200.0" cy="381.4" r="3.3"/><circle cx="70.0" cy="371.4" r="3.3"/><circle cx="80.0" cy="371.4" r="3.3"/><circle cx="90.0" cy="371.4" r="3.3"/><circle cx="100.0" cy="371.4" r="3.3"/><circle cx="110.0" cy="371.4" r="3.3"/><circle cx="120.0" cy="371.4" r="3.3"/><circle cx="160.0" cy="371.4" r="3.3"/><circle cx="170.0" cy="371.4" r="3.3"/><circle cx="180.0" cy="371.4" r="3.3"/><circle cx="190.0" cy="371.4" r="3.3"/><circle cx="200.0" cy="371.4" r="3.3"/><circle cx="210.0" cy="371.4" r="3.3"/><circle cx="220.0" cy="371.4" r="3.3"/><circle cx="230.0" cy="371.4" r="3.3"/><circle cx="240.0" cy="371.4" r="3.3"/><circle cx="250.0" cy="371.4" r="3.3"/><circle cx="260.0" cy="371.4" r="3.3"/><circle cx="80.0" cy="361.4" r="3.3"/><circle cx="90.0" cy="361.4" r="3.3"/><circle cx="100.0" cy="361.4" r="3.3"/><circle cx="110.0" cy="361.4" r="3.3"/><circle cx="120.0" cy="361.4" r="3.3"/><circle cx="130.0" cy="361.4" r="3.3"/><circle cx="140.0" cy="361.4" r="3.3"/><circle cx="150.0" cy="361.4" r="3.3"/><circle cx="160.0" cy="361.4" r="3.3"/><circle cx="170.0" cy="361.4" r="3.3"/><circle cx="180.0" cy="361.4" r="3.3"/><circle cx="190.0" cy="361.4" r="3.3"/><circle cx="200.0" cy="361.4" r="3.3"/><circle cx="210.0" cy="361.4" r="3.3"/><circle cx="220.0" cy="361.4" r="3.3"/><circle cx="230.0" cy="361.4" r="3.3"/><circle cx="240.0" cy="361.4" r="3.3"/><circle cx="250.0" cy="361.4" r="3.3"/><circle cx="260.0" cy="361.4" r="3.3"/><circle cx="290.0" cy="361.4" r="3.3"/><circle cx="90.0" cy="351.4" r="3.3"/><circle cx="100.0" cy="351.4" r="3.3"/><circle cx="110.0" cy="351.4" r="3.3"/><circle cx="120.0" cy="351.4" r="3.3"/><circle cx="130.0" cy="351.4" r="3.3"/><circle cx="140.0" cy="351.4" r="3.3"/><circle cx="150.0" cy="351.4" r="3.3"/><circle cx="160.0" cy="351.4" r="3.3"/><circle cx="170.0" cy="351.4" r="3.3"/><circle cx="180.0" cy="351.4" r="3.3"/><circle cx="190.0" cy="351.4" r="3.3"/><circle cx="200.0" cy="351.4" r="3.3"/><circle cx="210.0" cy="351.4" r="3.3"/><circle cx="220.0" cy="351.4" r="3.3"/><circle cx="230.0" cy="351.4" r="3.3"/><circle cx="240.0" cy="351.4" r="3.3"/><circle cx="250.0" cy="351.4" r="3.3"/><circle cx="260.0" cy="351.4" r="3.3"/><circle cx="270.0" cy="351.4" r="3.3"/><circle cx="290.0" cy="351.4" r="3.3"/><circle cx="300.0" cy="351.4" r="3.3"/><circle cx="130.0" cy="341.4" r="3.3"/><circle cx="140.0" cy="341.4" r="3.3"/><circle cx="150.0" cy="341.4" r="3.3"/><circle cx="160.0" cy="341.4" r="3.3"/><circle cx="170.0" cy="341.4" r="3.3"/><circle cx="180.0" cy="341.4" r="3.3"/><circle cx="190.0" cy="341.4" r="3.3"/><circle cx="200.0" cy="341.4" r="3.3"/><circle cx="210.0" cy="341.4" r="3.3"/><circle cx="220.0" cy="341.4" r="3.3"/><circle cx="230.0" cy="341.4" r="3.3"/><circle cx="240.0" cy="341.4" r="3.3"/><circle cx="250.0" cy="341.4" r="3.3"/><circle cx="260.0" cy="341.4" r="3.3"/><circle cx="270.0" cy="341.4" r="3.3"/><circle cx="280.0" cy="341.4" r="3.3"/><circle cx="290.0" cy="341.4" r="3.3"/><circle cx="300.0" cy="341.4" r="3.3"/><circle cx="310.0" cy="341.4" r="3.3"/><circle cx="190.0" cy="331.4" r="3.3"/><circle cx="200.0" cy="331.4" r="3.3"/><circle cx="210.0" cy="331.4" r="3.3"/><circle cx="220.0" cy="331.4" r="3.3"/><circle cx="230.0" cy="331.4" r="3.3"/><circle cx="240.0" cy="331.4" r="3.3"/><circle cx="250.0" cy="331.4" r="3.3"/><circle cx="260.0" cy="331.4" r="3.3"/><circle cx="270.0" cy="331.4" r="3.3"/><circle cx="280.0" cy="331.4" r="3.3"/><circle cx="290.0" cy="331.4" r="3.3"/><circle cx="300.0" cy="331.4" r="3.3"/><circle cx="310.0" cy="331.4" r="3.3"/><circle cx="190.0" cy="321.4" r="3.3"/><circle cx="200.0" cy="321.4" r="3.3"/><circle cx="210.0" cy="321.4" r="3.3"/><circle cx="220.0" cy="321.4" r="3.3"/><circle cx="230.0" cy="321.4" r="3.3"/><circle cx="240.0" cy="321.4" r="3.3"/><circle cx="250.0" cy="321.4" r="3.3"/><circle cx="260.0" cy="321.4" r="3.3"/><circle cx="270.0" cy="321.4" r="3.3"/><circle cx="280.0" cy="321.4" r="3.3"/><circle cx="290.0" cy="321.4" r="3.3"/><circle cx="300.0" cy="321.4" r="3.3"/><circle cx="310.0" cy="321.4" r="3.3"/><circle cx="200.0" cy="311.4" r="3.3"/><circle cx="210.0" cy="311.4" r="3.3"/><circle cx="220.0" cy="311.4" r="3.3"/><circle cx="230.0" cy="311.4" r="3.3"/><circle cx="240.0" cy="311.4" r="3.3"/><circle cx="250.0" cy="311.4" r="3.3"/><circle cx="260.0" cy="311.4" r="3.3"/><circle cx="270.0" cy="311.4" r="3.3"/><circle cx="280.0" cy="311.4" r="3.3"/><circle cx="290.0" cy="311.4" r="3.3"/><circle cx="300.0" cy="311.4" r="3.3"/><circle cx="310.0" cy="311.4" r="3.3"/><circle cx="200.0" cy="301.4" r="3.3"/><circle cx="210.0" cy="301.4" r="3.3"/><circle cx="220.0" cy="301.4" r="3.3"/><circle cx="230.0" cy="301.4" r="3.3"/><circle cx="240.0" cy="301.4" r="3.3"/><circle cx="250.0" cy="301.4" r="3.3"/><circle cx="260.0" cy="301.4" r="3.3"/><circle cx="270.0" cy="301.4" r="3.3"/><circle cx="280.0" cy="301.4" r="3.3"/><circle cx="290.0" cy="301.4" r="3.3"/><circle cx="300.0" cy="301.4" r="3.3"/><circle cx="310.0" cy="301.4" r="3.3"/><circle cx="210.0" cy="291.4" r="3.3"/><circle cx="240.0" cy="291.4" r="3.3"/><circle cx="250.0" cy="291.4" r="3.3"/><circle cx="260.0" cy="291.4" r="3.3"/><circle cx="270.0" cy="291.4" r="3.3"/><circle cx="280.0" cy="291.4" r="3.3"/><circle cx="290.0" cy="291.4" r="3.3"/><circle cx="300.0" cy="291.4" r="3.3"/><circle cx="310.0" cy="291.4" r="3.3"/><circle cx="250.0" cy="281.4" r="3.3"/><circle cx="260.0" cy="281.4" r="3.3"/><circle cx="270.0" cy="281.4" r="3.3"/><circle cx="280.0" cy="281.4" r="3.3"/><circle cx="290.0" cy="281.4" r="3.3"/><circle cx="300.0" cy="281.4" r="3.3"/><circle cx="310.0" cy="281.4" r="3.3"/><circle cx="320.0" cy="281.4" r="3.3"/><circle cx="260.0" cy="271.4" r="3.3"/><circle cx="270.0" cy="271.4" r="3.3"/><circle cx="280.0" cy="271.4" r="3.3"/><circle cx="290.0" cy="271.4" r="3.3"/><circle cx="300.0" cy="271.4" r="3.3"/><circle cx="310.0" cy="271.4" r="3.3"/><circle cx="320.0" cy="271.4" r="3.3"/><circle cx="280.0" cy="261.4" r="3.3"/><circle cx="290.0" cy="261.4" r="3.3"/><circle cx="300.0" cy="261.4" r="3.3"/><circle cx="310.0" cy="261.4" r="3.3"/><circle cx="320.0" cy="261.4" r="3.3"/><circle cx="280.0" cy="251.4" r="3.3"/><circle cx="290.0" cy="251.4" r="3.3"/><circle cx="300.0" cy="251.4" r="3.3"/><circle cx="310.0" cy="251.4" r="3.3"/><circle cx="320.0" cy="251.4" r="3.3"/><circle cx="290.0" cy="241.4" r="3.3"/><circle cx="300.0" cy="241.4" r="3.3"/><circle cx="310.0" cy="241.4" r="3.3"/><circle cx="320.0" cy="241.4" r="3.3"/><circle cx="330.0" cy="241.4" r="3.3"/><circle cx="290.0" cy="231.4" r="3.3"/><circle cx="300.0" cy="231.4" r="3.3"/><circle cx="310.0" cy="231.4" r="3.3"/><circle cx="320.0" cy="231.4" r="3.3"/><circle cx="330.0" cy="231.4" r="3.3"/><circle cx="340.0" cy="231.4" r="3.3"/><circle cx="300.0" cy="221.4" r="3.3"/><circle cx="310.0" cy="221.4" r="3.3"/><circle cx="320.0" cy="221.4" r="3.3"/><circle cx="330.0" cy="221.4" r="3.3"/><circle cx="340.0" cy="221.4" r="3.3"/><circle cx="300.0" cy="211.4" r="3.3"/><circle cx="310.0" cy="211.4" r="3.3"/><circle cx="320.0" cy="211.4" r="3.3"/><circle cx="330.0" cy="211.4" r="3.3"/><circle cx="340.0" cy="211.4" r="3.3"/><circle cx="300.0" cy="201.4" r="3.3"/><circle cx="310.0" cy="201.4" r="3.3"/><circle cx="320.0" cy="201.4" r="3.3"/><circle cx="330.0" cy="201.4" r="3.3"/><circle cx="340.0" cy="201.4" r="3.3"/><circle cx="300.0" cy="191.4" r="3.3"/><circle cx="310.0" cy="191.4" r="3.3"/><circle cx="320.0" cy="191.4" r="3.3"/><circle cx="330.0" cy="191.4" r="3.3"/><circle cx="340.0" cy="191.4" r="3.3"/><circle cx="300.0" cy="181.4" r="3.3"/><circle cx="310.0" cy="181.4" r="3.3"/><circle cx="320.0" cy="181.4" r="3.3"/><circle cx="330.0" cy="181.4" r="3.3"/><circle cx="340.0" cy="181.4" r="3.3"/><circle cx="300.0" cy="171.4" r="3.3"/><circle cx="310.0" cy="171.4" r="3.3"/><circle cx="320.0" cy="171.4" r="3.3"/><circle cx="330.0" cy="171.4" r="3.3"/><circle cx="340.0" cy="171.4" r="3.3"/><circle cx="300.0" cy="161.4" r="3.3"/><circle cx="310.0" cy="161.4" r="3.3"/><circle cx="320.0" cy="161.4" r="3.3"/><circle cx="330.0" cy="161.4" r="3.3"/><circle cx="310.0" cy="151.4" r="3.3"/><circle cx="320.0" cy="151.4" r="3.3"/><circle cx="330.0" cy="151.4" r="3.3"/><circle cx="300.0" cy="131.4" r="3.3"/><circle cx="310.0" cy="131.4" r="3.3"/><circle cx="300.0" cy="121.4" r="3.3"/><circle cx="310.0" cy="121.4" r="3.3"/><circle cx="320.0" cy="121.4" r="3.3"/><circle cx="330.0" cy="121.4" r="3.3"/><circle cx="300.0" cy="111.4" r="3.3"/><circle cx="310.0" cy="111.4" r="3.3"/><circle cx="320.0" cy="111.4" r="3.3"/><circle cx="330.0" cy="111.4" r="3.3"/><circle cx="370.0" cy="111.4" r="3.3"/><circle cx="380.0" cy="111.4" r="3.3"/><circle cx="390.0" cy="111.4" r="3.3"/><circle cx="400.0" cy="111.4" r="3.3"/><circle cx="300.0" cy="101.4" r="3.3"/><circle cx="310.0" cy="101.4" r="3.3"/><circle cx="320.0" cy="101.4" r="3.3"/><circle cx="330.0" cy="101.4" r="3.3"/><circle cx="340.0" cy="101.4" r="3.3"/><circle cx="350.0" cy="101.4" r="3.3"/><circle cx="360.0" cy="101.4" r="3.3"/><circle cx="370.0" cy="101.4" r="3.3"/><circle cx="380.0" cy="101.4" r="3.3"/><circle cx="390.0" cy="101.4" r="3.3"/><circle cx="400.0" cy="101.4" r="3.3"/><circle cx="410.0" cy="101.4" r="3.3"/><circle cx="300.0" cy="91.4" r="3.3"/><circle cx="310.0" cy="91.4" r="3.3"/><circle cx="320.0" cy="91.4" r="3.3"/><circle cx="330.0" cy="91.4" r="3.3"/><circle cx="340.0" cy="91.4" r="3.3"/><circle cx="350.0" cy="91.4" r="3.3"/><circle cx="360.0" cy="91.4" r="3.3"/><circle cx="370.0" cy="91.4" r="3.3"/><circle cx="380.0" cy="91.4" r="3.3"/><circle cx="390.0" cy="91.4" r="3.3"/><circle cx="400.0" cy="91.4" r="3.3"/><circle cx="410.0" cy="91.4" r="3.3"/><circle cx="420.0" cy="91.4" r="3.3"/><circle cx="430.0" cy="91.4" r="3.3"/><circle cx="310.0" cy="81.4" r="3.3"/><circle cx="320.0" cy="81.4" r="3.3"/><circle cx="330.0" cy="81.4" r="3.3"/><circle cx="340.0" cy="81.4" r="3.3"/><circle cx="350.0" cy="81.4" r="3.3"/><circle cx="360.0" cy="81.4" r="3.3"/><circle cx="370.0" cy="81.4" r="3.3"/><circle cx="380.0" cy="81.4" r="3.3"/><circle cx="390.0" cy="81.4" r="3.3"/><circle cx="400.0" cy="81.4" r="3.3"/><circle cx="410.0" cy="81.4" r="3.3"/><circle cx="420.0" cy="81.4" r="3.3"/><circle cx="430.0" cy="81.4" r="3.3"/><circle cx="440.0" cy="81.4" r="3.3"/><circle cx="340.0" cy="71.4" r="3.3"/><circle cx="350.0" cy="71.4" r="3.3"/><circle cx="360.0" cy="71.4" r="3.3"/><circle cx="370.0" cy="71.4" r="3.3"/><circle cx="380.0" cy="71.4" r="3.3"/><circle cx="390.0" cy="71.4" r="3.3"/><circle cx="400.0" cy="71.4" r="3.3"/><circle cx="410.0" cy="71.4" r="3.3"/><circle cx="420.0" cy="71.4" r="3.3"/><circle cx="430.0" cy="71.4" r="3.3"/><circle cx="440.0" cy="71.4" r="3.3"/><circle cx="340.0" cy="61.4" r="3.3"/><circle cx="350.0" cy="61.4" r="3.3"/><circle cx="360.0" cy="61.4" r="3.3"/><circle cx="370.0" cy="61.4" r="3.3"/><circle cx="380.0" cy="61.4" r="3.3"/><circle cx="390.0" cy="61.4" r="3.3"/><circle cx="400.0" cy="61.4" r="3.3"/><circle cx="410.0" cy="61.4" r="3.3"/><circle cx="420.0" cy="61.4" r="3.3"/><circle cx="430.0" cy="61.4" r="3.3"/><circle cx="440.0" cy="61.4" r="3.3"/><circle cx="340.0" cy="51.4" r="3.3"/><circle cx="350.0" cy="51.4" r="3.3"/><circle cx="360.0" cy="51.4" r="3.3"/><circle cx="370.0" cy="51.4" r="3.3"/><circle cx="380.0" cy="51.4" r="3.3"/><circle cx="390.0" cy="51.4" r="3.3"/><circle cx="400.0" cy="51.4" r="3.3"/><circle cx="410.0" cy="51.4" r="3.3"/><circle cx="420.0" cy="51.4" r="3.3"/><circle cx="430.0" cy="51.4" r="3.3"/><circle cx="440.0" cy="51.4" r="3.3"/><circle cx="340.0" cy="41.4" r="3.3"/><circle cx="350.0" cy="41.4" r="3.3"/><circle cx="360.0" cy="41.4" r="3.3"/><circle cx="370.0" cy="41.4" r="3.3"/><circle cx="380.0" cy="41.4" r="3.3"/><circle cx="390.0" cy="41.4" r="3.3"/><circle cx="340.0" cy="31.4" r="3.3"/><circle cx="350.0" cy="31.4" r="3.3"/><circle cx="360.0" cy="31.4" r="3.3"/><circle cx="370.0" cy="31.4" r="3.3"/><circle cx="380.0" cy="31.4" r="3.3"/><circle cx="340.0" cy="21.4" r="3.3"/><circle cx="350.0" cy="21.4" r="3.3"/><circle cx="360.0" cy="21.4" r="3.3"/><circle cx="350.0" cy="11.4" r="3.3"/></g></svg><div class="map-pin" data-dir="r" style="left:62.05%;top:66.55%" data-pin><button type="button" class="map-pin-btn" aria-expanded="false" aria-controls="pop-kanto"><span class="map-pin-bowl" aria-hidden="true"></span><span class="map-pin-label">関東<b>3</b>店</span></button><div class="map-pop" id="pop-kanto" role="dialog" aria-label="関東の店舗"><p class="map-pop-ttl">関東エリア<button type="button" class="map-pop-x" data-pop-close aria-label="閉じる">×</button></p><ul><li><a href="#store-kanto">池袋店<small>東京都豊島区</small></a></li><li><a href="#store-kanto">新宿店<small>東京都新宿区</small></a></li><li><a href="#store-kanto">横浜中華街店<small>神奈川県横浜市</small></a></li></ul></div></div><div class="map-pin" data-dir="t" style="left:45.18%;top:70.47%" data-pin><button type="button" class="map-pin-btn" aria-expanded="false" aria-controls="pop-tokai"><span class="map-pin-bowl" aria-hidden="true"></span><span class="map-pin-label">東海<b>1</b>店</span></button><div class="map-pop" id="pop-tokai" role="dialog" aria-label="東海の店舗"><p class="map-pop-ttl">東海エリア<button type="button" class="map-pop-x" data-pop-close aria-label="閉じる">×</button></p><ul><li><a href="#store-tokai">名古屋大須店<small>愛知県名古屋市</small></a></li></ul></div></div><div class="map-pin" data-dir="l" style="left:35.54%;top:73.51%" data-pin><button type="button" class="map-pin-btn" aria-expanded="false" aria-controls="pop-kansai"><span class="map-pin-bowl" aria-hidden="true"></span><span class="map-pin-label">関西<b>2</b>店</span></button><div class="map-pop" id="pop-kansai" role="dialog" aria-label="関西の店舗"><p class="map-pop-ttl">関西エリア<button type="button" class="map-pop-x" data-pop-close aria-label="閉じる">×</button></p><ul><li><a href="#store-kansai">三宮店<small>兵庫県神戸市</small></a></li><li><a href="#store-kansai">心斎橋店<small>大阪府大阪市</small></a></li></ul></div></div></div></div>
+      <div class="rv" style="--d:1">
+        <ul class="area">
+          <li id="store-kanto"><b>関東</b><span>池袋・新宿・横浜中華街</span><em>3</em></li>
+          <li id="store-tokai"><b>東海</b><span>名古屋大須</span><em>1</em></li>
+          <li id="store-kansai"><b>関西</b><span>三宮・心斎橋</span><em>2</em></li>
+        </ul>
+        <p class="tiny" style="margin:12px 0 26px">※店舗名・店舗数はデモ用のダミーです</p>
+        <a class="btn btn-main" href="#">店舗一覧を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec news" id="news" aria-labelledby="news-ttl">
+  <div class="wrap">
+    <div class="ch rv"><span class="ch-no" aria-hidden="true">漆</span><div><p class="en-i">News</p><h2 id="news-ttl">お知らせ</h2></div></div>
+    <ul class="news-list rv"><li><a class="news-card" href="#"><span class="nc-img"><img src="../assets/img/storefront-japan.jpg" alt="" loading="lazy"></span><span class="nc-meta"><time>2026.11.12</time><span class="nc-cat">新店</span></span><span class="nc-ttl">名古屋大須店 リニューアルオープンのお知らせ</span></a></li>
+<li><a class="news-card" href="#"><span class="nc-img"><img src="../assets/img/seasonal-banmen.jpg" alt="" loading="lazy"></span><span class="nc-meta"><time>2026.11.01</time><span class="nc-cat">商品</span></span><span class="nc-ttl">季節限定「秋の香り麻辣まぜ麺」はじまりました</span></a></li>
+<li><a class="news-card" href="#"><span class="nc-img"><img src="../assets/img/table-sharing.jpg" alt="" loading="lazy"></span><span class="nc-meta"><time>2026.10.20</time><span class="nc-cat">社会への取り組み</span></span><span class="nc-ttl">地域のこども食堂へ、食材の寄付を行いました</span></a></li></ul>
+    <div style="margin-top:28px;text-align:right"><a class="btn btn-line" href="#">一覧を見る</a></div>
+    <div class="news-foot">
+      <a class="line-bnr rv" href="#"><span class="ic"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span><span><b>LINE 友だち追加</b><span>会員カードとクーポンをお届けします。</span></span></a>
+      <div class="rv" style="--d:1"><ul class="insta"><li><a href="#" aria-label="Instagramの投稿を見る"><img src="../assets/img/hero-bowl.jpg" alt="" loading="lazy"></a></li><li><a href="#" aria-label="Instagramの投稿を見る"><img src="../assets/img/soup-mala.jpg" alt="" loading="lazy"></a></li><li><a href="#" aria-label="Instagramの投稿を見る"><img src="../assets/img/interior-wood.jpg" alt="" loading="lazy"></a></li><li><a href="#" aria-label="Instagramの投稿を見る"><img src="../assets/img/icecream.jpg" alt="" loading="lazy"></a></li><li><a href="#" aria-label="Instagramの投稿を見る"><img src="../assets/img/kitchen-prep.jpg" alt="" loading="lazy"></a></li><li><a href="#" aria-label="Instagramの投稿を見る"><img src="../assets/img/soup-tomato.jpg" alt="" loading="lazy"></a></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="fc" id="franchise" aria-labelledby="fc-ttl">
+  <div class="wrap">
+    <div class="fc-grid rv">
+      <div class="fc-img"><img src="../assets/img/kitchen-prep.jpg" alt="店で働くスタッフ（イメージ）" loading="lazy"></div>
+      <div class="fc-body"><span class="stamp" aria-hidden="true">募<br>集</span><p class="en-i">Partnership</p><h2 id="fc-ttl">一緒に広げませんか</h2><p>あたたかい一杯を、あなたの街にも。フランチャイズ加盟について、お気軽にご相談ください。</p><a class="btn btn-main" href="#contact" id="contact">お問い合わせ</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="ft-in">
+    <div class="ft-brand"><img class="logo ft-logo" src="../assets/img/logo_jp.png" alt="張亮麻辣燙 チョウリョウマーラータン" width="252" height="40"><p class="ft-catch">自分だけの一杯を、あたたかく。</p><ul class="sns"><li><a href="#" aria-label="LINE"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></a></li><li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/></svg></a></li><li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M14 3h3c.2 1.9 1.6 3.4 3.5 3.6v3c-1.3 0-2.5-.4-3.5-1v6.2A5.8 5.8 0 1 1 11 9v3.1a2.8 2.8 0 1 0 3 2.8z"/></svg></a></li><li><a href="#" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 4h4.5l4 5.6L17.3 4H20l-6.2 7.2L20.5 20H16l-4.3-6-5 6H4l6.5-7.6z"/></svg></a></li></ul></div>
+    <nav class="ft-nav" aria-label="フッターナビゲーション"><ul>
+      <li><a href="#soup">メニュー・食べ方</a></li><li><a href="#stores">店舗情報</a></li><li><a href="about.html">張亮について</a></li>
+      <li><a href="#social">社会への取り組み</a></li><li><a href="#news">お知らせ</a></li><li><a href="#contact">お問い合わせ</a></li></ul>
+      <ul class="ft-legal"><li><a href="#">プライバシーポリシー</a></li><li><a href="#">サイトのご利用について</a></li></ul>
+    </nav>
+  </div>
+  <div class="ft-bottom"><p>運営会社：株式会社〇〇〇〇（日本運営会社名・客先確認中）</p><p>© ZHANGLIANG MALATANG JAPAN</p></div>
+  <p class="ft-demo">本ページはデザイン確認用のデモです。写真はすべて仮素材（Unsplash）で、本番では撮影素材に差し替えます。数値・店舗情報はダミーです。</p>
+</footer>
+<script>
+(function(){
+var d=document,root=d.documentElement;root.classList.remove('no-js');root.classList.add('js');
+var SOUPS=[{"name": "麻辣", "kana": "マーラー", "heat": 3, "tint": "#E9573A", "badge": "人気No.1", "note": "※当社店舗の売上実績に基づく（デモ表記）", "desc": "花椒のしびれる香りと、毎朝炊く牛骨スープのコク。いちばん選ばれている定番の一杯。", "who": "はじめての方、本場の香りを味わいたい方に", "base": "牛骨スープ"}, {"name": "トマト", "kana": "ばんかつ", "heat": 0, "tint": "#F08A3C", "badge": "", "note": "", "desc": "完熟トマトのやさしい酸味。辛いものが苦手な方やお子さまにも。", "who": "辛さ0で楽しみたい方、お子さま連れに", "base": "トマトスープ"}, {"name": "きのこ", "kana": "姫松茸の和風だし", "heat": 0, "tint": "#B8936A", "badge": "", "note": "", "desc": "姫松茸のうま味をいかした、すっきり和風のだし。体にしみる、あっさり派の一杯。", "who": "あっさり派の方、〆まで飲み干したい方に", "base": "きのこだし"}, {"name": "トムヤムクン風", "kana": "", "heat": 2, "tint": "#E46A4E", "badge": "", "note": "", "desc": "レモングラスの爽やかな香りと、甘・酸・辛のバランス。", "who": "エスニック好きの方に", "base": "トムヤム風スープ"}, {"name": "酸辣金湯", "kana": "サンラーきんとう", "heat": 2, "tint": "#E7A93A", "badge": "", "note": "", "desc": "黄金色のスープに、ほどよい酸味と辛味。食欲がないときにも箸が進む。", "who": "さっぱり＆ピリ辛が好きな方に", "base": "酸辣スープ"}, {"name": "四川麻辣香鍋", "kana": "シャングォ", "heat": 4, "tint": "#C8452B", "badge": "", "note": "", "desc": "スープなしで炒め上げる、香ばしい“汁なし”スタイル。しっかり辛い派へ。", "who": "辛いもの好き、ごはんと合わせたい方に", "base": "汁なし（炒め）"}, {"name": "牛骨白湯", "kana": "パイタン", "heat": 0, "tint": "#C9B79A", "badge": "", "note": "", "desc": "毎朝店内で炊く牛骨スープを、そのまま味わうまろやかな白湯。", "who": "素材の味を楽しみたい方に", "base": "牛骨スープ"}, {"name": "秋の香り麻辣まぜ麺", "kana": "季節限定", "heat": 3, "tint": "#B4632F", "badge": "季節限定", "note": "", "desc": "香ばしい麻辣ダレを麺にからめる、秋だけのまぜ麺。", "who": "いつもと違う一杯を探している方に", "base": "まぜ麺（汁なし）"}];
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* header */
+var hd=d.querySelector('[data-header]');
+function onScroll(){if(hd)hd.classList.toggle('is-compact',window.scrollY>40)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(hd)root.style.setProperty('--hd-h',hd.offsetHeight+'px');
+var tg=d.querySelector('[data-menu-toggle]');
+if(tg)tg.addEventListener('click',function(){var o=d.body.classList.toggle('menu-open');tg.setAttribute('aria-expanded',o);if(hd)root.style.setProperty('--hd-h',hd.offsetHeight+'px')});
+d.querySelectorAll('.gnav a').forEach(function(a){a.addEventListener('click',function(){d.body.classList.remove('menu-open');if(tg)tg.setAttribute('aria-expanded','false')})});
+d.querySelectorAll('[data-dd] .dd-btn').forEach(function(b){b.addEventListener('click',function(){var li=b.closest('[data-dd]');var o=li.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){d.body.classList.remove('menu-open');if(tg)tg.setAttribute('aria-expanded','false');closePins()}});
+/* reveal */
+var rv=d.querySelectorAll('.rv');
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.01});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('is-in')})}
+/* soup switcher */
+var tabs=[].slice.call(d.querySelectorAll('[data-soup]'));
+function setSoup(i,focus){var s=SOUPS[i];if(!s)return;
+ tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+ d.querySelectorAll('[data-soup-img]').forEach(function(im){im.classList.toggle('is-active',+im.getAttribute('data-soup-img')===i)});
+ root.style.setProperty('--soup-c',s.tint);
+ var f=d.querySelectorAll('.soup-fade');f.forEach(function(el){el.classList.add('out')});
+ setTimeout(function(){
+  q('[data-soup-name]',s.name);q('[data-soup-kana]',s.kana);q('[data-soup-desc]',s.desc);q('[data-soup-who]',s.who);q('[data-soup-base]',s.base);
+  q('[data-soup-heatlabel]',['辛さ 0','ピリ辛','ちょい辛','中辛','大辛'][s.heat]);
+  d.querySelectorAll('[data-soup-badge]').forEach(function(b){b.textContent=s.badge;b.hidden=!s.badge});
+  d.querySelectorAll('[data-soup-note]').forEach(function(b){b.textContent=s.note;b.hidden=!s.note});
+  d.querySelectorAll('[data-soup-num]').forEach(function(b){b.textContent=('0'+(i+1)).slice(-2)});
+  d.querySelectorAll('[data-heat]').forEach(function(h){h.querySelectorAll('i').forEach(function(x,k){x.classList.toggle('on',k<s.heat)})});
+  f.forEach(function(el){el.classList.remove('out')});
+ },reduce?0:220);
+ if(focus)tabs[i].focus();
+}
+function q(sel,v){d.querySelectorAll(sel).forEach(function(el){el.textContent=v})}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){setSoup(i);t.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'})});
+ t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();setSoup(n,true)}})});
+if(tabs.length)setSoup(0);
+/* scatter */
+var sc=d.querySelector('[data-scatter]');
+if(sc){var mq=window.matchMedia('(min-width: 821px)');
+ function tick(){if(!mq.matches||reduce)return;var r=sc.getBoundingClientRect();var tot=sc.offsetHeight-window.innerHeight;var p=Math.min(1,Math.max(0,(-r.top+window.innerHeight*0.15)/(tot*0.75)));sc.style.setProperty('--p',p.toFixed(3))}
+ window.addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});window.addEventListener('resize',tick);tick();
+ if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sc.classList.add('is-in')}})},{threshold:.15});io2.observe(sc)}else sc.classList.add('is-in');
+ if(reduce)sc.style.setProperty('--p',1);
+}
+/* count up */
+var cs=d.querySelectorAll('[data-count]');
+function run(el){var to=+el.getAttribute('data-count');if(reduce){el.textContent=to.toLocaleString();return}var t0=null;function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1400);var e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+if('IntersectionObserver' in window){var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io3.unobserve(e.target)}})},{threshold:.4});cs.forEach(function(c){c.textContent='0';io3.observe(c)})}
+/* map pins */
+var pins=[].slice.call(d.querySelectorAll('[data-pin]'));
+function closePins(ex){pins.forEach(function(p){if(p!==ex){p.classList.remove('open');p.querySelector('button').setAttribute('aria-expanded','false')}})}
+var hover=window.matchMedia('(hover: hover) and (min-width: 821px)');
+pins.forEach(function(p){var b=p.querySelector('button');
+ b.addEventListener('click',function(e){e.stopPropagation();var o=hover.matches?true:!p.classList.contains('open');closePins(p);p.classList.toggle('open',o);b.setAttribute('aria-expanded',o)});
+ p.addEventListener('mouseenter',function(){if(hover.matches){closePins(p);p.classList.add('open');b.setAttribute('aria-expanded','true')}});
+ p.addEventListener('mouseleave',function(){if(hover.matches){p.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+ var x=p.querySelector('[data-pop-close]');if(x)x.addEventListener('click',function(e){e.stopPropagation();closePins()});
+});
+d.addEventListener('click',function(e){if(!e.target.closest('[data-pin]'))closePins()});
+})();
+</script>
+</body>
+</html>

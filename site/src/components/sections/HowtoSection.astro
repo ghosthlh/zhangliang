@@ -1,0 +1,23 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { sectionIds } from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+  variant: 'summary' | 'full';
+}
+const { locale, variant } = Astro.props;
+const t = messages[locale];
+---
+<section id={sectionIds.howto} class="section" data-section={sectionIds.howto}>
+  <div class="shell">
+    <h2>{t.sections.howto}</h2>
+    <p>{t.howto.summary}</p>
+    {variant === 'full' && (
+      <ol class="howto-steps">
+        {t.howto.steps.map((step) => <li>{step}</li>)}
+      </ol>
+    )}
+  </div>
+</section>

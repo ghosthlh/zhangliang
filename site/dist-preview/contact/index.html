@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>お問い合わせ｜飲食店のプレビュー</title><meta name="description" content="連絡窓口はまだ有効になっていません。このページは送信できません。"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="16x16"><link rel="stylesheet" href="/_astro/SiteLayout.CuK1sLbp.css"></head><body><a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><div class="shell"><a class="brand" href="/">飲食店のプレビュー</a><nav class="site-nav" aria-label="主要ナビゲーション"><ul><li class="nav-group"><a href="/menu/">メニュー</a><details class="menu-sections"><summary>メニューの項目</summary><ul><li><a href="/menu/#menu-soup">スープ</a></li><li><a href="/menu/#zukan">食材図鑑</a></li><li><a href="/menu/#howto">食べ方</a></li><li><a href="/menu/#allergy">アレルギー</a></li></ul></details></li><li><a href="/stores/">店舗</a></li><li><a href="/about/">ブランド</a></li><li><a href="/sustainability/">社会への取り組み</a></li><li><a href="/news/">お知らせ</a></li></ul></nav><nav class="language-switch" aria-label="言語"><ul><li><span lang="ja">日本語</span></li><li><a href="/en/contact/" lang="en">English</a></li><li><a href="/zh/contact/" lang="zh-CN">简体中文</a></li></ul></nav><a class="header-contact" href="/contact/" aria-current="page">お問い合わせ</a></div></header><main id="main" tabindex="-1"><div class="page-intro"><div class="shell"><nav class="breadcrumbs" aria-label="パンくず"><ol><li><a href="/">ホーム</a></li><li aria-current="page">お問い合わせ</li></ol></nav><h1>お問い合わせ</h1><p class="status-note">これはローカルの演習です。内容は送信されず、保存されません。正式な窓口ではありません。</p><p class="sample-flag">架空のサンプル</p><p>架空のサンプルを使ってください。架空の顧客、demo@example.invalid、000-0000-0000 を自動で入れられます。</p><noscript><p>スクリプトが無効です。説明は読めますが、入力や送信はできません。</p></noscript><div id="contact-drill" class="contact-drill" hidden></div><template id="contact-drill-template"><div data-panel="edit"><p>種類、名前、よみがな、メール、電話、内容、演習説明の確認は必須です。会社名は任意です。実在の個人情報は入れないでください。</p><div class="contact-fields"><label>種類<select data-field="type" autocomplete="off"><option value="">選択してください</option><option value="store-product">店舗・商品</option><option value="franchise">加盟</option><option value="property">物件の提案</option><option value="media-other">メディア・その他</option></select></label><label>名前<input data-field="name" type="text" autocomplete="off"></label><label>よみがな<input data-field="reading" type="text" autocomplete="off"></label><label>メール<input data-field="email" type="text" inputmode="email" autocomplete="off"></label><label>電話<input data-field="phone" type="text" inputmode="tel" autocomplete="off"></label><label>会社名<input data-field="company" type="text" autocomplete="off"></label><label>内容<textarea data-field="message" autocomplete="off"></textarea></label><label class="contact-check"><input data-field="demoRead" type="checkbox" autocomplete="off"><span>上の演習説明を読みました。これはプライバシーポリシーへの同意ではありません。</span></label></div><ul data-errors class="contact-error" hidden></ul><div class="contact-actions"><button type="button" data-action="sample">架空のサンプルを入れる</button><button type="button" data-action="review">確認へ</button></div></div><div data-panel="confirm" hidden><h2 data-confirm-title tabindex="-1">入力内容の確認</h2><dl data-summary></dl><div class="contact-actions"><button type="button" data-action="back">修正に戻る</button><button type="button" data-action="finish">演習を終える</button></div></div><div data-panel="done" hidden><p data-done class="status-note" tabindex="-1"></p></div></template><div><script>'use strict';
+
+const CONTACT_TYPES = ['store-product', 'franchise', 'property', 'media-other'];
+function parseContactType(value) {
+  if (typeof value !== 'string') return undefined;
+  return CONTACT_TYPES.includes(value) ? value : undefined;
+}
+function invalidFields(draft) {
+  const type = typeof draft.type === 'string' ? draft.type.trim() : '';
+  const name = typeof draft.name === 'string' ? draft.name.trim() : '';
+  const reading = typeof draft.reading === 'string' ? draft.reading.trim() : '';
+  const email = typeof draft.email === 'string' ? draft.email.trim() : '';
+  const phone = typeof draft.phone === 'string' ? draft.phone.trim() : '';
+  const message = typeof draft.message === 'string' ? draft.message.trim() : '';
+  const fields = [];
+  if (!parseContactType(type)) fields.push('type');
+  if (!name) fields.push('name');
+  if (!reading) fields.push('reading');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.push('email');
+  if (!phone) fields.push('phone');
+  if (!message) fields.push('message');
+  if (draft.demoRead !== true) fields.push('demoRead');
+  return fields;
+}
+function normalizedDraft(draft) {
+  return {
+    type: draft.type.trim(),
+    name: draft.name.trim(),
+    reading: draft.reading.trim(),
+    email: draft.email.trim(),
+    phone: draft.phone.trim(),
+    company: typeof draft.company === 'string' ? draft.company.trim() : '',
+    message: draft.message.trim(),
+    demoRead: draft.demoRead === true,
+  };
+}
+
+const copy = {"errors":{"type":"種類を選んでください。","name":"名前を入力してください。","reading":"よみがなを入力してください。","email":"メールの形式を確認してください。","phone":"電話を入力してください。","message":"内容を入力してください。","demoRead":"演習説明の確認が必要です。"},"samples":{"name":"架空の顧客","reading":"かくうのこきゃく","email":"demo@example.invalid","phone":"000-0000-0000","company":"架空の会社","message":"架空の確認用です。送信しません。"},"labels":{"type":"種類","name":"名前","reading":"よみがな","email":"メール","phone":"電話","company":"会社名","message":"内容","demoRead":"演習説明"},"types":{"store-product":"店舗・商品","franchise":"加盟","property":"物件の提案","media-other":"メディア・その他"},"companyEmpty":"未入力","demoYes":"演習説明を確認済み","done":"演習は完了しました。内容は送信していません。"};
+
+(function () {
+  function boot() {
+    var mount = document.getElementById('contact-drill');
+    var template = document.getElementById('contact-drill-template');
+    if (!mount || !template || template.tagName !== 'TEMPLATE' || mount.getAttribute('data-ready') === '1') return;
+    mount.setAttribute('data-ready', '1');
+    mount.appendChild(template.content.cloneNode(true));
+    mount.hidden = false;
+    var edit = mount.querySelector('[data-panel="edit"]');
+    var confirmPanel = mount.querySelector('[data-panel="confirm"]');
+    var donePanel = mount.querySelector('[data-panel="done"]');
+    var errors = mount.querySelector('[data-errors]');
+    var summary = mount.querySelector('[data-summary]');
+    var confirmTitle = mount.querySelector('[data-confirm-title]');
+    var doneText = mount.querySelector('[data-done]');
+    var typeField = mount.querySelector('[data-field="type"]');
+    var nameField = mount.querySelector('[data-field="name"]');
+    var readingField = mount.querySelector('[data-field="reading"]');
+    var emailField = mount.querySelector('[data-field="email"]');
+    var phoneField = mount.querySelector('[data-field="phone"]');
+    var companyField = mount.querySelector('[data-field="company"]');
+    var messageField = mount.querySelector('[data-field="message"]');
+    var demoField = mount.querySelector('[data-field="demoRead"]');
+    if (!edit || !confirmPanel || !donePanel || !errors || !summary || !confirmTitle || !doneText) return;
+    if (!typeField || !nameField || !readingField || !emailField || !phoneField || !companyField || !messageField || !demoField) return;
+    var step = 'edit';
+    var draft = null;
+    var requested = parseContactType(new URLSearchParams(window.location.search).get('type'));
+    if (requested) typeField.value = requested;
+    function show(next) {
+      step = next;
+      edit.hidden = next !== 'edit';
+      confirmPanel.hidden = next !== 'confirm';
+      donePanel.hidden = next !== 'done';
+    }
+    function readDraft() {
+      return {
+        type: typeField.value,
+        name: nameField.value,
+        reading: readingField.value,
+        email: emailField.value,
+        phone: phoneField.value,
+        company: companyField.value,
+        message: messageField.value,
+        demoRead: demoField.checked,
+      };
+    }
+    function writeErrors(fields) {
+      errors.replaceChildren();
+      for (var i = 0; i < fields.length; i += 1) {
+        var item = document.createElement('li');
+        item.textContent = copy.errors[fields[i]];
+        errors.appendChild(item);
+      }
+      if (fields.length) errors.removeAttribute('hidden');
+      else errors.setAttribute('hidden', '');
+    }
+    function renderSummary(value) {
+      summary.replaceChildren();
+      var rows = [
+        ['type', copy.types[value.type] || ''],
+        ['name', value.name],
+        ['reading', value.reading],
+        ['email', value.email],
+        ['phone', value.phone],
+        ['company', value.company || copy.companyEmpty],
+        ['message', value.message],
+        ['demoRead', copy.demoYes],
+      ];
+      for (var i = 0; i < rows.length; i += 1) {
+        var term = document.createElement('dt');
+        term.textContent = copy.labels[rows[i][0]];
+        var detail = document.createElement('dd');
+        detail.textContent = rows[i][1];
+        summary.appendChild(term);
+        summary.appendChild(detail);
+      }
+    }
+    function clearFields() {
+      var controls = edit.querySelectorAll('[data-field]');
+      for (var i = 0; i < controls.length; i += 1) {
+        var control = controls[i];
+        if (control.type === 'checkbox') control.checked = false;
+        else control.value = '';
+      }
+    }
+    function review() {
+      var problems = invalidFields(readDraft());
+      writeErrors(problems);
+      if (problems.length) {
+        draft = null;
+        show('edit');
+        var first = edit.querySelector('[data-field="' + problems[0] + '"]');
+        if (first && typeof first.focus === 'function') first.focus();
+        return;
+      }
+      draft = normalizedDraft(readDraft());
+      renderSummary(draft);
+      show('confirm');
+      confirmTitle.focus();
+    }
+    function finish() {
+      if (step !== 'confirm' || !draft || invalidFields(draft).length) return;
+      draft = null;
+      clearFields();
+      summary.replaceChildren();
+      doneText.textContent = copy.done;
+      show('done');
+      doneText.focus();
+    }
+    function fillSample() {
+      if (!parseContactType(typeField.value)) typeField.value = 'store-product';
+      nameField.value = copy.samples.name;
+      readingField.value = copy.samples.reading;
+      emailField.value = copy.samples.email;
+      phoneField.value = copy.samples.phone;
+      companyField.value = copy.samples.company;
+      messageField.value = copy.samples.message;
+      demoField.checked = true;
+    }
+    mount.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      var button = target.closest('button');
+      if (!button || !mount.contains(button)) return;
+      var action = button.getAttribute('data-action');
+      if (action === 'sample') fillSample();
+      else if (action === 'review') review();
+      else if (action === 'back') {
+        draft = null;
+        show('edit');
+        typeField.focus();
+      } else if (action === 'finish') finish();
+    });
+    mount.addEventListener('keydown', function (event) {
+      if (step !== 'edit' || event.key !== 'Enter' || event.isComposing) return;
+      var target = event.target;
+      if (!target || target.tagName !== 'INPUT' || target.type === 'checkbox') return;
+      event.preventDefault();
+      review();
+    });
+    show('edit');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
+</script></div></div></div></main><footer class="site-footer"><div class="shell"><nav class="footer-nav" aria-label="フッター"><ul><li><a href="/menu/">メニュー</a></li><li><a href="/stores/">店舗</a></li><li><a href="/about/">ブランド</a></li><li><a href="/sustainability/">社会への取り組み</a></li><li><a href="/news/">お知らせ</a></li><li><a href="/contact/" aria-current="page">加盟とお問い合わせ</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/terms/">利用規約</a></li></ul></nav><p class="local-note">このページはローカル確認用です。</p></div></footer></body></html>

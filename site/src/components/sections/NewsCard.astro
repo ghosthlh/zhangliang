@@ -1,0 +1,27 @@
+---
+import type { Locale, NewsEntry } from '../../data/types';
+import { hasDetailLink } from '../../data/select';
+import { messages } from '../../i18n/messages';
+import { categoryHref, newsDetailHref } from '../../site/routes';
+import SampleFlag from './SampleFlag.astro';
+
+interface Props {
+  locale: Locale;
+  entry: NewsEntry;
+  heading: 'h2' | 'h3';
+}
+const { locale, entry, heading } = Astro.props;
+const t = messages[locale];
+const href = hasDetailLink(entry) ? newsDetailHref(locale, entry.slug) : undefined;
+const category = entry.category;
+const Heading = heading;
+---
+<article class="news-card">
+  <Heading>
+    {href ? <a href={href}>{entry.title}</a> : entry.title}
+  </Heading>
+  <p>{t.newsPage.articleDate} <time datetime={entry.publishedAt}>{entry.publishedAt}</time></p>
+  {entry.summary && <p>{entry.summary}</p>}
+  {category && <p>{t.newsPage.categoryLabel} <a href={categoryHref(locale, category)}>{t.newsPage.categories[category]}</a></p>}
+  {entry.approval === 'sample' && <SampleFlag label={t.sampleFlag} />}
+</article>

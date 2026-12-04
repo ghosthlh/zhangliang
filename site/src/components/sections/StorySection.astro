@@ -1,0 +1,19 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { sectionIds } from '../../site/routes';
+import BrandNumbers from './BrandNumbers.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<section id={sectionIds.story} class="section" data-section={sectionIds.story}>
+  <div class="shell">
+    <h2>{t.sections.story}</h2>
+    <p class="empty-state">{t.empty}</p>
+    <BrandNumbers locale={locale} variant="summary" />
+  </div>
+</section>

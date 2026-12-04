@@ -1,0 +1,46 @@
+---
+import AboutPage from '../components/pages/AboutPage.astro';
+import ContactPage from '../components/pages/ContactPage.astro';
+import HomePage from '../components/pages/HomePage.astro';
+import MenuPage from '../components/pages/MenuPage.astro';
+import NewsDetailPage from '../components/pages/NewsDetailPage.astro';
+import NewsListPage from '../components/pages/NewsListPage.astro';
+import PolicyPage from '../components/pages/PolicyPage.astro';
+import StoresPage from '../components/pages/StoresPage.astro';
+import SustainabilityPage from '../components/pages/SustainabilityPage.astro';
+import { getPublishedContent, loadNews } from '../data/content';
+import type { Locale } from '../data/types';
+import { messages } from '../i18n/messages';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteModeFromAstro } from '../site/mode';
+import { getContentStaticPaths, getStaticPathsForTarget, getUtilityStaticPaths, type NewsView, type PageKey, type UtilityPageKey } from '../site/routes';
+
+export async function getStaticPaths() {
+  const entries = await loadNews();
+  return [...getStaticPathsForTarget(), ...getUtilityStaticPaths(), ...getContentStaticPaths(siteModeFromAstro(), entries)];
+}
+
+interface Props {
+  pageKey: PageKey | UtilityPageKey;
+  locale: Locale;
+  newsView?: NewsView;
+}
+
+const { pageKey, locale, newsView } = Astro.props as Props;
+const article = newsView?.kind === 'detail'
+  ? (await getPublishedContent(locale)).news.find((item) => item.slug === newsView.slug)
+  : undefined;
+const documentTitle = article ? `${article.title}｜${messages[locale].siteName}` : undefined;
+const documentDescription = article?.summary;
+---
+<SiteLayout locale={locale} pageKey={pageKey} newsView={newsView} documentTitle={documentTitle} documentDescription={documentDescription}>
+  {pageKey === 'home' && <HomePage locale={locale} />}
+  {pageKey === 'menu' && <MenuPage locale={locale} />}
+  {pageKey === 'about' && <AboutPage locale={locale} />}
+  {pageKey === 'stores' && <StoresPage locale={locale} />}
+  {pageKey === 'sustainability' && <SustainabilityPage locale={locale} />}
+  {pageKey === 'news' && newsView?.kind === 'detail' && <NewsDetailPage locale={locale} slug={newsView.slug} />}
+  {pageKey === 'news' && newsView?.kind !== 'detail' && <NewsListPage locale={locale} category={newsView?.kind === 'category' ? newsView.category : undefined} />}
+  {pageKey === 'contact' && <ContactPage locale={locale} />}
+  {(pageKey === 'privacy' || pageKey === 'terms') && <PolicyPage locale={locale} pageKey={pageKey} />}
+</SiteLayout>

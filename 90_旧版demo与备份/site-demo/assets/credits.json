@@ -1,0 +1,240 @@
+[
+  {
+    "file": "img/logo.png",
+    "media": "image",
+    "source": "client asset",
+    "credit": "張亮麻辣燙 ロゴ（客户提供）",
+    "purpose": "ブランドマーク",
+    "reads_as": "中国麻辣燙チェーンの公式ロゴ"
+  },
+  {
+    "file": "img/hero-bowl.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "見た瞬間に一杯の麻辣燙だとわかり、湯気とともに食欲をそそる主 visual",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/soup-mala.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1555126634-323283e090fa",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "麻辣スープの深い赤褐色と辛さのイメージ",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/soup-kinoko.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1547592166-23ac45744acd",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "きのこ和風スープのあっさりとした優しい見た目",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/soup-hakutang.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "白湯スープの清潔でまろやかな印象",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/soup-golden.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "酸辣金湯の黄金色",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/soup-tomato.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1604152135912-04a022e23696",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "トマトスープの明るいオレンジ色",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/soup-tomyam.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1596797038530-2c107229654b",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "冬陰功風味のハーブと赤いスープ",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/soup-xiangguo.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "四川麻辣香鍋の汁なし鍋のぼリューム",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/seasonal-banmen.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1526318896980-cf78c088247c",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "季節限定拌麺の汁なし麺のイメージ",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/veggie-bowl.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1540420773420-3366772f4999",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "彩り豊かな食材の多さ（こだわり・選べる楽しさ）",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/ingredients-board.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1466637574441-749b8f19452f",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "野菜ときのこの新鮮さ（毎日の仕込み）",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/ingredients-market.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1488459716781-31db52582fe9",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "市場から仕入れる新鮮な野菜",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/steamers.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1563245372-f21724e3856d",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "丸焼き・具材の variety",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/bowl-bright.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1490645935967-10de6ba17061",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "できたての一杯",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/bowl-colorful.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "具だくさんの一鍋",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/kitchen-prep.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1556910103-1c02745aae4d",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "スタッフが毎日仕込みをする姿（食と安心）",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/table-sharing.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "家族や友人で囲む食卓（地域と人・売れ筋）",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/team-outdoor.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "笑顔のスタッフたち（地域と人・採用・加盟）",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/icecream.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "食後のミニソフトサービス",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/interior-bright.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "明るく清潔な店内",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/interior-wood.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1552566626-52f8b828add9",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "あたたかな店内の雰囲気",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/storefront-japan.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1480796927426-f609979314bd",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "日本の街に馴染む店舗の姿（日本1号店・店舗情報）",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  },
+  {
+    "file": "img/japan-torii.jpg",
+    "media": "image",
+    "remote-origin": "https://images.unsplash.com/photo-1492571350019-22de08371fd3",
+    "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+    "generated": false,
+    "purpose": "日本の風景（ローカライズの雰囲気）",
+    "reads_as": "日本の麻辣燙レストランの食写真",
+    "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+  }
+]

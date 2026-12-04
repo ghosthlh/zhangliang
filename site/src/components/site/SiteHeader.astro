@@ -1,0 +1,64 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { siteModeFromAstro } from '../../site/mode';
+import { contactHref, hrefFor, menuSubnav, primaryNav, type LayoutPageKey, type NewsView, type PrimaryNavKey } from '../../site/routes';
+import LanguageLinks from './LanguageLinks.astro';
+
+interface Props {
+  locale: Locale;
+  pageKey: LayoutPageKey;
+  newsView?: NewsView;
+}
+const { locale, pageKey, newsView } = Astro.props;
+const t = messages[locale];
+const mode = siteModeFromAstro();
+const labels: Record<PrimaryNavKey, string> = {
+  menu: t.nav.menu,
+  stores: t.nav.stores,
+  about: t.nav.about,
+  sustainability: t.nav.sustainability,
+  news: t.nav.news,
+};
+const anchorLabels = {
+  menuSoup: t.sections.menuSoup,
+  zukan: t.sections.zukan,
+  howto: t.sections.howto,
+  allergy: t.sections.allergy,
+};
+const links = primaryNav(locale, mode);
+const menuLinks = menuSubnav(locale, mode);
+const contact = contactHref(locale, mode);
+---
+<header class="site-header">
+  <div class="shell">
+    <a class="brand" href={hrefFor('home', locale)} aria-current={pageKey === 'home' ? 'page' : undefined}>{t.siteName}</a>
+    <nav class="site-nav" aria-label={t.navLabel}>
+      <ul>
+        {links.map((link) => (
+          <li class={link.pageKey === 'menu' ? 'nav-group' : undefined}>
+            {link.pageKey === 'menu' ? (
+              <>
+                <a href={link.href} aria-current={link.pageKey === pageKey ? 'page' : undefined}>{labels[link.pageKey]}</a>
+                {menuLinks.length > 0 && (
+                  <details class="menu-sections">
+                    <summary>{t.nav.menuToggle}</summary>
+                    <ul>
+                      {menuLinks.map((item) => (
+                        <li><a href={item.href}>{anchorLabels[item.key]}</a></li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
+              </>
+            ) : (
+              <a href={link.href} aria-current={link.pageKey === pageKey ? 'page' : undefined}>{labels[link.pageKey]}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <LanguageLinks locale={locale} pageKey={pageKey} newsView={newsView} />
+    {contact && <a class="header-contact" href={contact} aria-current={pageKey === 'contact' ? 'page' : undefined}>{t.headings.contact}</a>}
+  </div>
+</header>

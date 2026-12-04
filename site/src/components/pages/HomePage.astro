@@ -1,0 +1,38 @@
+---
+import type { Locale } from '../../data/types';
+import { getPublishedContent } from '../../data/content';
+import { messages } from '../../i18n/messages';
+import { sectionIds } from '../../site/routes';
+import ContactSection from '../sections/ContactSection.astro';
+import HeroMedia from '../sections/HeroMedia.astro';
+import HowtoSection from '../sections/HowtoSection.astro';
+import KodawariSection from '../sections/KodawariSection.astro';
+import NewsSection from '../sections/NewsSection.astro';
+import ResponsibilityBlocks from '../sections/ResponsibilityBlocks.astro';
+import SocialSection from '../sections/SocialSection.astro';
+import SoupSection from '../sections/SoupSection.astro';
+import StoreSection from '../sections/StoreSection.astro';
+import StorySection from '../sections/StorySection.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const content = await getPublishedContent(locale);
+const t = messages[locale];
+---
+<div class="hero">
+  <div class="shell">
+    <h1>{t.headings.home}</h1>
+    <HeroMedia locale={locale} />
+  </div>
+</div>
+<SoupSection locale={locale} id={sectionIds.soup} title={t.sections.soup} items={content.broths} linked={true} />
+<KodawariSection locale={locale} items={content.ingredients} categories={content.categories} />
+<HowtoSection locale={locale} variant="summary" />
+<StorySection locale={locale} />
+<StoreSection locale={locale} groups={content.storeGroups} />
+<NewsSection locale={locale} items={content.news} />
+<ResponsibilityBlocks locale={locale} items={content.responsibility} variant="summary" />
+<SocialSection locale={locale} />
+<ContactSection locale={locale} />

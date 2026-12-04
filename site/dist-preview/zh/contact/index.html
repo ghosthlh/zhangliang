@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>联系｜餐饮品牌预览</title><meta name="description" content="联系渠道尚未启用。此页不能发送内容。"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="16x16"><link rel="stylesheet" href="/_astro/SiteLayout.CuK1sLbp.css"></head><body><a class="skip-link" href="#main">跳到主要内容</a><header class="site-header"><div class="shell"><a class="brand" href="/zh/">餐饮品牌预览</a><nav class="site-nav" aria-label="主导航"><ul><li class="nav-group"><a href="/zh/menu/">菜单</a><details class="menu-sections"><summary>菜单栏目</summary><ul><li><a href="/zh/menu/#menu-soup">汤底</a></li><li><a href="/zh/menu/#zukan">食材图鉴</a></li><li><a href="/zh/menu/#howto">吃法</a></li><li><a href="/zh/menu/#allergy">过敏原</a></li></ul></details></li><li><a href="/zh/stores/">门店</a></li><li><a href="/zh/about/">品牌</a></li><li><a href="/zh/sustainability/">社会责任</a></li><li><a href="/zh/news/">资讯</a></li></ul></nav><nav class="language-switch" aria-label="语言"><ul><li><a href="/contact/" lang="ja">日本語</a></li><li><a href="/en/contact/" lang="en">English</a></li><li><span lang="zh-CN">简体中文</span></li></ul></nav><a class="header-contact" href="/zh/contact/" aria-current="page">联系</a></div></header><main id="main" tabindex="-1"><div class="page-intro"><div class="shell"><nav class="breadcrumbs" aria-label="面包屑"><ol><li><a href="/zh/">首页</a></li><li aria-current="page">联系</li></ol></nav><h1>联系</h1><p class="status-note">这是本地演练。内容不会发送，也不会保存。这里不是正式联系渠道。</p><p class="sample-flag">虚构示例</p><p>请使用虚构样例。可以自动填入虚构顾客、demo@example.invalid、000-0000-0000。</p><noscript><p>脚本未启用。可以阅读说明，但不能填写或发送。</p></noscript><div id="contact-drill" class="contact-drill" hidden></div><template id="contact-drill-template"><div data-panel="edit"><p>类型、姓名、读音、邮箱、电话、内容和已阅读演练说明为必填。公司可选。请不要填写真实个人信息。</p><div class="contact-fields"><label>类型<select data-field="type" autocomplete="off"><option value="">请选择</option><option value="store-product">门店／商品</option><option value="franchise">加盟</option><option value="property">物件提案</option><option value="media-other">媒体／其他</option></select></label><label>姓名<input data-field="name" type="text" autocomplete="off"></label><label>读音<input data-field="reading" type="text" autocomplete="off"></label><label>邮箱<input data-field="email" type="text" inputmode="email" autocomplete="off"></label><label>电话<input data-field="phone" type="text" inputmode="tel" autocomplete="off"></label><label>公司<input data-field="company" type="text" autocomplete="off"></label><label>内容<textarea data-field="message" autocomplete="off"></textarea></label><label class="contact-check"><input data-field="demoRead" type="checkbox" autocomplete="off"><span>我已阅读上面的演练说明。这不是对隐私政策的同意。</span></label></div><ul data-errors class="contact-error" hidden></ul><div class="contact-actions"><button type="button" data-action="sample">填入虚构样例</button><button type="button" data-action="review">前往确认</button></div></div><div data-panel="confirm" hidden><h2 data-confirm-title tabindex="-1">确认填写内容</h2><dl data-summary></dl><div class="contact-actions"><button type="button" data-action="back">返回修改</button><button type="button" data-action="finish">结束演练</button></div></div><div data-panel="done" hidden><p data-done class="status-note" tabindex="-1"></p></div></template><div><script>'use strict';
+
+const CONTACT_TYPES = ['store-product', 'franchise', 'property', 'media-other'];
+function parseContactType(value) {
+  if (typeof value !== 'string') return undefined;
+  return CONTACT_TYPES.includes(value) ? value : undefined;
+}
+function invalidFields(draft) {
+  const type = typeof draft.type === 'string' ? draft.type.trim() : '';
+  const name = typeof draft.name === 'string' ? draft.name.trim() : '';
+  const reading = typeof draft.reading === 'string' ? draft.reading.trim() : '';
+  const email = typeof draft.email === 'string' ? draft.email.trim() : '';
+  const phone = typeof draft.phone === 'string' ? draft.phone.trim() : '';
+  const message = typeof draft.message === 'string' ? draft.message.trim() : '';
+  const fields = [];
+  if (!parseContactType(type)) fields.push('type');
+  if (!name) fields.push('name');
+  if (!reading) fields.push('reading');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fields.push('email');
+  if (!phone) fields.push('phone');
+  if (!message) fields.push('message');
+  if (draft.demoRead !== true) fields.push('demoRead');
+  return fields;
+}
+function normalizedDraft(draft) {
+  return {
+    type: draft.type.trim(),
+    name: draft.name.trim(),
+    reading: draft.reading.trim(),
+    email: draft.email.trim(),
+    phone: draft.phone.trim(),
+    company: typeof draft.company === 'string' ? draft.company.trim() : '',
+    message: draft.message.trim(),
+    demoRead: draft.demoRead === true,
+  };
+}
+
+const copy = {"errors":{"type":"请选择类型。","name":"请填写姓名。","reading":"请填写读音。","email":"请检查邮箱格式。","phone":"请填写电话。","message":"请填写内容。","demoRead":"请确认已阅读演练说明。"},"samples":{"name":"虚构顾客","reading":"虚构读音","email":"demo@example.invalid","phone":"000-0000-0000","company":"虚构公司","message":"这是虚构的演练内容，不会发送。"},"labels":{"type":"类型","name":"姓名","reading":"读音","email":"邮箱","phone":"电话","company":"公司","message":"内容","demoRead":"演练说明"},"types":{"store-product":"门店／商品","franchise":"加盟","property":"物件提案","media-other":"媒体／其他"},"companyEmpty":"未填写","demoYes":"已阅读演练说明","done":"演练已完成，内容未发送"};
+
+(function () {
+  function boot() {
+    var mount = document.getElementById('contact-drill');
+    var template = document.getElementById('contact-drill-template');
+    if (!mount || !template || template.tagName !== 'TEMPLATE' || mount.getAttribute('data-ready') === '1') return;
+    mount.setAttribute('data-ready', '1');
+    mount.appendChild(template.content.cloneNode(true));
+    mount.hidden = false;
+    var edit = mount.querySelector('[data-panel="edit"]');
+    var confirmPanel = mount.querySelector('[data-panel="confirm"]');
+    var donePanel = mount.querySelector('[data-panel="done"]');
+    var errors = mount.querySelector('[data-errors]');
+    var summary = mount.querySelector('[data-summary]');
+    var confirmTitle = mount.querySelector('[data-confirm-title]');
+    var doneText = mount.querySelector('[data-done]');
+    var typeField = mount.querySelector('[data-field="type"]');
+    var nameField = mount.querySelector('[data-field="name"]');
+    var readingField = mount.querySelector('[data-field="reading"]');
+    var emailField = mount.querySelector('[data-field="email"]');
+    var phoneField = mount.querySelector('[data-field="phone"]');
+    var companyField = mount.querySelector('[data-field="company"]');
+    var messageField = mount.querySelector('[data-field="message"]');
+    var demoField = mount.querySelector('[data-field="demoRead"]');
+    if (!edit || !confirmPanel || !donePanel || !errors || !summary || !confirmTitle || !doneText) return;
+    if (!typeField || !nameField || !readingField || !emailField || !phoneField || !companyField || !messageField || !demoField) return;
+    var step = 'edit';
+    var draft = null;
+    var requested = parseContactType(new URLSearchParams(window.location.search).get('type'));
+    if (requested) typeField.value = requested;
+    function show(next) {
+      step = next;
+      edit.hidden = next !== 'edit';
+      confirmPanel.hidden = next !== 'confirm';
+      donePanel.hidden = next !== 'done';
+    }
+    function readDraft() {
+      return {
+        type: typeField.value,
+        name: nameField.value,
+        reading: readingField.value,
+        email: emailField.value,
+        phone: phoneField.value,
+        company: companyField.value,
+        message: messageField.value,
+        demoRead: demoField.checked,
+      };
+    }
+    function writeErrors(fields) {
+      errors.replaceChildren();
+      for (var i = 0; i < fields.length; i += 1) {
+        var item = document.createElement('li');
+        item.textContent = copy.errors[fields[i]];
+        errors.appendChild(item);
+      }
+      if (fields.length) errors.removeAttribute('hidden');
+      else errors.setAttribute('hidden', '');
+    }
+    function renderSummary(value) {
+      summary.replaceChildren();
+      var rows = [
+        ['type', copy.types[value.type] || ''],
+        ['name', value.name],
+        ['reading', value.reading],
+        ['email', value.email],
+        ['phone', value.phone],
+        ['company', value.company || copy.companyEmpty],
+        ['message', value.message],
+        ['demoRead', copy.demoYes],
+      ];
+      for (var i = 0; i < rows.length; i += 1) {
+        var term = document.createElement('dt');
+        term.textContent = copy.labels[rows[i][0]];
+        var detail = document.createElement('dd');
+        detail.textContent = rows[i][1];
+        summary.appendChild(term);
+        summary.appendChild(detail);
+      }
+    }
+    function clearFields() {
+      var controls = edit.querySelectorAll('[data-field]');
+      for (var i = 0; i < controls.length; i += 1) {
+        var control = controls[i];
+        if (control.type === 'checkbox') control.checked = false;
+        else control.value = '';
+      }
+    }
+    function review() {
+      var problems = invalidFields(readDraft());
+      writeErrors(problems);
+      if (problems.length) {
+        draft = null;
+        show('edit');
+        var first = edit.querySelector('[data-field="' + problems[0] + '"]');
+        if (first && typeof first.focus === 'function') first.focus();
+        return;
+      }
+      draft = normalizedDraft(readDraft());
+      renderSummary(draft);
+      show('confirm');
+      confirmTitle.focus();
+    }
+    function finish() {
+      if (step !== 'confirm' || !draft || invalidFields(draft).length) return;
+      draft = null;
+      clearFields();
+      summary.replaceChildren();
+      doneText.textContent = copy.done;
+      show('done');
+      doneText.focus();
+    }
+    function fillSample() {
+      if (!parseContactType(typeField.value)) typeField.value = 'store-product';
+      nameField.value = copy.samples.name;
+      readingField.value = copy.samples.reading;
+      emailField.value = copy.samples.email;
+      phoneField.value = copy.samples.phone;
+      companyField.value = copy.samples.company;
+      messageField.value = copy.samples.message;
+      demoField.checked = true;
+    }
+    mount.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target || !target.closest) return;
+      var button = target.closest('button');
+      if (!button || !mount.contains(button)) return;
+      var action = button.getAttribute('data-action');
+      if (action === 'sample') fillSample();
+      else if (action === 'review') review();
+      else if (action === 'back') {
+        draft = null;
+        show('edit');
+        typeField.focus();
+      } else if (action === 'finish') finish();
+    });
+    mount.addEventListener('keydown', function (event) {
+      if (step !== 'edit' || event.key !== 'Enter' || event.isComposing) return;
+      var target = event.target;
+      if (!target || target.tagName !== 'INPUT' || target.type === 'checkbox') return;
+      event.preventDefault();
+      review();
+    });
+    show('edit');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();
+</script></div></div></div></main><footer class="site-footer"><div class="shell"><nav class="footer-nav" aria-label="页脚"><ul><li><a href="/zh/menu/">菜单</a></li><li><a href="/zh/stores/">门店</a></li><li><a href="/zh/about/">品牌</a></li><li><a href="/zh/sustainability/">社会责任</a></li><li><a href="/zh/news/">资讯</a></li><li><a href="/zh/contact/" aria-current="page">加盟与联系</a></li><li><a href="/zh/privacy/">隐私政策</a></li><li><a href="/zh/terms/">使用条款</a></li></ul></nav><p class="local-note">此页仅用于本地确认。</p></div></footer></body></html>

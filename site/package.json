@@ -1,0 +1,26 @@
+{
+  "name": "restaurant-preview-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev --host 127.0.0.1 --mode local-preview",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build --mode production --outDir dist",
+    "build:preview": "ASTRO_TELEMETRY_DISABLED=1 astro build --mode local-preview --outDir dist-preview",
+    "preview": "node tests/static-server.mjs dist-preview",
+    "preview:dist": "node tests/static-server.mjs dist",
+    "smoke": "node --experimental-strip-types --test tests/*.test.ts && node --experimental-strip-types tests/smoke.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  }
+}

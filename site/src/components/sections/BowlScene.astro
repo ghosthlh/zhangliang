@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const caption = messages[locale].media.bowl.caption;
+---
+<figure class="media-frame media-frame--bowl" data-media="bowl">
+  <div class="media-canvas">
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <ellipse cx="40" cy="34" rx="22" ry="8" fill="none" stroke="currentColor" stroke-width="2"></ellipse>
+      <path d="M20 36c2 16 10 24 20 24s18-8 20-24" fill="none" stroke="currentColor" stroke-width="2"></path>
+      <circle cx="40" cy="33" r="4" fill="currentColor"></circle>
+    </svg>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

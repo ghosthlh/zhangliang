@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { siteModeFromAstro } from '../../site/mode';
+import { franchiseContactHref, sectionIds } from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = messages[locale];
+const franchise = franchiseContactHref(locale, siteModeFromAstro());
+---
+<section id={sectionIds.contact} class="section" data-section={sectionIds.contact}>
+  <div class="shell">
+    <h2>{t.sections.contact}</h2>
+    <p class="status-note">{t.contactStatus}</p>
+    {franchise && <p><a href={franchise}>{t.contactFranchise}</a></p>}
+  </div>
+</section>

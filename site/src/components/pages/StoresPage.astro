@@ -1,0 +1,94 @@
+---
+import { newsInCategory } from '../../data/select';
+import type { Locale } from '../../data/types';
+import { getPublishedContent } from '../../data/content';
+import { messages } from '../../i18n/messages';
+import Breadcrumbs from '../site/Breadcrumbs.astro';
+import EmptyState from '../sections/EmptyState.astro';
+import NewsCard from '../sections/NewsCard.astro';
+import StoreCard from '../sections/StoreCard.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const content = await getPublishedContent(locale);
+const groups = content.storeGroups;
+const openings = newsInCategory(content.news, 'opening');
+const t = messages[locale];
+---
+<div class="page-intro">
+  <div class="shell">
+    <Breadcrumbs locale={locale} pageKey="stores" />
+    <h1>{t.headings.stores}</h1>
+  </div>
+</div>
+<section id="store-map" class="section" data-section="store-map">
+  <div class="shell">
+    <h2>{t.storesPage.mapTitle}</h2>
+    <figure class="media-frame media-frame--map" data-media="map">
+      <div class="media-canvas">
+        <svg viewBox="0 0 160 100" aria-hidden="true">
+          <rect x="8" y="8" width="144" height="84" fill="none" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M28 72c18-28 36-28 52-8s28 4 52-20" fill="none" stroke="currentColor" stroke-width="2"></path>
+        </svg>
+      </div>
+      <figcaption>{t.storesPage.mapPending}</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="section" data-section="store-directory">
+  <div class="shell">
+    <h2>{t.sections.stores}</h2>
+    {groups.length === 0 ? (
+      <EmptyState message={t.empty} />
+    ) : (
+      <>
+        <nav class="region-nav" aria-label={t.storesPage.regionNav}>
+          <ul>
+            <li><a href="#stores-directory">{t.storesPage.showAll}</a></li>
+            {groups.map((group) => (
+              <li><a href={`#region-${group.regionId}`}>{group.regionName}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div id="stores-directory" class="store-directory">
+          {groups.map((group) => (
+            <section id={`region-${group.regionId}`} class="region-group">
+              <h3>{group.regionName}</h3>
+              <ul class="record-list">
+                {group.stores.map((item) => (
+                  <li>
+                    <StoreCard
+                      locale={locale}
+                      item={item}
+                      heading="h4"
+                      id={`store-${item.id}`}
+                      regionName={group.regionName}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </>
+    )}
+  </div>
+</section>
+<section id="openings" class="section" data-section="openings">
+  <div class="shell">
+    <h2>{t.storesPage.openings}</h2>
+    {openings.length === 0 ? (
+      <EmptyState message={t.empty} />
+    ) : (
+      <ul class="record-list">
+        {openings.map((entry) => (
+          <li>
+            <NewsCard locale={locale} entry={entry} heading="h3" />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

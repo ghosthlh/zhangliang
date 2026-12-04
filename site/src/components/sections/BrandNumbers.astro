@@ -1,0 +1,58 @@
+---
+import { brandStats } from '../../data/records';
+import { selectBrandStats } from '../../data/select';
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { siteModeFromAstro } from '../../site/mode';
+import { hrefFor, sectionIds } from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+  variant: 'summary' | 'full';
+}
+const { locale, variant } = Astro.props;
+const t = messages[locale];
+const items = selectBrandStats(brandStats, locale, siteModeFromAstro());
+const heading = t.sections.numbers;
+---
+{variant === 'full' ? (
+  <section id={sectionIds.numbers} class="section" data-section={sectionIds.numbers} data-numbers="full">
+    <div class="shell">
+      <h2>{heading}</h2>
+      {items.length === 0 ? (
+        <p class="empty-state">{t.numbersEmpty}</p>
+      ) : (
+        <dl class="number-list">
+          {items.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+              <dd>{item.scope}</dd>
+              <dd>{item.source}</dd>
+              <dd><time datetime={item.asOf}>{item.asOf}</time></dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </section>
+) : (
+  <div data-numbers="summary">
+    {items.length === 0 ? (
+      <p class="empty-state">{t.numbersEmpty}</p>
+    ) : (
+      <dl class="number-list">
+        {items.map((item) => (
+          <div>
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+            <dd>{item.scope}</dd>
+            <dd>{item.source}</dd>
+            <dd><time datetime={item.asOf}>{item.asOf}</time></dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <p><a href={`${hrefFor('about', locale)}#${sectionIds.numbers}`}>{heading}</a></p>
+  </div>
+)}

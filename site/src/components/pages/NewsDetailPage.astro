@@ -1,0 +1,61 @@
+---
+import { render, getCollection } from 'astro:content';
+import { hasDetailLink, relatedNews } from '../../data/select';
+import type { Locale } from '../../data/types';
+import { getPublishedContent } from '../../data/content';
+import { messages } from '../../i18n/messages';
+import { categoryHref, hrefFor, newsStoreHref } from '../../site/routes';
+import Breadcrumbs from '../site/Breadcrumbs.astro';
+import NewsCard from '../sections/NewsCard.astro';
+import NewsCategoryNav from '../sections/NewsCategoryNav.astro';
+import SampleFlag from '../sections/SampleFlag.astro';
+
+interface Props {
+  locale: Locale;
+  slug: string;
+}
+const { locale, slug } = Astro.props;
+const content = await getPublishedContent(locale);
+const entry = content.news.find((item) => item.slug === slug);
+if (!entry || !hasDetailLink(entry) || !entry.category) {
+  throw new Error(`缺少可发布的资讯 ${locale} ${slug}`);
+}
+const category = entry.category;
+const t = messages[locale];
+const related = relatedNews(content.news, entry);
+const visibleStores = content.storeGroups.flatMap((group) => group.stores);
+const storeHref = newsStoreHref(locale, entry.storeId, visibleStores.map((item) => item.id));
+const storeName = visibleStores.find((item) => item.id === entry.storeId)?.translation.name;
+const source = (await getCollection('news')).find((item) => item.data.locale === locale && item.data.slug === slug);
+if (!source) throw new Error(`缺少资讯原稿 ${locale} ${slug}`);
+const { Content } = await render(source);
+---
+<div class="page-intro">
+  <div class="shell">
+    <Breadcrumbs locale={locale} pageKey="news" current={entry.title} />
+    <h1>{entry.title}</h1>
+    <NewsCategoryNav locale={locale} current={category} />
+    <p>{t.newsPage.articleDate} <time datetime={entry.publishedAt}>{entry.publishedAt}</time></p>
+    <p>{t.newsPage.categoryLabel} <a href={categoryHref(locale, category)}>{t.newsPage.categories[category]}</a></p>
+    {entry.approval === 'sample' && <SampleFlag label={t.sampleFlag} />}
+    <div class="news-body">
+      <Content />
+    </div>
+    {storeHref && storeName && <p>{t.newsPage.storeLabel} <a href={storeHref}>{storeName}</a></p>}
+    <p><a href={hrefFor('news', locale)}>{t.newsPage.backToList}</a></p>
+  </div>
+</div>
+{related.length > 0 && (
+  <section id="related-news" class="section" data-section="related-news">
+    <div class="shell">
+      <h2>{t.newsPage.related}</h2>
+      <ul class="record-list">
+        {related.map((item) => (
+          <li>
+            <NewsCard locale={locale} entry={item} heading="h3" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

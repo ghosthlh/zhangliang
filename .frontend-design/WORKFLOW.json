@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "skill": {
+    "path": "/Users/HAI/Downloads/SKILL/自己做/frontend-design-director/SKILL.md",
+    "sha256": "3d9bf125502df9b603224125dbb132b926a2847ab5d078ab29411aade8e4bd3f"
+  },
+  "drafts": [],
+  "draft_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "approval": {
+    "status": "pending",
+    "source": "",
+    "quote": "",
+    "draft_fingerprint": ""
+  },
+  "checks": {
+    "build": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "browser": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "visual_review": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    },
+    "interaction": {
+      "status": "pending",
+      "note": "",
+      "evidence": []
+    }
+  }
+}

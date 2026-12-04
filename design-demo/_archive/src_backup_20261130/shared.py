@@ -1,0 +1,1040 @@
+# -*- coding: utf-8 -*-
+"""Shared fragments for the 張亮麻辣燙 Japan site demos (4 directions x 2 pages)."""
+import math
+
+IMG = "../assets/img/"
+
+SOUPS = [
+    dict(key="mala", name="麻辣", kana="マーラー", img="official/processed/soup-mala.webp", heat=3, tint="#E9573A",
+         badge="人気No.1", note="※当社店舗の売上実績に基づく（デモ表記）",
+         desc="数種の唐辛子と花椒が重なる、奥行きのあるしびれと辛さ。炊きたての牛骨スープがベースの、張亮の定番。",
+         who="はじめての方、本場の香りを味わいたい方に", base="牛骨スープ"),
+    dict(key="tomato", name="濃厚トマト", kana="", img="official/processed/soup-tomato.webp", heat=0, tint="#F08A3C",
+         badge="", note="", desc="完熟トマトの甘みと酸味を、そのまま一杯に。辛いものが苦手な方やお子さまにも。",
+         who="辛さ0で楽しみたい方、お子さま連れに", base="トマトスープ"),
+    dict(key="kinoko", name="姫松茸きのこ", kana="", img="official/processed/soup-kinoko.webp", heat=0, tint="#B8936A",
+         badge="", note="", desc="姫松茸を中心に、数種のきのこを合わせたうま味スープ。やさしい味わいで〆まで飲み干せる。",
+         who="あっさり派の方、〆まで飲み干したい方に", base="きのこスープ"),
+    dict(key="tomyum", name="トムヤムクン", kana="", img="official/processed/soup-tomyam.webp", heat=2, tint="#E46A4E",
+         badge="", note="", desc="ココナッツミルクとレモングラスで仕上げる、東南アジアの定番の味。甘・酸・辛のバランスよく。",
+         who="エスニック好きの方に", base="トムヤムスープ"),
+    dict(key="kin", name="酸辣金湯", kana="サンラーキントウ", img="clean/soup-golden.webp", heat=2, tint="#E7A93A",
+         badge="", note="", desc="厳選した唐辛子に牛骨スープのうま味を重ねた、黄金色の酸辣スープ。すっきり、あと引く酸っぱ辛さ。",
+         who="さっぱり＆ピリ辛が好きな方に", base="牛骨ベースの酸辣スープ"),
+    dict(key="xiangguo", name="麻辣香鍋", kana="マーラーシャングォ", img="official/processed/soup-xiangguo.webp", heat=4, tint="#C8452B",
+         badge="", note="", desc="スープなしで炒め上げる、香ばしい汁なしスタイル。しっかり辛い派へ。",
+         who="辛いもの好き、ごはんと合わせたい方に", base="汁なし（炒め）"),
+]
+SEASONAL = dict(key="season", name="秋の香り麻辣拌", kana="", img="official/processed/banmen-gold.webp", heat=3,
+                tint="#B4632F", badge="季節限定", note="※商品名・季節限定の設定はデモ用の仮表記（客先確認中）", desc="3種の唐辛子と郫県豆板醤（ピーシェンドウバンジャン）を合わせた香ばしいタレを、具材にからめる汁なしの一杯。",
+                who="いつもと違う一杯を探している方に", base="汁なし（拌）")
+ALL_SOUPS = SOUPS + [SEASONAL]
+
+INGREDIENTS = [
+    ("beef", "牛肉スライス", "牛骨スープと相性抜群の、やわらかな薄切り。"),
+    ("yuba", "湯葉", "スープをたっぷり含む、もちっと食感。"),
+    ("chingen", "チンゲン菜", "シャキッと青い、定番の葉もの。"),
+    ("kinoko", "きのこ", "えのき・しめじ。うま味のもと。"),
+    ("renkon", "れんこん", "煮てもシャキシャキ、食感のアクセント。"),
+    ("dango", "肉団子", "ひとつ入れると、満足感がぐっと上がる。"),
+    ("harusame", "春雨", "つるっと太め。スープをよくまとう。"),
+    ("tako", "タコさんウインナー", "お子さまにも人気の、ちいさな楽しみ。"),
+]
+
+# ---------- hand-drawn style ingredient icons (designer-made placeholders) ----------
+ING_SVG = {
+ "beef": '<path d="M10 34c4-12 18-18 30-16 9 1 15 6 14 13-1 8-11 13-24 14-13 1-23-3-20-11z" fill="#F2A08F"/><path d="M18 30c6-4 12-5 18-3M22 38c5 1 12 0 18-4M40 24c2 3 2 6 0 9" fill="none" stroke="#FCE3DA" stroke-width="2.4" stroke-linecap="round"/><path d="M10 34c4-12 18-18 30-16 9 1 15 6 14 13-1 8-11 13-24 14-13 1-23-3-20-11z" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "yuba": '<path d="M12 20c10-4 30-4 40 2-2 8-2 16 2 24-12 4-30 4-42-2 3-8 3-16 0-24z" fill="#F4D9A6"/><path d="M14 30c10 3 24 3 36 0M15 38c10 2 22 2 33 0" fill="none" stroke="#E2BB72" stroke-width="2" stroke-linecap="round"/><path d="M12 20c10-4 30-4 40 2-2 8-2 16 2 24-12 4-30 4-42-2 3-8 3-16 0-24z" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "chingen": '<path d="M32 58c-3-10-4-22 0-34 4 12 3 24 0 34z" fill="#E9F2D8"/><path d="M30 26C16 22 10 10 18 4c8 4 13 12 12 22zM34 26c14-4 20-16 12-22-8 4-13 12-12 22z" fill="#7FB069"/><path d="M32 58c-6-8-14-14-16-26 6 2 12 8 14 16M32 58c6-8 14-14 16-26-6 2-12 8-14 16" fill="#A6CD86"/><path d="M32 58c-3-10-4-22 0-34 4 12 3 24 0 34zM30 26C16 22 10 10 18 4c8 4 13 12 12 22zM34 26c14-4 20-16 12-22-8 4-13 12-12 22z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "kinoko": '<path d="M14 30c0-10 8-16 18-16s18 6 18 16c-6 3-30 3-36 0z" fill="#C98F5C"/><path d="M26 32c0 10-1 18-3 24h18c-2-6-3-14-3-24" fill="#F6EBDD"/><circle cx="25" cy="22" r="2.2" fill="#E8C29C"/><circle cx="37" cy="20" r="1.8" fill="#E8C29C"/><path d="M14 30c0-10 8-16 18-16s18 6 18 16c-6 3-30 3-36 0zM26 32c0 10-1 18-3 24h18c-2-6-3-14-3-24" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "renkon": '<circle cx="32" cy="32" r="22" fill="#F3E6D0"/><circle cx="32" cy="32" r="22" fill="none" stroke="var(--ing-line)" stroke-width="2"/><circle cx="32" cy="32" r="4.5" fill="#fff" stroke="#C9AE86" stroke-width="1.6"/><g fill="#fff" stroke="#C9AE86" stroke-width="1.6"><circle cx="32" cy="18" r="4"/><circle cx="44" cy="25" r="4"/><circle cx="44" cy="39" r="4"/><circle cx="32" cy="46" r="4"/><circle cx="20" cy="39" r="4"/><circle cx="20" cy="25" r="4"/></g>',
+ "dango": '<circle cx="32" cy="34" r="19" fill="#B9774F"/><circle cx="26" cy="28" r="5" fill="#CF9470"/><g fill="#8E5536"><circle cx="38" cy="30" r="1.6"/><circle cx="30" cy="42" r="1.6"/><circle cx="41" cy="40" r="1.4"/><circle cx="22" cy="37" r="1.4"/></g><circle cx="32" cy="34" r="19" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "harusame": '<path d="M8 22c8-6 14 6 22 0s14 6 22 0 8 2 8 2M6 32c8-6 14 6 22 0s14 6 22 0 8 2 8 2M8 42c8-6 14 6 22 0s14 6 22 0" fill="none" stroke="#E7DCCB" stroke-width="5" stroke-linecap="round"/><path d="M8 22c8-6 14 6 22 0s14 6 22 0M6 32c8-6 14 6 22 0s14 6 22 0M8 42c8-6 14 6 22 0s14 6 22 0" fill="none" stroke="var(--ing-line)" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>',
+ "tako": '<path d="M18 30c0-10 6-16 14-16s14 6 14 16v4H18z" fill="#EF6B4F"/><path d="M18 34c-2 8-6 12-8 16M24 34c0 8-2 14-4 18M30 34v18M36 34c0 8 2 14 4 18M42 34c2 8 4 12 6 16" fill="none" stroke="#EF6B4F" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="25" r="2" fill="var(--ing-line)"/><circle cx="37" cy="25" r="2" fill="var(--ing-line)"/><path d="M18 30c0-10 6-16 14-16s14 6 14 16v4H18z" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "hakusai": '<path d="M18 36c2-16 10-24 14-26 4 2 12 10 14 26-6 8-22 8-28 0z" fill="#F4F7EC"/><path d="M24 34c2-10 6-16 8-18M32 16c2 8 3 16 2 22M42 32c-2-8-6-14-8-16" fill="none" stroke="#C5D6A4" stroke-width="2" stroke-linecap="round"/><path d="M18 36c2-16 10-24 14-26 4 2 12 10 14 26-6 8-22 8-28 0z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "lettuce": '<path d="M32 14c8 2 16 10 16 20 0 10-8 16-16 16s-16-6-16-16 8-18 16-20z" fill="#8FCB6A"/><path d="M32 18c-6 6-8 14-6 24M32 18c6 6 8 14 6 24M22 30c6 2 14 2 20 0M24 38c5 2 11 2 16 0" fill="none" stroke="#E7F6D4" stroke-width="2" stroke-linecap="round"/><path d="M32 14c8 2 16 10 16 20 0 10-8 16-16 16s-16-6-16-16 8-18 16-20z" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "moyashi": '<g fill="none" stroke-linecap="round"><path d="M16 48c4-14 6-22 2-30" stroke="#E7D7A8" stroke-width="4"/><path d="M28 50c2-16 2-24-2-32" stroke="#E7D7A8" stroke-width="4"/><path d="M40 48c-2-14 0-22 2-30" stroke="#E7D7A8" stroke-width="4"/><path d="M50 46c-4-12-2-20 0-28" stroke="#E7D7A8" stroke-width="4"/><path d="M18 20c0-6 2-8 0-10M26 18c2-6 0-8 0-10M42 20c0-6 2-8 1-10M50 20c0-5 2-7 1-9" stroke="#F4E4BC" stroke-width="2.4"/><path d="M16 48c4-14 6-22 2-30M28 50c2-16 2-24-2-32M40 48c-2-14 0-22 2-30M50 46c-4-12-2-20 0-28" stroke="var(--ing-line)" stroke-width="1.6"/></g>',
+ "broccoli": '<path d="M29 40c-1 8 0 14 1 18h4c1-4 2-10 1-18" fill="#DCECC4"/><circle cx="24" cy="30" r="8" fill="#6FA84E"/><circle cx="36" cy="26" r="9" fill="#7FB85A"/><circle cx="42" cy="36" r="7" fill="#6FA84E"/><circle cx="30" cy="36" r="7" fill="#8FCB6A"/><path d="M29 40c-1 8 0 14 1 18h4c1-4 2-10 1-18" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/><g fill="none" stroke="var(--ing-line)" stroke-width="2"><circle cx="24" cy="30" r="8"/><circle cx="36" cy="26" r="9"/><circle cx="42" cy="36" r="7"/><circle cx="30" cy="36" r="7"/></g>',
+ "kikurage": '<path d="M16 30c2-12 14-18 24-12 8 4 12 14 8 22-8 4-16 2-22-2-2 8-12 12-16 6 2-6 4-10 6-14z" fill="#6B3E32"/><path d="M24 28c6 2 12 2 16-2M26 36c6 2 10 1 14-3" fill="none" stroke="#C48A78" stroke-width="2" stroke-linecap="round"/><path d="M16 30c2-12 14-18 24-12 8 4 12 14 8 22-8 4-16 2-22-2-2 8-12 12-16 6 2-6 4-10 6-14z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "lamb": '<path d="M12 36c2-10 12-16 22-14 8 1 16 6 16 14-1 8-8 14-18 14-12 1-22-4-20-14z" fill="#F0B8B0"/><path d="M20 32c6-3 16-2 22 2M22 40c6 2 14 1 20-3" fill="none" stroke="#F8E4E0" stroke-width="2" stroke-linecap="round"/><path d="M12 36c2-10 12-16 22-14 8 1 16 6 16 14-1 8-8 14-18 14-12 1-22-4-20-14z" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "pork": '<path d="M16 22h32c2 0 4 4 4 8v6c0 8-6 12-12 12H24c-6 0-12-4-12-12v-6c0-4 2-8 4-8z" fill="#F3C2C2"/><path d="M18 30h28M18 36h28M20 42h22" fill="none" stroke="#FFF6F4" stroke-width="3" stroke-linecap="round"/><path d="M16 22h32c2 0 4 4 4 8v6c0 8-6 12-12 12H24c-6 0-12-4-12-12v-6c0-4 2-8 4-8z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "chicken": '<path d="M20 42c0-14 8-22 16-22 8 0 12 6 14 12 6 1 8 8 4 12-8 2-12-2-16-6-4 8-14 10-18 4z" fill="#F6D7A8"/><path d="M30 26c2 6 2 12 0 16" fill="none" stroke="#E7B56A" stroke-width="2" stroke-linecap="round"/><path d="M20 42c0-14 8-22 16-22 8 0 12 6 14 12 6 1 8 8 4 12-8 2-12-2-16-6-4 8-14 10-18 4z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "ham": '<circle cx="32" cy="34" r="16" fill="#F0A0A0"/><circle cx="32" cy="34" r="7" fill="#F8D4D0"/><path d="M32 18v5" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="34" r="16" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "shrimp": '<path d="M16 42c8-2 10-12 10-18 0-8 6-14 14-12 6 2 8 8 4 14-6 8-2 14 4 16" fill="none" stroke="#F08A62" stroke-width="6" stroke-linecap="round"/><path d="M18 30c-4 0-7 3-7 3M22 36c-5 1-7 4-7 4M44 24c4-4 8-3 10 0" fill="none" stroke="#F08A62" stroke-width="2" stroke-linecap="round"/><circle cx="46" cy="22" r="2.2" fill="var(--ing-line)"/><path d="M16 42c8-2 10-12 10-18 0-8 6-14 14-12 6 2 8 8 4 14-6 8-2 14 4 16" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linecap="round"/>',
+ "squid": '<path d="M32 12c10 2 14 12 12 20-2 6-6 8-10 10 0 6-2 12-4 14-2-2-4-8-4-14-4-2-8-4-10-10-2-8 2-18 16-20z" fill="#F4EFE6"/><path d="M26 48c-4 6-8 6-10 4M38 48c4 6 8 6 10 4M32 46v8" fill="none" stroke="#E4D3C4" stroke-width="3" stroke-linecap="round"/><path d="M32 12c10 2 14 12 12 20-2 6-6 8-10 10 0 6-2 12-4 14-2-2-4-8-4-14-4-2-8-4-10-10-2-8 2-18 16-20z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "fishball": '<circle cx="32" cy="34" r="16" fill="#F7F1E6"/><path d="M22 34c4-6 16-6 20 0-4 6-16 6-20 0z" fill="none" stroke="#E3D3BC" stroke-width="2"/><circle cx="32" cy="34" r="16" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "tofu": '<path d="M14 28l18-8 18 8-18 8z" fill="#F7F4EE"/><path d="M14 28v14l18 8V36z" fill="#E7E2D8"/><path d="M50 28v14l-18 8V36z" fill="#F3EFE6"/><path d="M14 28l18-8 18 8-18 8zM14 28v14l18 8V36zM50 28v14l-18 8V36z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "atsuage": '<path d="M14 28l18-8 18 8-18 8z" fill="#E7B15A"/><path d="M14 28v14l18 8V36z" fill="#C9863A"/><path d="M50 28v14l-18 8V36z" fill="#F0C56E"/><path d="M14 28l18-8 18 8-18 8zM14 28v14l18 8V36zM50 28v14l-18 8V36z" fill="none" stroke="var(--ing-line)" stroke-width="2" stroke-linejoin="round"/>',
+ "koyadofu": '<rect x="16" y="18" width="32" height="28" rx="4" fill="#F0E2C8"/><g fill="#E4C99A"><circle cx="26" cy="28" r="3"/><circle cx="36" cy="26" r="2.4"/><circle cx="32" cy="36" r="3"/><circle cx="40" cy="36" r="2"/><circle cx="24" cy="38" r="2"/></g><rect x="16" y="18" width="32" height="28" rx="4" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "potato": '<path d="M18 36c2-12 10-18 20-16 8 1 14 8 12 16-2 10-10 16-20 14-10-1-14-6-12-14z" fill="#E2C08A"/><g fill="#C49A62"><circle cx="28" cy="32" r="1.6"/><circle cx="38" cy="36" r="1.4"/><circle cx="34" cy="28" r="1.2"/></g><path d="M18 36c2-12 10-18 20-16 8 1 14 8 12 16-2 10-10 16-20 14-10-1-14-6-12-14z" fill="none" stroke="var(--ing-line)" stroke-width="2"/>',
+ "noodle": '<g fill="none" stroke-linecap="round"><path d="M12 24c8 8 10-8 18 0s10-8 18 0" stroke="#F0D78A" stroke-width="4.5"/><path d="M10 34c8 8 12-8 18 0s10-8 18 0 6 2 8 0" stroke="#E7C56A" stroke-width="4.5"/><path d="M14 44c8 6 8-6 16 0s10-6 16 0" stroke="#F0D78A" stroke-width="4.5"/><path d="M12 24c8 8 10-8 18 0s10-8 18 0M10 34c8 8 12-8 18 0s10-8 18 0M14 44c8 6 8-6 16 0s10-6 16 0" stroke="var(--ing-line)" stroke-width="1.5" opacity=".65"/></g>',
+}
+
+def ing_icon(key, cls="ing-ico"):
+    return f'<svg class="{cls}" viewBox="0 0 64 64" aria-hidden="true">{ING_SVG[key]}</svg>'
+
+# scatter target positions (percent of stage, from center) — arranged around the bowl
+SCATTER_POS = [(-40, -36), (40, -36), (50, -12), (50, 12), (40, 36), (-40, 36), (-50, 12), (-50, -12)]
+
+def scatter_items():
+    out = []
+    for i, (k, n, d) in enumerate(INGREDIENTS):
+        x, y = SCATTER_POS[i]
+        side = "l" if x < -10 else ("r" if x > 10 else "c")
+        out.append(
+            f'<li class="ing" data-side="{side}" style="--tx:{x};--ty:{y};--i:{i}">'
+            f'{ing_icon(k)}<span class="ing-txt"><b>{n}</b></span></li>')
+    return "\n".join(out)
+
+# ---------- soup switcher fragments ----------
+def heat_label(h):
+    return ["辛さ0", "ピリ辛", "ちょい辛", "中辛", "大辛"][h]
+
+def soup_tabs(cls="soup-tab"):
+    out = []
+    for i, s in enumerate(ALL_SOUPS):
+        sel = "true" if i == 0 else "false"
+        extra = ' data-seasonal' if s["key"] == "season" else ""
+        out.append(f'<button type="button" role="tab" class="{cls}" id="tab-{s["key"]}" aria-selected="{sel}" '
+                   f'aria-controls="soup-panel" data-soup="{i}"{extra} style="--soup:{s["tint"]}">'
+                   f'<span class="dot" aria-hidden="true"></span>{s["name"]}</button>')
+    return "\n".join(out)
+
+KANJI_NUM = "一二三四五六七八九"
+
+def soup_menu_items():
+    out = []
+    for i, s in enumerate(ALL_SOUPS):
+        sel = "true" if i == 0 else "false"
+        season = s["key"] == "season"
+        mark = '<span class="om-mark">季節限定</span>' if season else (
+            '<span class="om-mark">人気</span>' if s["badge"] else "")
+        heat = "".join('<i class="on"></i>' if k < s["heat"] else "<i></i>" for k in range(4))
+        kana = f'<span class="om-kana">{s["kana"]}</span>' if s["kana"] else ""
+        out.append(
+            f'<button type="button" role="tab" class="om-item" id="tab-{s["key"]}" aria-selected="{sel}" '
+            f'aria-controls="soup-panel" data-soup="{i}"{" data-seasonal" if season else ""}>'
+            f'<span class="om-no">{"季" if season else KANJI_NUM[i]}</span>'
+            f'<span class="om-v"><span class="om-name">{s["name"]}</span>{kana}</span>'
+            f'<span class="om-heat" aria-label="辛さ{s["heat"]}">{heat}</span>{mark}'
+            f'<span class="om-price">〇〇<small>円〜</small></span></button>')
+    return "\n".join(out)
+
+def soup_pic_tabs():
+    out = []
+    for i, s in enumerate(ALL_SOUPS):
+        sel = "true" if i == 0 else "false"
+        season = s["key"] == "season"
+        tag = '<span class="sp-tag">季節限定</span>' if season else (
+            '<span class="sp-tag">人気No.1</span>' if s["badge"] else "")
+        out.append(
+            f'<button type="button" role="tab" class="sp-tab rv" id="tab-{s["key"]}" aria-selected="{sel}" '
+            f'aria-controls="soup-panel" data-soup="{i}"{" data-seasonal" if season else ""} style="--d:{i};--soup:{s["tint"]}">'
+            f'{tag}<span class="sp-pic"><img src="{IMG}{s["img"]}" alt="" loading="lazy"></span>'
+            f'<span class="sp-n">{i + 1:02d}</span><span class="sp-nm">{s["name"]}</span></button>')
+    return "\n".join(out)
+
+def soup_menu_board():
+    out = []
+    for i, s in enumerate(ALL_SOUPS):
+        season = s["key"] == "season"
+        mark = '<span class="om-mark">季節限定</span>' if season else (
+            '<span class="om-mark">人気</span>' if s["badge"] else "")
+        heat = "".join('<i class="on"></i>' if k < s["heat"] else "<i></i>" for k in range(4))
+        kana = f'<span class="om-kana">{s["kana"]}</span>' if s["kana"] else ""
+        out.append(
+            f'<li class="ob-item{" has-mark" if mark else ""}">'
+            f'<span class="om-no">{"季" if season else KANJI_NUM[i]}</span>'
+            f'<span class="ob-thumb"><img src="{IMG}{s["img"]}" alt="{s["name"]}スープのイメージ" loading="lazy"></span>'
+            f'<span class="ob-v"><b class="om-name">{s["name"]}</b>{kana}<span class="ob-desc">{s["desc"]}</span></span>'
+            f'<span class="ob-meta"><span class="om-heat" aria-label="辛さ{s["heat"]}">{heat}</span>'
+            f'<span class="ob-heat">{heat_label(s["heat"])}</span></span>'
+            f'<span class="ob-base">{s["base"]}</span>'
+            f'<span class="om-price"><small>100gあたり</small><span>〇〇<small>円〜</small></span></span>{mark}</li>')
+    return "\n".join(out)
+
+def soup_imgs(cls="soup-img"):
+    out = []
+    for i, s in enumerate(ALL_SOUPS):
+        act = " is-active" if i == 0 else ""
+        lazy = "" if i == 0 else ' loading="lazy"'
+        out.append(f'<img class="{cls}{act}" src="{IMG}{s["img"]}" alt="{s["name"]}スープのイメージ"{lazy} data-soup-img="{i}">')
+    return "\n".join(out)
+
+def soup_json():
+    import json
+    keep = ["name", "kana", "heat", "tint", "badge", "note", "desc", "who", "base"]
+    return json.dumps([{k: s[k] for k in keep} for s in ALL_SOUPS], ensure_ascii=False)
+
+# ---------- simplified dot map of Japan (main islands only, no borders / remote islands) ----------
+ISLANDS = [
+ [(140.0,41.5),(141.2,41.8),(141.7,42.6),(143.3,42.0),(145.6,43.3),(145.3,44.3),(144.0,44.1),(142.0,45.4),(141.6,45.2),(141.4,43.3),(140.3,43.3),(139.9,42.2)],
+ [(141.5,41.5),(141.7,40.5),(142.0,39.6),(141.6,38.4),(141.0,38.2),(140.9,37.0),(140.6,36.3),(140.8,35.7),(140.4,35.1),(139.8,34.9),(139.7,35.4),(139.2,35.2),(138.8,34.6),(138.2,34.6),(137.0,34.6),(136.8,34.3),(136.2,33.5),(135.8,33.4),(135.1,33.8),(135.4,34.6),(134.2,34.7),(133.0,34.4),(132.2,34.0),(131.0,33.9),(130.9,34.3),(131.8,34.7),(132.6,35.4),(133.5,35.5),(134.5,35.6),(135.5,35.6),(136.0,35.8),(136.8,37.1),(137.3,36.8),(138.5,37.4),(139.4,38.1),(139.9,39.0),(140.0,40.0),(139.9,40.6),(140.3,41.2),(140.9,41.2)],
+ [(130.9,33.9),(131.6,33.6),(131.9,32.6),(131.5,31.4),(130.7,31.0),(130.2,31.3),(130.2,32.0),(129.8,32.8),(129.6,33.3),(130.3,33.6)],
+ [(132.4,33.3),(133.0,32.8),(134.2,33.3),(134.7,33.8),(134.6,34.2),(133.5,34.4),(132.9,34.1)],
+]
+LON0, LON1, LAT0, LAT1 = 129.4, 146.0, 30.8, 45.6
+STEP = 0.36
+
+def _inside(x, y, poly):
+    c = False; j = len(poly) - 1
+    for i in range(len(poly)):
+        xi, yi = poly[i]; xj, yj = poly[j]
+        if ((yi > y) != (yj > y)) and (x < (xj - xi) * (y - yi) / (yj - yi + 1e-12) + xi):
+            c = not c
+        j = i
+    return c
+
+def _proj(lon, lat):
+    W = (LON1 - LON0) / STEP; H = (LAT1 - LAT0) / STEP / 0.82
+    return ((lon - LON0) / STEP * 10, (LAT1 - lat) / STEP / 0.82 * 10, W * 10, H * 10)
+
+STORE_AREAS = [
+    # lx/ly：ラベルのずらし（px）。dir は r/l/t/b。営業中のみ件数に数える。
+    dict(key="kanto", dir="r", lx=-20, ly=-20, name="関東", lon=139.385, lat=35.720, stores=[
+        ("駒込本店", "東京都豊島区"), ("大久保店", "東京都新宿区"), ("池袋店", "東京都豊島区"),
+        ("中野店", "東京都中野区"), ("新小岩店", "東京都葛飾区"), ("町田店", "東京都町田市"),
+        ("イオンモール多摩平の森店", "東京都日野市"), ("越谷レイクタウン店", "埼玉県越谷市"),
+        ("西川口店", "埼玉県川口市"), ("イオンモール八千代緑が丘店", "千葉県八千代市"),
+        ("イオンモール柏店", "千葉県柏市"), ("横浜中華街大通店", "神奈川県横浜市"), ("横浜関内店", "神奈川県横浜市")]),
+    dict(key="tokai", dir="b", lx=28, ly=-2, name="東海", lon=137.265, lat=35.259, stores=[
+        ("名古屋大須店", "愛知県名古屋市")]),
+    dict(key="kansai", dir="t", lx=-26, ly=-6, name="関西", lon=135.200, lat=34.947, stores=[
+        ("神戸南京町店", "兵庫県神戸市"), ("三宮店", "兵庫県神戸市"), ("三宮高架下店", "兵庫県神戸市"),
+        ("大阪店", "大阪府・準備中"), ("心斎橋店", "大阪府・準備中"), ("和歌山イオン店", "和歌山県和歌山市")]),
+    dict(key="tohoku", dir="t", lx=0, ly=-4, name="東北", lon=141.013, lat=38.536, stores=[
+        ("仙台商店街店", "宮城県仙台市")]),
+    dict(key="kyushu", dir="l", lx=112, ly=24, name="九州", lon=130.965, lat=32.839, stores=[
+        ("新市街店", "熊本県熊本市"), ("HAB@店", "熊本県熊本市・準備中")]),
+    dict(key="shikoku", dir="b", lx=52, ly=10, name="四国", lon=133.965, lat=33.772, stores=[
+        ("イオンモール店", "出店地確認中・準備中")]),
+]
+
+def _is_prep(addr):
+    return "準備中" in addr
+
+def _open_count(stores):
+    return sum(1 for _name, addr in stores if not _is_prep(addr))
+
+def _addr_text(addr):
+    return addr.replace("・準備中", "").replace("準備中", "").strip("・ ")
+
+def _maps_url(name, addr):
+    from urllib.parse import quote
+    return "https://www.google.com/maps/search/?api=1&query=" + quote(f"張亮麻辣燙 {name} {_addr_text(addr)}")
+
+EXT_ICO = '<svg class="ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
+
+def _store_li(area, name, addr):
+    if _is_prep(addr):
+        return (f'<li class="is-prep" data-area="{area}"><span class="s-row"><b>{name}</b><span>{area}・{_addr_text(addr)}</span></span>'
+                f'<i class="stag">オープン準備中</i></li>')
+    return (f'<li data-area="{area}"><a class="s-row" href="{_maps_url(name, addr)}" target="_blank" rel="noopener">'
+            f'<b>{name}</b><span>{area}・{_addr_text(addr)}</span><em class="s-map">地図{EXT_ICO}<span class="sr">（Googleマップを新しいタブで開きます）</span></em></a></li>')
+
+def store_list():
+    return "".join(_store_li(a["name"], n, addr) for a in STORE_AREAS for n, addr in a["stores"])
+
+def store_chips():
+    out = ['<button type="button" data-area="all" aria-pressed="true">すべて</button>']
+    for a in STORE_AREAS:
+        n = _open_count(a["stores"])
+        out.append(f'<button type="button" id="store-{a["key"]}" data-area="{a["name"]}" aria-pressed="false">{a["name"]}<b>{n if n else "準備中"}</b></button>')
+    return "".join(out)
+
+AREA_HINT = {"kanto": "池袋・新宿・横浜中華街 ほか", "tokai": "名古屋大須", "kansai": "三宮・神戸南京町・和歌山",
+             "tohoku": "仙台商店街", "kyushu": "熊本新市街", "shikoku": "イオンモール店"}
+
+def area_accordion():
+    out = []
+    for a in STORE_AREAS:
+        n = _open_count(a["stores"])
+        em = f'<em>{n}</em>' if n else '<em class="is-prep">準備中</em>'
+        lis = "".join(_store_li(a["name"], nm, addr) for nm, addr in a["stores"])
+        out.append(f'<li id="store-{a["key"]}" class="area-item"><button type="button" class="area-btn" aria-expanded="false" aria-controls="area-{a["key"]}">'
+                   f'<b>{a["name"]}</b><span>{AREA_HINT[a["key"]]}</span>{em}<i class="area-ic" aria-hidden="true"></i></button>'
+                   f'<ul class="area-stores slist" id="area-{a["key"]}" hidden>{lis}</ul></li>')
+    return "".join(out)
+
+def area_geo_json():
+    import json
+    return json.dumps([dict(name=a["name"], key=a["key"], lon=a["lon"], lat=a["lat"], n=_open_count(a["stores"])) for a in STORE_AREAS], ensure_ascii=False)
+
+def japan_map(prefix="map"):
+    dots = []
+    lat = LAT0
+    while lat <= LAT1:
+        lon = LON0
+        while lon <= LON1:
+            if any(_inside(lon, lat, p) for p in ISLANDS):
+                x, y, W, H = _proj(lon, lat)
+                dots.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.3"/>')
+            lon += STEP
+        lat += STEP * 0.82
+    _, _, W, H = _proj(LON0, LAT0)
+    pins = []
+    for a in STORE_AREAS:
+        x, y, _, _ = _proj(a["lon"], a["lat"])
+        n_open = _open_count(a["stores"])
+        prep = n_open == 0
+        label = f'{a["name"]} <b>準備中</b>' if prep else f'{a["name"]}<b>{n_open}</b>店'
+        lis = []
+        for n, addr in a["stores"]:
+            tag = '<i class="stag">オープン準備中</i>' if _is_prep(addr) else ""
+            lis.append(f'<li><a href="#store-{a["key"]}">{n}{tag}<small>{_addr_text(addr)}</small></a></li>')
+        lx, ly = a.get("lx", 0), a.get("ly", 0)
+        cls = f'{prefix}-pin is-prep' if prep else f'{prefix}-pin'
+        pins.append(
+            f'<div class="{cls}" data-dir="{a["dir"]}" style="left:{x/W*100:.2f}%;top:{y/H*100:.2f}%;--lx:{lx}px;--ly:{ly}px" data-pin>'
+            f'<button type="button" class="{prefix}-pin-btn" aria-expanded="false" aria-controls="pop-{a["key"]}">'
+            f'<span class="{prefix}-pin-bowl" aria-hidden="true"></span><span class="{prefix}-pin-label">{label}</span></button>'
+            f'<div class="{prefix}-pop" id="pop-{a["key"]}" role="dialog" aria-label="{a["name"]}の店舗"><p class="{prefix}-pop-ttl">{a["name"]}エリア<button type="button" class="{prefix}-pop-x" data-pop-close aria-label="閉じる">×</button></p><ul>{"".join(lis)}</ul></div></div>')
+    svg = (f'<svg class="{prefix}-dots" viewBox="0 0 {W:.0f} {H:.0f}" role="img" aria-label="店舗のある主なエリアを示した日本の簡略図">'
+           f'<g>{"".join(dots)}</g></svg>')
+    return f'<div class="{prefix}" style="aspect-ratio:{W:.0f}/{H:.0f}">{svg}{"".join(pins)}</div>'
+
+# ---------- logo ----------
+def logo(cls="logo", src="logo_jp.png"):
+    return f'<img class="{cls}" src="{IMG}{src}" alt="張亮麻辣燙 チョウリョウマーラータン" width="252" height="40">'
+
+# ---------- header / footer (structure shared, styled per direction) ----------
+NAV = [("menu", "メニュー", "MENU"), ("stores", "店舗情報", "SHOP"), ("about", "張亮について", "ABOUT"),
+       ("social", "社会への取り組み", "SOCIAL"), ("news", "お知らせ", "NEWS")]
+
+def header(home="index.html#", about="about.html", en=False, current=""):
+    def cur(k):
+        return ' aria-current="page"' if k == current else ""
+    def href(k):
+        if k == "about":
+            return about
+        if k == "social":
+            return home + "social"
+        if k == "menu":
+            return "menu.html"
+        return home + {"stores": "stores", "news": "news"}[k]
+    items = []
+    for k, ja, e in NAV:
+        sub = f'<span class="nav-en" aria-hidden="true">{e}</span>' if en else ""
+        if k == "menu":
+            items.append(
+                f'<li class="has-dd" data-dd><a href="{href(k)}" class="nav-a"{cur(k)}>{sub}{ja}</a>'
+                f'<button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-menu" aria-label="メニューの項目を開く"></button>'
+                f'<ul class="dd" id="dd-menu"><li><a href="menu.html#menu-soup">スープと辛さ</a></li><li><a href="menu.html#zukan">食材図鑑</a></li>'
+                f'<li><a href="menu.html#howto">食べ方・価格</a></li><li><a href="menu.html#allergy">アレルギー情報</a></li></ul></li>')
+        else:
+            items.append(f'<li><a href="{href(k)}" class="nav-a"{cur(k)}>{sub}{ja}</a></li>')
+    return f'''<header class="site-header" data-header>
+  <div class="hd-in">
+    <a class="hd-logo" href="{home.split('#')[0] or 'index.html'}">{logo()}</a>
+    <nav class="gnav" id="gnav" aria-label="グローバルナビゲーション">
+      <ul class="gnav-list">{"".join(items)}</ul>
+      <div class="hd-sub">
+        <div class="lang" data-lang>
+          <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-menu" aria-label="言語を選択（現在：日本語）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>日本語</span><i aria-hidden="true"></i></button>
+          <ul class="lang-menu" id="lang-menu"><li><a lang="ja" aria-current="true">日本語</a></li><li><a lang="en" aria-disabled="true">English<small lang="ja">準備中</small></a></li><li><a lang="zh" aria-disabled="true">中文<small lang="ja">準備中</small></a></li></ul>
+        </div>
+        <a class="hd-contact" href="#contact">お問い合わせ</a>
+      </div>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="gnav" data-menu-toggle><span></span><span></span><span class="sr" data-menu-label>メニューを開く</span></button>
+  </div>
+</header>'''
+
+SNS = [("LINE", '<path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/>'),
+       ("Instagram", '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2"/>'),
+       ("TikTok", '<path d="M14 3h3c.2 1.9 1.6 3.4 3.5 3.6v3c-1.3 0-2.5-.4-3.5-1v6.2A5.8 5.8 0 1 1 11 9v3.1a2.8 2.8 0 1 0 3 2.8z"/>'),
+       ("X", '<path d="M4 4h4.5l4 5.6L17.3 4H20l-6.2 7.2L20.5 20H16l-4.3-6-5 6H4l6.5-7.6z"/>'),
+       ("小紅書", '<rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="15.6" font-size="7.6" font-weight="500" fill="currentColor" text-anchor="middle" font-family="sans-serif">紅書</text>')]
+
+def sns_links(cls="sns"):
+    return f'<ul class="{cls}">' + "".join(
+        f'<li><a href="{SNS_URL[n]}" target="_blank" rel="noopener" aria-label="{n}（新しいタブで開きます）"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">{p}</svg></a></li>' for n, p in SNS) + "</ul>"
+
+# 公式アカウントURLは客先確認中。デモでは各サービスのトップへ
+SNS_URL = {"LINE": "https://line.me/ja/", "Instagram": "https://www.instagram.com/", "TikTok": "https://www.tiktok.com/",
+           "X": "https://x.com/", "小紅書": "https://www.xiaohongshu.com/"}
+LINE_URL = SNS_URL["LINE"]
+
+def footer(home="index.html#", about="about.html"):
+    return f'''<footer class="site-footer">
+  <div class="ft-in">
+    <div class="ft-brand">{logo("logo ft-logo")}<p class="ft-catch">自分だけの一杯を、あたたかく。</p>{sns_links()}</div>
+    <nav class="ft-nav" aria-label="フッターナビゲーション"><ul>
+      <li><a href="menu.html">メニュー</a></li><li><a href="{home}stores">店舗情報</a></li><li><a href="{about}">張亮について</a></li>
+      <li><a href="{home}social">社会への取り組み</a></li><li><a href="{home}news">お知らせ</a></li><li><a href="#contact">お問い合わせ</a></li></ul>
+      <ul class="ft-legal"><li><a href="#">プライバシーポリシー</a></li><li><a href="#">サイトのご利用について</a></li></ul>
+    </nav>
+  </div>
+  <div class="ft-bottom"><p>運営会社：株式会社〇〇〇〇（日本運営会社名・客先確認中）</p><p>© ZHANGLIANG MALATANG JAPAN</p></div>
+  <p class="ft-demo">本ページはデザイン確認用のデモです。写真・動画は公式サイト公開素材とブランドブック掲載写真の仮置きです。ブランド全体の数値はブランドブック（2025年版）の記載値、日本の店舗情報・価格・連絡先はデモ用の仮表記です。</p>
+</footer>'''
+
+NEWS = [
+    ("2026.11.12", "新店", "名古屋大須店 リニューアルオープンのお知らせ", "clean/real-store-event.jpg"),
+    ("2026.11.01", "商品", "季節限定「秋の香り麻辣拌」はじまりました", "official/processed/banmen-gold.webp"),
+    ("2026.10.20", "メディア", "張亮麻辣燙が、日本のテレビ番組で紹介されました", "brandbook/tv-nagoya-osu.jpg"),
+]
+NEWS_NOTE = "※お知らせの日付・内容はデモ用の仮掲載です（客先確認中）。"
+
+def news_cards(cls="news-card"):
+    return "\n".join(
+        f'<li class="rv" style="--d:{i}"><article class="{cls}"><span class="nc-img"><img src="{IMG}{img}" alt="" loading="lazy"></span>'
+        f'<span class="nc-meta"><time datetime="{d.replace(".", "-")}">{d}</time><span class="nc-cat">{c}</span></span><span class="nc-ttl">{t}</span></article></li>'
+        for i, (d, c, t, img) in enumerate(NEWS))
+
+INSTA = ["official/processed/soup-lemon.webp", "official/processed/banmen-sesame.webp", "official/real-handbowl.jpg", "official/processed/soup-tomyam.webp", "official/processed/soup-tomato.webp", "ingredients-sauce.jpg"]
+
+# ---------- メニュー・食べ方 page data ----------
+def soup_menu_rows():
+    out = []
+    for i, s in enumerate(ALL_SOUPS):
+        kotsu = ""
+        badge = '<span class="mr-kana">' + s["badge"] + "</span>" if s["badge"] == "季節限定" else ""
+        heat_dots = '<span class="heat">' + '<i class="on"></i>' * s["heat"] + '<i></i>' * (4 - s["heat"]) + "</span>"
+        out.append(
+            f'<li class="mr-row rv" style="--d:{i%4};--tc:{s["tint"]}">'
+            f'<span class="mr-thumb"><img src="{IMG}{s["img"]}" alt="{s["name"]}スープのイメージ" loading="lazy"></span>'
+            f'<span class="mr-body"><span class="mr-top"><b class="mr-name">{s["name"]}</b><i class="mr-kana">{s["kana"]}</i>'
+            f'{badge}{kotsu}</span>'
+            f'<span class="mr-meta"><span class="mr-m"><small>辛さ</small>{heat_dots}{heat_label(s["heat"])}</span>'
+            f'<span class="mr-m"><small>ベース</small>{s["base"]}</span>'
+            f'<span class="mr-m"><small>おすすめ</small>{s["who"]}</span></span></span></li>')
+    return "\n".join(out)
+
+def soup_photo_menu():
+    out = []
+    for i, s in enumerate(ALL_SOUPS):
+        tag = f'<span class="pm-tag">{s["badge"]}</span>' if s["badge"] else ""
+        heat = '<span class="heat">' + '<i class="on"></i>' * s["heat"] + '<i></i>' * (4 - s["heat"]) + "</span>"
+        kana = f'<small>{s["kana"]}</small>' if s["kana"] else ""
+        out.append(
+            f'<li class="pm-item rv" style="--d:{i % 4};--tc:{s["tint"]}">'
+            f'<div class="pm-pic"><span class="pm-no">{i + 1:02d}</span>{tag}<img src="{IMG}{s["img"]}" alt="{s["name"]}のイメージ" loading="lazy"></div>'
+            f'<h3 class="pm-name">{s["name"]}{kana}</h3><p class="pm-desc">{s["desc"]}</p>'
+            f'<dl class="pm-meta"><div><dt>辛さ</dt><dd>{heat}{heat_label(s["heat"])}</dd></div><div><dt>ベース</dt><dd>{s["base"]}</dd></div></dl></li>')
+    out.append('<li class="pm-item pm-more rv" style="--d:3"><a href="#zukan"><b>300<small>+</small></b><span>8カテゴリーの具材から、<br>好きなものを好きなだけ。</span><em>食材図鑑を見る</em></a></li>')
+    return "\n".join(out)
+
+def heat_steps_html():
+    return "\n".join(
+        f'<li><b>{lv}</b><span class="hst-name">{name}</span><span class="hst-d">{d}</span></li>'
+        for lv, name, d in HEAT_SCALE)
+
+HEAT_SCALE = [
+    (0, "辛さ0", "辛くない。お子さまや辛いものが苦手な方に。"),
+    (1, "ピリ辛", "ほんのり刺激。初チャレンジにちょうどいい。"),
+    (2, "ちょい辛", "辛さを感じつつ、旨味が前に出る。"),
+    (3, "中辛", "しっかり麻辣。本場の香りを楽しみたい方に。"),
+    (4, "大辛", "ガツンと来る本場派へ。"),
+]
+
+def heat_scale_html():
+    return "\n".join(
+        f'<li class="hs-row rv" style="--d:{i}"><span class="hs-dots"><span class="heat">{ "<i class=on></i>"*lv }{ "<i></i>"*(4-lv) }</span><b>{name}</b></span><span>{d}</span></li>'
+        for i, (lv, name, d) in enumerate(HEAT_SCALE))
+
+MILD_COMBO = "辛さが苦手なら「トマト」か「きのこ」× 辛さ0がおすすめ。しびれが気になる方は、注文時にスタッフへご相談ください。"
+
+ING_ZUKAN = [
+    ("野菜", [
+        ("chingen", "チンゲン菜", "シャキッと青く、スープに映える定番。"),
+        ("hakusai", "白菜", "煮ると甘くしんなり、味をよく含む。"),
+        ("lettuce", "レタス", "くたくたに煮ても、甘みが残る葉。"),
+        ("moyashi", "もやし", "軽い食感で、かさ増しにも便利。"),
+        ("renkon", "れんこん", "煮てもシャキシャキ、穴に味がからむ。"),
+        ("broccoli", "ブロッコリー", "緑がきれいな、具だくさんの彩り。"),
+        ("kinoko", "きのこ", "えのきとしめじ。うま味の土台に。"),
+        ("kikurage", "きくらげ", "コリコリ食感が、一杯のアクセント。"),
+    ]),
+    ("肉類", [
+        ("beef", "牛肉スライス", "牛骨スープと合う、やわらかな薄切り。"),
+        ("lamb", "羊肉スライス", "麻辣燙の定番。香り立つ薄切り肉。"),
+        ("pork", "豚バラ", "脂の甘みが、熱いスープに溶ける。"),
+        ("chicken", "鶏肉", "あっさり食べたいときのたんぱく。"),
+        ("ham", "ハム", "お子さまにもなじみやすい塩味。"),
+    ]),
+    ("海鮮・団子", [
+        ("shrimp", "えび", "火を通すと、甘みがぎゅっと香る。"),
+        ("squid", "イカ", "ぷりっと弾む、噛みごたえのある食感。"),
+        ("tako", "タコさんウインナー", "お子さまにも人気の、ちいさな楽しみ。"),
+        ("dango", "肉団子", "ひとつ入れると、満足感がぐっと増す。"),
+        ("fishball", "フィッシュボール", "ふわっと弾む、スープによく合う一品。"),
+    ]),
+    ("豆製品", [
+        ("yuba", "湯葉", "スープを含んで、もちっとした食感。"),
+        ("tofu", "豆腐", "熱々をすくって、ふうふう食べる。"),
+        ("atsuage", "厚揚げ", "外はふんわり、中はじゅわっと。"),
+        ("koyadofu", "凍り豆腐", "スープを吸って、味がしっかり染みる。"),
+    ]),
+    ("麺・その他", [
+        ("harusame", "春雨", "つるっと太く、スープをよくまとう。"),
+        ("potato", "じゃがいも", "ほっくり甘く、食べごたえのある一品。"),
+        ("noodle", "中華麺", "汁なしの麻辣拌にもよくからむ。"),
+    ]),
+]
+
+def zukan_items():
+    out = []
+    for cat, items in ING_ZUKAN:
+        lis = "".join(
+            f'<li class="zk-card rv" style="--d:{i%4}">'
+            f'<span class="zk-ico">{ing_icon(key, "ing-ico")}</span>'
+            f'<b>{name}</b><small>{desc}</small></li>'
+            for i, (key, name, desc) in enumerate(items))
+        out.append(f'<div class="zk-group" data-cat="{cat}"><h3>{cat}</h3><ul class="zk-grid">{lis}</ul></div>')
+    return "\n".join(out)
+
+ALLERGEN = [
+    ("麻辣", "-", "○", "-", "○", "-", "-", "-"),
+    ("濃厚トマト", "○", "-", "-", "-", "-", "-", "-"),
+    ("姫松茸きのこ", "-", "○", "-", "-", "-", "-", "-"),
+    ("トムヤムクン", "-", "○", "-", "-", "○", "○", "-"),
+    ("酸辣金湯", "○", "-", "○", "-", "○", "-", "-"),
+    ("麻辣香鍋", "○", "-", "-", "-", "○", "-", "-"),
+]
+
+def allergen_rows():
+    out = []
+    for row in ALLERGEN:
+        tds = "".join(f"<td>{v}</td>" for v in row[1:])
+        out.append(f"<tr><th scope=\"row\">{row[0]}</th>{tds}</tr>")
+    return "\n".join(out)
+
+def insta_grid(cls="insta"):
+    return f'<ul class="{cls}">' + "".join(
+        f'<li><a href="{SNS_URL["Instagram"]}" target="_blank" rel="noopener" aria-label="Instagramで見る（新しいタブで開きます）"><img src="{IMG}{f}" alt="" loading="lazy"></a></li>' for f in INSTA) + "</ul>"
+
+SOCIAL = [
+    ("play", "子どもたちの遊び場", "Playground Project", "中国の5つの省に、11か所の運動場を寄贈。5万枚以上の床タイルを敷き、子どもたちが安心して遊べる場所に。", "brandbook/csr-playground-2.jpg"),
+    ("relief", "被災地へ、温かい食事", "Disaster Relief", "地震の被災地へ、48時間で4,000kmを走り、自己加熱式の麻辣燙1万食を届けました。", "brandbook/csr-relief.jpg"),
+    ("people", "街で働く人に、ひと休み", "Everyday Kindness", "お店を拠点に、清掃スタッフや配達員など屋外で働く方へ、救急セットや飲み水を無料でお渡ししています。", "brandbook/csr-outdoor-worker.jpg"),
+]
+SOCIAL_NOTE = "※中国でのブランドの取り組み事例です（ブランドブックより）。日本での実施内容は客先確認中。"
+
+HISTORY = [
+    ("2008", "ハルビンで創業", "中国・ハルビンで、張亮麻辣燙の1号店がオープン。"),
+    ("2016", "海外1号店を東京に", "海外ではじめてのお店を、東京にひらく。"),
+    ("2024", "世界6,000店舗へ", "世界の店舗数が6,000店を超える。"),
+    ("2025", "日本にも海外拠点", "タイ・シンガポール・アメリカ・日本に海外オフィスを開設。ブランドデザインも一新。"),
+]
+HISTORY_NOTE = "※ブランドブック（2025年版）の年表より抜粋。日本国内の沿革は客先確認中です。"
+HISTORY_B = [("soup", "brandbook/ms-2008-bowl.jpg"), ("plane", "brandbook/store-tokyo.jpg"), ("globe", "brandbook/ms-2019-global.jpg"), ("map-pin", "brandbook/store-kobe.jpg")]
+HISTORY_ALT = ["2008年当時の麻辣燙（ブランドブック掲載写真）", "東京の店舗（ブランドブック掲載写真）", "世界に広がる店舗網のイメージ（ブランドブック掲載）", "神戸の店舗（ブランドブック掲載写真）"]
+
+LUCIDE = {
+    "soup": '<path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/><path d="M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62"/><path d="M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62"/><path d="M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62"/>',
+    "plane": '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+    "map": '<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
+    "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    "globe": '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+    "store": '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+    "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+    "carrot": '<path d="M2.27 21.7s9.87-3.5 12.73-6.36a4.5 4.5 0 0 0-6.36-6.37C5.77 11.84 2.27 21.7 2.27 21.7zM8.64 14l-2.05-2.04M15.34 15l-2.46-2.46"/><path d="M22 9s-1.33-2-3.5-2C16.86 7 15 9 15 9s1.33 2 3.5 2S22 9 22 9z"/><path d="M15 2s-2 1.33-2 3.5S15 9 15 9s2-1.84 2-3.5C17 3.33 15 2 15 2z"/>',
+}
+
+def lucide(name):
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{LUCIDE[name]}</svg>'
+
+COMPANY = [("会社名", "株式会社〇〇〇〇（客先確認中）"), ("所在地", "東京都〇〇区〇〇 0-0-0"), ("代表者", "代表取締役　〇〇 〇〇"),
+           ("設立", "20XX年X月"), ("事業内容", "麻辣燙専門店「張亮麻辣燙」の運営、フランチャイズ事業"),
+           ("ブランド本部", "張亮麻辣燙（中国・上海／ハルビン）　2008年創業"),
+           ("ブランド公式サイト", '<a href="https://www.zlmlt.com" target="_blank" rel="noopener">www.zlmlt.com<span class="sr">（新しいタブで開きます）</span></a>')]
+
+def company_rows():
+    return "".join(f"<tr><th scope=\"row\">{a}</th><td>{b}</td></tr>" for a, b in COMPANY)
+
+# ---------- shared CSS: mechanics only; look comes from each direction ----------
+SHARED_CSS = r"""
+/* ===== motion tokens — 全站一套动效语言。B/C 在各自 :root 覆盖时长与弹性 =====
+   ease-out    出现・展开・跟手（快起慢停）     ease-in   离场・收起（干脆退出）
+   ease-in-out 位置/颜色在两态间往返            ease-spring 小物件的轻微回弹（C 版无回弹）
+   dur-1 按下・颜色   dur-2 悬停・标签・下拉   dur-3 面板・抽屉・换内容   dur-4 入场・图片交叉淡化 */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-in:cubic-bezier(.55,0,.75,.2);--ease-in-out:cubic-bezier(.65,0,.35,1);
+  --ease-spring:cubic-bezier(.34,1.45,.64,1);
+  --dur-1:120ms;--dur-2:200ms;--dur-3:320ms;--dur-4:560ms;--dur-count:1100ms;
+  --stagger:60ms;--rv-y:16px;
+  color-scheme:only light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto;scroll-padding-top:88px;scrollbar-gutter:stable}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-3);animation-timing-function:var(--ease-out)}
+.site-header{view-transition-name:site-header}
+::view-transition-group(site-header){animation-duration:0s}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4,p,figure,dl,dd{margin:0}
+.sr,.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--focus,#E8481C);outline-offset:3px;animation:focus-in var(--dur-2) var(--ease-out)}
+@keyframes focus-in{from{outline-offset:7px;outline-color:transparent}}
+/* hover feedback on plain links (component rules with their own transition win) */
+.nav-a,.dd a,.lang-menu a,.lang-btn,.hd-contact,.ft-nav a,.sns a,.map-pop ul a,.crumb a,.geo,.chips button,.zk-pill{transition:color var(--dur-1) var(--ease-out),background-color var(--dur-1) var(--ease-out),border-color var(--dur-1) var(--ease-out),box-shadow var(--dur-1) var(--ease-out),opacity var(--dur-1) var(--ease-out)}
+/* the grey tap flash is replaced by each direction's own :active state */
+.btn,.hd-contact,.quick a,.spbar a,.sp-tab,.om-item,.chips button,.zk-pill,.burger,.lang-btn,.sns a{-webkit-tap-highlight-color:transparent}
+/* header mechanics */
+.site-header{position:sticky;top:0;z-index:50;transition:background-color var(--dur-3) var(--ease-out),box-shadow var(--dur-3) var(--ease-out),border-color var(--dur-3) var(--ease-out)}
+.hd-in{display:flex;align-items:center;gap:24px}
+.hd-logo{flex:none;display:flex}
+.hd-logo .logo{height:30px;width:auto}
+.gnav{display:flex;align-items:center;gap:24px;margin-left:auto}
+.gnav-list{display:flex;gap:8px}
+.gnav-list>li{position:relative;display:flex;align-items:center}
+.nav-a{display:flex;flex-direction:column;align-items:center;white-space:nowrap;text-decoration:none;padding:8px 16px;line-height:1.2}
+.dd-btn{display:none}
+.dd{position:absolute;top:100%;left:50%;transform:translate(-50%,-4px) scale(.98);transform-origin:50% 0;min-width:180px;padding:8px;opacity:0;visibility:hidden;
+  transition:opacity var(--dur-2) var(--ease-in) 80ms,transform var(--dur-2) var(--ease-in) 80ms,visibility 0s linear calc(var(--dur-2) + 80ms)}
+.has-dd:hover .dd,.has-dd:focus-within .dd{opacity:1;visibility:visible;transform:translate(-50%,0);
+  transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-3) var(--ease-out),visibility 0s}
+.dd a{display:block;padding:8px 16px;white-space:nowrap;text-decoration:none;border-radius:8px}
+.hd-sub{display:flex;align-items:center;gap:16px}
+.lang{position:relative;font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:var(--lh-13)}
+.lang-btn{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border:0;background:none;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.lang-btn svg{width:16px;height:16px;flex:none}
+.lang-btn i{width:6px;height:6px;margin:-3px 0 0 2px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform var(--dur-2) var(--ease-out)}
+.lang.open .lang-btn i{transform:translateY(3px) rotate(-135deg)}
+.lang-menu{position:absolute;top:100%;right:0;min-width:160px;padding:8px;opacity:0;visibility:hidden;transform:translateY(-4px) scale(.97);transform-origin:100% 0;z-index:5;
+  transition:opacity var(--dur-1) var(--ease-in),transform var(--dur-1) var(--ease-in),visibility 0s linear var(--dur-1)}
+.lang.open .lang-menu{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-3) var(--ease-out),visibility 0s}
+.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 12px;text-decoration:none;white-space:nowrap}
+.lang-menu a[aria-current]{font-weight:500}
+.lang-menu a[aria-current]::after{content:"";width:8px;height:4px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(-45deg)}
+.hd-contact{white-space:nowrap;text-decoration:none}
+.burger{display:none;position:relative;width:44px;height:44px;border:0;background:none;margin-left:auto}
+.burger span:not(.sr){position:absolute;left:11px;right:11px;top:21px;height:2px;background:currentColor;border-radius:2px;transition:transform var(--dur-3) var(--ease-out)}
+.burger span:nth-child(1){transform:translateY(-4px)}.burger span:nth-child(2){transform:translateY(4px)}
+.menu-open .burger span:nth-child(1){transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){transform:rotate(-45deg)}
+@media (max-width:1080px){
+  .burger{display:block}
+  .gnav{position:fixed;inset:var(--hd-h,64px) 0 0 0;flex-direction:column;align-items:stretch;gap:0;padding:16px 24px 48px;overflow:auto;
+    opacity:0;visibility:hidden;transform:translateY(-8px);margin:0;
+    transition:opacity var(--dur-2) var(--ease-in),transform var(--dur-2) var(--ease-in),visibility 0s linear var(--dur-2)}
+  .menu-open .gnav{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out),visibility 0s}
+  .gnav-list>li,.hd-sub{opacity:0;transform:translateY(-6px);transition:opacity var(--dur-1) var(--ease-in),transform var(--dur-1) var(--ease-in)}
+  .menu-open .gnav-list>li,.menu-open .hd-sub{opacity:1;transform:none;transition:opacity var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out);transition-delay:calc(var(--i,0) * 30ms + 40ms)}
+  .gnav-list>li:nth-child(2){--i:1}.gnav-list>li:nth-child(3){--i:2}.gnav-list>li:nth-child(4){--i:3}.gnav-list>li:nth-child(5){--i:4}.hd-sub{--i:5}
+  .menu-open{overflow:hidden}
+  .gnav-list{flex-direction:column;gap:0}
+  .gnav-list>li{flex-wrap:wrap;border-bottom:1px solid var(--line,rgba(0,0,0,.1))}
+  .nav-a{flex:1;flex-direction:row;gap:16px;align-items:baseline;padding:16px 8px;font-size:var(--fs-15);letter-spacing:var(--ls-15);line-height:var(--lh-15)}
+  .dd-btn{display:block;width:48px;height:48px;border:0;background:none;position:relative}
+  .dd-btn::before,.dd-btn::after{content:"";position:absolute;left:17px;top:23px;width:14px;height:2px;background:currentColor;transition:transform var(--dur-3) var(--ease-out)}
+  .dd-btn::after{transform:rotate(90deg)}
+  .has-dd.open .dd-btn::after{transform:rotate(0)}
+  /* accordion: rows 0fr→1fr so the list below slides instead of jumping */
+  .dd{position:static;transform:none;opacity:0;visibility:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:0fr 0fr;grid-auto-rows:0fr;gap:0 8px;width:100%;min-width:0;padding:0;box-shadow:none;background:none;
+    transition:grid-template-rows var(--dur-3) var(--ease-out),row-gap var(--dur-3) var(--ease-out),padding var(--dur-3) var(--ease-out),opacity var(--dur-2) var(--ease-in),visibility 0s linear var(--dur-3)}
+  .dd>li{min-height:0;overflow:hidden}
+  .has-dd:hover .dd,.has-dd:focus-within .dd{transform:none;opacity:0;visibility:hidden}
+  .has-dd.open .dd,.has-dd.open:hover .dd,.has-dd.open:focus-within .dd{grid-template-rows:1fr 1fr;grid-auto-rows:1fr;row-gap:8px;padding:0 0 16px;opacity:1;visibility:visible;
+    transition:grid-template-rows var(--dur-3) var(--ease-out),row-gap var(--dur-3) var(--ease-out),padding var(--dur-3) var(--ease-out),opacity var(--dur-3) var(--ease-out) 60ms,visibility 0s}
+  .hd-sub{flex-direction:column;align-items:stretch;gap:16px;padding-top:24px}
+  .lang{font-size:var(--fs-14);letter-spacing:var(--ls-14);line-height:var(--lh-14)}
+  .lang-btn{display:none}
+  .lang-menu{position:static;display:flex;justify-content:center;gap:8px;min-width:0;padding:0;opacity:1;visibility:visible;transform:none;background:none!important;border:0!important;box-shadow:none!important}
+  .lang-menu a{min-height:44px;padding:0 12px;opacity:.6}
+  .lang-menu a[aria-current]{opacity:1}
+  .lang-menu a[aria-current]::after{display:none}
+  .hd-contact{text-align:center}
+}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(var(--rv-y));transition:opacity var(--dur-4) var(--ease-out),transform calc(var(--dur-4) * 1.4) var(--ease-out);transition-delay:calc(var(--d,0) * var(--stagger))}
+.js .rv.rv-img{transform:scale(1.04);overflow:hidden}
+.js .rv.is-in,.js .rv.rv-img.is-in{opacity:1;transform:none}
+.ph-frame img,.ph-img img{animation:hero-settle 1.8s var(--ease-out) both}
+/* page entrance: hero image settles once (no endless Ken Burns) */
+@keyframes hero-settle{from{transform:scale(var(--hero-from,1.04))}}
+/* lazy images fade in over their placeholder instead of popping */
+.img-wait{opacity:0}
+/* content swap (soup fields): leave up, arrive from below */
+.sw{transition:opacity var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out)}
+.sw.sw-out{opacity:0;transform:translateY(-4px);transition:opacity var(--dur-1) var(--ease-in),transform var(--dur-1) var(--ease-in)}
+.sw.sw-pre{opacity:0;transform:translateY(6px);transition:none}
+/* sliding tab indicator */
+.tab-ink{position:absolute;left:0;bottom:-1px;width:100px;height:4px;background:var(--brand);transform-origin:0 0;pointer-events:none;transition:transform var(--dur-3) var(--ease-out),background-color var(--dur-3) var(--ease-out)}
+.tab-ink.no-anim{transition:none}
+/* video: poster layer fades out once the first frame is really playing */
+.kv-media{position:relative}
+.kv-media.has-poster::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--r,0);background:var(--poster) center/cover no-repeat;pointer-events:none;transition:opacity var(--dur-4) var(--ease-out)}
+.kv-media.is-playing::after{opacity:0}
+/* keyboard focus forces reveal (hidden elements must not trap focus) */
+.js .rv:focus-visible,.js .rv:focus-within{opacity:1;transform:none;transition:opacity 0s,transform 0s}
+/* soup switcher */
+.soup-stage{position:relative}
+/* bowl turns through: leaves toward --dir, the next one arrives from the other side */
+.soup-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transform:rotate(calc(var(--dir,1) * var(--soup-rot,8deg))) scale(var(--soup-scale,.94));
+  transition:opacity var(--dur-3) var(--ease-in),transform var(--dur-4) var(--ease-in-out)}
+.soup-img.is-pre{transform:rotate(calc(var(--dir,1) * var(--soup-rot,8deg) * -1)) scale(var(--soup-scale,.94));transition:none}
+.soup-img.is-active{opacity:1;transform:none;transition:opacity var(--dur-4) var(--ease-out),transform var(--dur-4) var(--ease-out)}
+.soup-tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 0 8px}
+.soup-tabs::-webkit-scrollbar{display:none}
+.soup-tab{flex:none;scroll-snap-align:start;white-space:nowrap;min-height:44px}
+.heat{display:flex;gap:8px}
+.heat i{width:22px;height:8px;border-radius:4px;background:var(--heat-off,#eee)}
+.heat i.on{background:var(--soup-c,#E8481C)}
+/* heat meter fills / drains one step at a time, in reading order */
+[data-heat] i{transition:background-color var(--dur-3) var(--ease-out);transition-delay:calc(var(--k,0) * 60ms)}
+[data-heat] i:nth-child(2){--k:1}[data-heat] i:nth-child(3){--k:2}[data-heat] i:nth-child(4){--k:3}
+/* ingredient scatter */
+.ing-ico{width:56px;height:56px;flex:none;--ing-line:#5a3f2e}
+.scatter{position:relative}
+.scatter-stage{position:relative;margin:0 auto}
+.scatter-bowl{position:relative;z-index:2;border-radius:50%;overflow:hidden}
+.scatter-bowl img{width:100%;height:100%;object-fit:cover}
+.ing-list{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ing{position:absolute;left:50%;top:50%;display:flex;align-items:center;gap:8px;width:max-content;max-width:240px;
+  transform:translate(-50%,-50%) translate(calc(var(--tx)*var(--p,0)*var(--u,7px)),calc(var(--ty)*var(--p,0)*var(--uy,var(--u,7px)))) scale(calc(.45 + .55*var(--p,0)));
+  opacity:clamp(0,calc(var(--p,0)*3 - .2),1)}
+.ing[data-side="l"]{flex-direction:row-reverse;text-align:right}
+.ing-txt{display:flex;flex-direction:column;gap:0;opacity:clamp(0,calc(var(--p,0)*4 - 2.6),1)}
+.ing-txt b{font-size:var(--fs-15);letter-spacing:var(--ls-15);line-height:var(--lh-15);white-space:nowrap}
+.ing-txt small{font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:var(--lh-13);max-width:15em}
+.ing-more{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:16px;margin:72px auto 0;text-align:left;color:var(--ink)}
+.ing-more-n{font-family:var(--f-disp,var(--f-min));font-size:56px;line-height:1;letter-spacing:-.02em;color:var(--brand);font-weight:var(--fw-strong,700)}
+.ing-more-n i{font-style:normal;font-size:.6em;vertical-align:.5em;margin-left:2px}
+.ing-more span{display:flex;flex-direction:column;gap:2px;font-size:var(--fs-15);letter-spacing:var(--ls-15);line-height:var(--lh-15);font-weight:500}
+.ing-more small{font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:var(--lh-13);color:var(--sub);font-weight:400}
+.kd-cta{margin-left:16px;flex:none}
+.kd-done{position:absolute;left:50%;bottom:-4%;z-index:4;margin:0;padding:8px 24px;border-radius:999px;background:var(--brand);color:#fff;font-size:var(--fs-15);letter-spacing:.08em;line-height:1.5;font-weight:var(--fw-strong,700);white-space:nowrap;pointer-events:none;
+  opacity:var(--e,0);transform:translate(-50%,calc((1 - var(--e,0)) * 16px)) scale(calc(.85 + .15 * var(--e,0)))}
+.kd-steps{display:none}
+@media (min-width:821px){
+  .scatter{height:300vh}
+  .scatter-bowl{transform:scale(calc(1 + var(--e,0) * .06))}
+  .ing-more{opacity:clamp(0,calc(var(--p,0)*5 - 3.6),1);transform:translateY(calc((1 - var(--p,0)) * 24px))}
+  .no-js .ing-more{opacity:1;transform:none}
+  .kd-cta{opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity var(--dur-2) var(--ease-in),transform var(--dur-2) var(--ease-in),visibility 0s var(--dur-2)}
+  .is-end .kd-cta{opacity:1;visibility:visible;transform:none;transition:opacity var(--dur-3) var(--ease-out),transform var(--dur-3) var(--ease-out),visibility 0s}
+  .kd-steps{position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;gap:32px;margin:0;padding:0;list-style:none;font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:var(--lh-13);color:var(--sub);counter-reset:kd}
+  .kd-steps li{counter-increment:kd;display:flex;flex-direction:column;gap:8px;min-width:120px;transition:color var(--dur-2) var(--ease-out)}
+  .kd-steps li::before{content:"0" counter(kd);font-weight:var(--fw-strong,700);letter-spacing:.06em}
+  .kd-steps li::after{content:"";height:2px;border-radius:2px;background:linear-gradient(var(--brand),var(--brand)) no-repeat 0 0/calc(var(--f,0) * 100%) 100%,var(--line)}
+  .kd-steps li.is-on{color:var(--ink)}
+  [data-scatter][data-static] .scatter-bowl{transform:none}
+  [data-scatter][data-static] .kd-steps,[data-scatter][data-static] .kd-done{display:none}
+  .no-js [data-scatter][data-static],.no-js [data-scatter][data-static] .ing{--p:1}
+}
+@media (min-width:821px) and (max-height:860px){
+  #kodawari .scatter-stage{width:min(300px,34vh);margin-top:40px}
+  #kodawari .ing-more{margin-top:40px}
+  #kodawari .ing-more-n{font-size:48px}
+  .kd-steps{bottom:20px}
+}
+@media (max-width:820px){
+  .ing-more{margin-top:40px;gap:12px;flex-wrap:wrap}
+  .ing-more-n{font-size:44px}
+  .ing-more span{flex:1;min-width:0}
+  .kd-cta{margin:8px 0 0;width:100%;justify-content:center}
+  .kd-done{display:none}
+}
+@media (min-width:821px){
+  .scatter-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  /* pinned scatter eats scroll (200px of wheel ≈ 100px on screen); this one stays 1:1 */
+  [data-scatter][data-static]{height:auto}
+  [data-scatter][data-static] .scatter-sticky{position:relative;top:auto;height:auto;min-height:max(720px,calc(100svh - var(--hd-h,80px)));overflow:visible}
+}
+@media (max-width:820px){
+  .scatter-stage{width:auto!important;aspect-ratio:auto!important;margin-top:24px!important}
+  .scatter-stage::before,.scatter-stage::after{display:none!important}
+  .scatter-bowl{width:min(280px,72vw);height:auto;aspect-ratio:1;margin:0 auto}
+  .ing-list{position:static;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;pointer-events:auto}
+  .ing{position:relative;left:auto;top:auto;transform:scale(.6);opacity:0;width:auto;max-width:none;transition:transform var(--dur-4) var(--ease-spring),opacity var(--dur-3) var(--ease-out);transition-delay:calc(var(--i) * var(--stagger));flex-direction:column;text-align:center;gap:8px}
+  .ing[data-side="l"]{flex-direction:column;text-align:center}
+  .ing-txt{opacity:1}
+  .scatter.is-in .ing{transform:none;opacity:1}
+  .no-js .ing{transform:none;opacity:1}
+}
+/* map */
+.map{position:relative;width:100%}
+.map-dots{position:absolute;inset:0;width:100%;height:100%}
+.map-pin{position:absolute;margin:-22px 0 0 -22px;z-index:2}
+.map-pin.open{z-index:5}
+.map-pin-btn{position:relative;display:block;border:0;background:none;padding:0;width:44px;height:44px}
+.map-pin{--k:1}
+@media (max-width:760px){.map-pin{--k:.45}}
+.map-pin-label{position:absolute;white-space:nowrap;top:50%;transform:translate(calc(var(--lx,0px) * var(--k)),calc(-50% + var(--ly,0px) * var(--k)))}
+.map-pin[data-dir="r"] .map-pin-label{left:calc(100% + 2px)}
+.map-pin[data-dir="l"] .map-pin-label{right:calc(100% + 2px)}
+.map-pin[data-dir="t"] .map-pin-label{left:50%;top:auto;bottom:calc(100% + 2px);transform:translate(calc(-50% + var(--lx,0px) * var(--k)),calc(var(--ly,0px) * var(--k)))}
+.map-pin[data-dir="b"] .map-pin-label{left:50%;top:calc(100% + 2px);bottom:auto;transform:translate(calc(-50% + var(--lx,0px) * var(--k)),calc(var(--ly,0px) * var(--k)))}
+@media (max-width:760px){.map-pin[data-dir="l"] .map-pin-label{right:auto;left:0;top:auto;bottom:calc(100% + 2px);transform:none}}
+.map-pin.is-prep .map-pin-label{width:max-content;white-space:nowrap;text-align:center;line-height:1.25;opacity:.72}
+.map-pin.is-prep .map-pin-label b{display:inline;margin:0 0 0 4px;font-size:inherit;font-weight:500}
+.map-pin.is-prep .map-pin-bowl{opacity:.45}
+.stag{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid currentColor;border-radius:999px;font-style:normal;font-weight:500;font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:1.6;white-space:nowrap;opacity:.8}
+.slist li.is-prep{flex-wrap:wrap;row-gap:4px}
+.map-pop ul a{align-items:flex-start}
+.map-pop .stag{margin:4px 0 0}
+@media (max-width:820px){.map{margin-bottom:24px}}
+.map-pop{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translate(-50%,6px) scale(.97);transform-origin:50% 100%;min-width:220px;opacity:0;visibility:hidden;z-index:6;
+  transition:opacity var(--dur-1) var(--ease-in),transform var(--dur-1) var(--ease-in),visibility 0s linear var(--dur-1)}
+.map-pin.open .map-pop{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity var(--dur-2) var(--ease-out),transform var(--dur-3) var(--ease-out),visibility 0s}
+.map-pop ul a{display:flex;flex-direction:column;padding:8px 8px;text-decoration:none;border-radius:8px}
+.map-pop small{font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:var(--lh-13);opacity:.7}
+.map-pop-ttl{display:flex;justify-content:space-between;align-items:center;font-weight:500;padding:8px 8px 8px}
+.map-pop-x{border:0;background:none;font-size:var(--fs-20);letter-spacing:var(--ls-20);line-height:var(--lh-20);width:44px;height:44px;display:none}
+@media (max-width:820px){
+  .map-pop{position:fixed;left:0;right:0;bottom:0;top:auto;transform:translateY(100%);min-width:0;border-radius:20px 20px 0 0!important;padding:16px 16px calc(20px + env(safe-area-inset-bottom))!important;z-index:80}
+  .map-pop{transition:transform var(--dur-2) var(--ease-in),opacity var(--dur-2) var(--ease-in),visibility 0s linear var(--dur-2)}
+  .map-pin.open .map-pop{transform:none;transition:transform var(--dur-3) var(--ease-out),opacity var(--dur-1) linear,visibility 0s}
+  .map-pop-x{display:block}
+  .map-pop ul a{padding:16px 8px}
+}
+/* ux: state & affordance */
+.hd-logo{align-items:center;min-height:44px}
+.crumb a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.co-table a{display:inline-flex;align-items:center;min-height:44px}
+.gnav .dd a{display:flex;align-items:center;min-height:44px}
+.hd-sub .hd-contact{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.site-footer .ft-nav a{display:inline-flex;align-items:center;min-height:44px}
+@media (min-width:1081px){.gnav-list .nav-a{justify-content:center;min-height:44px}}
+.gnav-list .nav-a[aria-current]{color:var(--brand-d,var(--brand))}
+/* current-section bar: always laid out, only scaled — following the scroll never changes the header height */
+.gnav-list .nav-a{position:relative}
+.gnav-list .nav-a::after{content:"";position:absolute;left:50%;bottom:2px;width:20px;height:2px;margin-left:-10px;border-radius:2px;background:currentColor;transform:scaleX(0);transition:transform var(--dur-3) var(--ease-out)}
+.gnav-list .nav-a[aria-current]::after{transform:none}
+.lang-menu a[aria-disabled]{opacity:.5;cursor:default}
+.lang-menu a small{margin-left:8px;font-size:11px;letter-spacing:.04em;opacity:.9}
+.lang-menu a[aria-current]{cursor:default}
+.kv-toggle{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;line-height:1;letter-spacing:.04em;-webkit-tap-highlight-color:transparent;
+  transition:background-color var(--dur-1) var(--ease-out),transform var(--dur-2) var(--ease-out)}
+.kv-toggle:hover{background:rgba(0,0,0,.72)}
+.kv-toggle:active{transform:scale(.96);transition-duration:var(--dur-1)}
+.kv-toggle svg{width:16px;height:16px}
+.kv-toggle .i-play{display:none}.kv-toggle[aria-pressed="true"] .i-play{display:block}.kv-toggle[aria-pressed="true"] .i-pause{display:none}
+.slist .s-row{display:flex;flex:1;align-items:center;justify-content:space-between;gap:8px;min-width:0;min-height:44px;text-decoration:none;color:inherit}
+.slist a.s-row b{flex:1}
+.slist .s-map{display:inline-flex;align-items:center;gap:4px;flex:none;font-style:normal;font-weight:500;font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:1;color:var(--brand-d,var(--brand))}
+.slist a.s-row:hover b{text-decoration:underline;text-underline-offset:3px}
+.geo-msg{margin:8px 0 0;font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:var(--lh-13)}
+.geo-msg:empty{display:none}
+.open-now{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:var(--fs-13);letter-spacing:var(--ls-13);line-height:var(--lh-13)}
+.open-now:empty{display:none}
+.open-now::before{content:"";width:8px;height:8px;border-radius:50%;background:#9A9A9A;flex:none}
+.open-now.is-open::before{background:#2E9E5B}
+@media (max-width:1080px){
+  .gnav-list .nav-a{padding:16px 8px}
+  .gnav-list .nav-a[aria-current]::after{display:none}
+  .gnav-list .nav-a[aria-current]{font-weight:700}
+  .lang-menu a small{display:block;margin:0;font-size:10px}
+  .lang-menu a[aria-disabled]{flex-direction:column;justify-content:center;gap:0;line-height:1.2}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  /* no travel, no scale — content swaps keep only a very short cross-fade so the change is still noticed */
+  .soup-img,.soup-img.is-pre,.soup-img.is-active{transform:none!important;transition:opacity 120ms linear!important}
+  .sw,.sw.sw-out,.sw.sw-pre{transform:none!important;transition:opacity 120ms linear!important}
+  .tab-ink{transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .ing{--p:1!important}
+  .ing-more{opacity:1!important;transform:none!important}
+  .kd-cta{opacity:1!important;visibility:visible!important;transform:none!important}
+  .kd-steps,.kd-done{display:none!important}
+  .scatter-bowl{transform:none!important}
+  .scatter{height:auto!important}
+  .scatter-sticky{position:static!important;height:auto!important;padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+"""
+
+SHARED_JS = r"""
+(function(){
+var d=document,root=d.documentElement;root.classList.remove('no-js');root.classList.add('js');
+var SOUPS=__SOUPS__;
+var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),reduce=rmq.matches;
+if(rmq.addEventListener)rmq.addEventListener('change',function(e){reduce=e.matches});
+function cssMs(name,fb){var v=getComputedStyle(root).getPropertyValue(name).trim();var n=parseFloat(v);return isNaN(n)?fb:(/ms$/.test(v)?n:n*1000)}
+function cssEase(){return getComputedStyle(root).getPropertyValue('--ease-out').trim()||'ease-out'}
+/* header */
+var hd=d.querySelector('[data-header]');
+function onScroll(){var y=window.scrollY>40;if(hd)hd.classList.toggle('is-compact',y);root.classList.toggle('is-scrolled',y)}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* smooth only for in-page jumps; wheel and trackpad stay 1:1 */
+d.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id)return;var el=d.getElementById(id);if(!el)return;e.preventDefault();el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});history.pushState(null,'','#'+id)});
+if(hd)root.style.setProperty('--hd-h',hd.offsetHeight+'px');
+var tg=d.querySelector('[data-menu-toggle]');
+var tgl=tg&&tg.querySelector('[data-menu-label]');
+function setMenu(o){d.body.classList.toggle('menu-open',o);if(!tg)return;tg.setAttribute('aria-expanded',o);if(tgl)tgl.textContent=o?'メニューを閉じる':'メニューを開く';if(hd)root.style.setProperty('--hd-h',hd.offsetHeight+'px')}
+if(tg)tg.addEventListener('click',function(){setMenu(!d.body.classList.contains('menu-open'))});
+d.querySelectorAll('.gnav a[href]').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+window.matchMedia('(min-width: 1081px)').addEventListener('change',function(e){if(e.matches)setMenu(false)});
+d.querySelectorAll('[data-dd] .dd-btn').forEach(function(b){b.addEventListener('click',function(){var li=b.closest('[data-dd]');var o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューの項目を閉じる':'メニューの項目を開く')})});
+/* current section in header nav (index only: links pointing to sections on this page) */
+var navIn=[].slice.call(d.querySelectorAll('.gnav-list .nav-a[href^="#"]'));
+if(navIn.length&&'IntersectionObserver' in window){var navMap={};navIn.forEach(function(a){var s=d.getElementById(a.getAttribute('href').slice(1));if(s)navMap[s.id]=a});
+ var nio=new IntersectionObserver(function(es){es.forEach(function(e){var a=navMap[e.target.id];if(!a)return;if(e.isIntersecting){navIn.forEach(function(x){x.removeAttribute('aria-current')});a.setAttribute('aria-current','location')}else if(a.getAttribute('aria-current')==='location'){a.removeAttribute('aria-current')}})},{rootMargin:'-45% 0px -50% 0px'});
+ Object.keys(navMap).forEach(function(k){nio.observe(d.getElementById(k))})}
+var lang=d.querySelector('[data-lang]');
+function closeLang(){if(lang){lang.classList.remove('open');lang.querySelector('.lang-btn').setAttribute('aria-expanded','false')}}
+if(lang){lang.querySelector('.lang-btn').addEventListener('click',function(e){e.stopPropagation();var o=lang.classList.toggle('open');this.setAttribute('aria-expanded',o)});
+ d.addEventListener('click',function(e){if(!e.target.closest('[data-lang]'))closeLang()});
+ lang.addEventListener('focusout',function(e){if(!lang.contains(e.relatedTarget))closeLang()});
+ lang.querySelector('.lang-menu').addEventListener('click',function(e){if(e.target.closest('a[aria-current]'))closeLang()})}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(d.body.classList.contains('menu-open')){setMenu(false);tg.focus()}closePins();closeLang()}});
+/* reveal */
+var rv=d.querySelectorAll('.rv');
+/* once revealed, drop .rv so the element's own hover/press transitions apply (no inherited reveal delay) */
+function rvDone(el){var t=setTimeout(fin,cssMs('--dur-4',560)*1.4+(+getComputedStyle(el).getPropertyValue('--d')||0)*cssMs('--stagger',60)+80);
+ function fin(){clearTimeout(t);el.removeEventListener('transitionend',on);el.classList.remove('rv','is-in')}
+ function on(e){if(e.target===el&&e.propertyName==='transform')fin()}
+ el.addEventListener('transitionend',on)}
+if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);rvDone(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:0.01});rv.forEach(function(el){io.observe(el)})}else{rv.forEach(function(el){el.classList.add('is-in')})}
+/* soup switcher */
+var tabs=[].slice.call(d.querySelectorAll('[data-soup]'));
+var cur=-1,swT=0,imgTok=0;
+var swEls=[].slice.call(d.querySelectorAll('[data-soup-name],[data-soup-kana],[data-soup-desc],[data-soup-who],[data-soup-base],[data-soup-heatlabel],[data-soup-note],[data-soup-num],[data-soup-mark]'));
+swEls.forEach(function(el){el.classList.add('sw')});
+var sImgs=[].slice.call(d.querySelectorAll('[data-soup-img]'));
+function fill(i,heat){var s=SOUPS[i];
+ q('[data-soup-name]',s.name);q('[data-soup-kana]',s.kana);q('[data-soup-desc]',s.desc);q('[data-soup-who]',s.who);q('[data-soup-base]',s.base);
+ q('[data-soup-heatlabel]',['辛さ0','ピリ辛','ちょい辛','中辛','大辛'][s.heat]);
+ d.querySelectorAll('[data-soup-badge]').forEach(function(b){b.textContent=s.badge;b.hidden=!s.badge});
+ /* note keeps its (reserved) box so the button below does not jump */
+ d.querySelectorAll('[data-soup-note]').forEach(function(b){b.textContent=s.note;b.style.visibility=s.note?'':'hidden'});
+ d.querySelectorAll('[data-soup-num]').forEach(function(b){b.textContent=('0'+(i+1)).slice(-2)});
+ d.querySelectorAll('[data-soup-mark]').forEach(function(b){var n=tabs[i].querySelector('.om-no');b.textContent=n?n.textContent:i+1});
+ if(heat!==false)d.querySelectorAll('[data-heat]').forEach(function(h){h.querySelectorAll('i').forEach(function(x,k){x.classList.toggle('on',k<s.heat)})});
+}
+/* reserve the tallest variant of every swapped field -> switching never reflows the page */
+function reserve(){if(cur<0)return;swEls.forEach(function(el){el.style.minHeight=''});var mx=swEls.map(function(){return 0});
+ SOUPS.forEach(function(_,j){fill(j,false);swEls.forEach(function(el,k){var h=el.getBoundingClientRect().height;if(h>mx[k])mx[k]=h})});
+ fill(cur,false);swEls.forEach(function(el,k){if(getComputedStyle(el).display!=='inline')el.style.minHeight=mx[k]+'px'})}
+var rsT;window.addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){reserve();inkAll(true)},150)});
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){reserve();inkAll(true)});
+function showImg(i,dir,now){var tok=++imgTok;
+ var nx=sImgs.filter(function(im){return +im.getAttribute('data-soup-img')===i});
+ function go(){if(tok!==imgTok)return;
+  sImgs.forEach(function(im){im.style.setProperty('--dir',dir);var on=nx.indexOf(im)>-1;
+   if(on&&!now&&!im.classList.contains('is-active')){im.classList.add('is-pre');void im.offsetWidth;im.classList.remove('is-pre')}
+   im.classList.toggle('is-active',on)})}
+ var pend=now?[]:nx.filter(function(im){return !im.complete});
+ if(!pend.length)return go();
+ var done=false;function fin(){if(!done){done=true;go()}}
+ pend.forEach(function(im){im.loading='eager';im.addEventListener('load',fin,{once:true});im.addEventListener('error',fin,{once:true})});setTimeout(fin,450)}
+/* warm up the other bowls before the user reaches the switcher (no blank frame on first switch) */
+if(sImgs.length&&'IntersectionObserver' in window){var pio=new IntersectionObserver(function(es){if(es[0].isIntersecting){sImgs.forEach(function(im){im.loading='eager'});pio.disconnect()}},{rootMargin:'800px 0px'});pio.observe(sImgs[0])}
+/* sliding indicator for picture tabs: travels from the old tab to the new one */
+var inks=[];[].slice.call(d.querySelectorAll('[role="tablist"]')).forEach(function(l){if(!l.querySelector('.sp-tab'))return;var k=d.createElement('span');k.className='tab-ink no-anim';k.setAttribute('aria-hidden','true');l.appendChild(k);l.classList.add('has-ink');inks.push(k)});
+function ink(k,now){var t=k.parentNode.querySelector('[aria-selected="true"]');if(!t)return;
+ if(now)k.classList.add('no-anim');k.style.transform='translateX('+t.offsetLeft+'px) scaleX('+(t.offsetWidth/100)+')';
+ if(now){void k.offsetWidth;k.classList.remove('no-anim')}}
+function inkAll(now){inks.forEach(function(k){ink(k,now)})}
+function setSoup(i,focus){var s=SOUPS[i];if(!s)return;var first=cur<0,dir=i>=cur?1:-1;
+ if(i===cur){if(focus)tabs[i].focus();return}
+ cur=i;
+ tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});
+ inkAll(first);
+ root.style.setProperty('--soup-c',s.tint);
+ showImg(i,dir,first);
+ if(focus)tabs[i].focus();
+ if(first){fill(i);return}
+ /* fields leave quickly, swap while invisible, then arrive in reading order; a new click mid-way just retargets */
+ clearTimeout(swT);
+ swEls.forEach(function(el){el.style.transitionDelay='';el.classList.remove('sw-pre');el.classList.add('sw-out')});
+ d.querySelectorAll('[data-heat]').forEach(function(h){h.querySelectorAll('i').forEach(function(x,k){x.classList.toggle('on',k<s.heat)})});
+ swT=setTimeout(function(){fill(i,false);
+  swEls.forEach(function(el){el.classList.remove('sw-out');el.classList.add('sw-pre')});void root.offsetWidth;
+  swEls.forEach(function(el,k){el.style.transitionDelay=Math.min(k,6)*24+'ms';el.classList.remove('sw-pre')})
+ },cssMs('--dur-1',120));
+}
+function q(sel,v){d.querySelectorAll(sel).forEach(function(el){el.textContent=v})}
+tabs.forEach(function(t,i){t.addEventListener('click',function(){setSoup(i);var l=t.parentElement;if(l.scrollWidth>l.clientWidth+1)l.scrollTo({left:t.offsetLeft-(l.clientWidth-t.offsetWidth)/2,behavior:reduce?'auto':'smooth'})});
+ t.addEventListener('keydown',function(e){var n=null;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(i+1)%tabs.length;if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(i-1+tabs.length)%tabs.length;if(n!==null){e.preventDefault();setSoup(n,true)}})});
+if(tabs.length){setSoup(0);reserve()}
+/* scatter */
+var sc=d.querySelector('[data-scatter]');
+if(sc){var mq=window.matchMedia('(min-width: 821px)');
+ var ings=[].slice.call(sc.querySelectorAll('.ing')),steps=[].slice.call(sc.querySelectorAll('.kd-steps li'));
+ if(reduce){sc.style.setProperty('--p','1');sc.style.setProperty('--e','1');ings.forEach(function(el){el.style.setProperty('--p','1')});sc.classList.add('is-end','is-in')}
+ function cl(x){return Math.min(1,Math.max(0,x))}
+ function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+ function bloom(){var t0=null,dur=1000;function frame(ts){if(!t0)t0=ts;var t=Math.min(1,(ts-t0)/dur);
+   ings.forEach(function(el,i){el.style.setProperty('--p',ease(cl(t*1.4-i*0.05)).toFixed(3))});
+   sc.style.setProperty('--p',ease(t).toFixed(3));
+   if(t<1)requestAnimationFrame(frame);else{sc._lock=true;sc.classList.add('is-end')}}requestAnimationFrame(frame)}
+ function tick(){if(!mq.matches||reduce||sc._lock||sc.hasAttribute('data-static'))return;var r=sc.getBoundingClientRect();var tot=sc.offsetHeight-window.innerHeight;if(tot<=0)return;
+  var t=cl((-r.top+window.innerHeight*0.1)/(tot*0.92)),o=cl(t/0.34),bk=cl((t-0.5)/0.3),e=cl((t-0.8)/0.12),n=ings.length;
+  ings.forEach(function(el,i){var oi=ease(cl(o*1.4-i*0.05)),bi=ease(cl(bk*1.7-i*(0.7/n)));el.style.setProperty('--p',(oi*(1-bi)).toFixed(3))});
+  sc.style.setProperty('--p',o.toFixed(3));sc.style.setProperty('--e',e.toFixed(3));
+  var f=[o,bk,e];steps.forEach(function(li,k){li.style.setProperty('--f',f[k].toFixed(3));li.classList.toggle('is-on',k===(e>0?2:bk>0?1:0))});
+  sc.classList.toggle('is-end',e>0.6)}
+ /* one tick per frame, and only while the section is on screen (no style writes elsewhere on the page) */
+ if(sc.hasAttribute('data-static')){if(!reduce){var ioB=new IntersectionObserver(function(es){if(es[0].isIntersecting&&mq.matches){bloom();ioB.disconnect()}},{threshold:.45});ioB.observe(sc)}}
+ else{var scQ=false,scOn=true;function req(){if(!scQ&&scOn){scQ=true;requestAnimationFrame(function(){scQ=false;tick()})}}
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){scOn=es[0].isIntersecting;if(scOn)req()},{rootMargin:'100px 0px'}).observe(sc);
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',tick);tick()}
+ if('IntersectionObserver' in window){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){sc.classList.add('is-in')}})},{threshold:.15});io2.observe(sc)}else sc.classList.add('is-in');
+ if(reduce)sc.style.setProperty('--p',1);
+}
+/* count up */
+var cs=d.querySelectorAll('[data-count]');
+function run(el){var to=+el.getAttribute('data-count');if(reduce){el.textContent=to.toLocaleString();return}var t0=null,dur=cssMs('--dur-count',1100);
+ function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur);var e=1-Math.pow(1-k,4);el.textContent=Math.round(to*e).toLocaleString();if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+/* the box is locked to the final width, so neighbours (「+」, other columns) never shift while digits roll */
+if('IntersectionObserver' in window&&!reduce){var io3=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io3.unobserve(e.target)}})},{threshold:.4});
+ cs.forEach(function(c){c.style.display='inline-block';c.style.textAlign='right';c.style.fontVariantNumeric='tabular-nums';var f=(+c.getAttribute('data-count')).toLocaleString();c.style.minWidth=(f.replace(/\D/g,'').length+(f.length-f.replace(/\D/g,'').length)*.4)+'ch';c.textContent='0';io3.observe(c)})}
+/* kv video lazy load (Chrome defers offscreen autoplay media -> avoid aborted requests) */
+var kvv=d.querySelector('.kv-media video[data-src]');
+/* poster -> first frame: a copy of the poster sits on top and dissolves only once frames are actually painting */
+if(kvv&&kvv.poster){var kvf=kvv.closest('.kv-media');if(kvf){kvf.style.setProperty('--poster','url("'+kvv.poster+'")');kvf.classList.add('has-poster');
+ kvv.addEventListener('playing',function(){var go=function(){kvf.classList.add('is-playing')};if(kvv.requestVideoFrameCallback)kvv.requestVideoFrameCallback(go);else go()})}}
+if(kvv){var kio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){kvv.src=kvv.getAttribute('data-src');kvv.load();if(!reduce){var p=kvv.play();if(p&&p.catch)p.catch(function(){})}kio.disconnect()}})},{rootMargin:'400px 0px'});kio.observe(kvv);
+ if(reduce)kvv.removeAttribute('autoplay');
+ var kvb=d.querySelector('[data-kv-toggle]');
+ if(kvb){function kvSync(){var on=!kvv.paused;kvb.setAttribute('aria-pressed',on?'false':'true');kvb.querySelector('span').textContent=on?'動画を一時停止':'動画を再生'}
+  kvv.addEventListener('play',kvSync);kvv.addEventListener('pause',kvSync);kvSync();
+  kvb.addEventListener('click',function(){if(kvv.paused){if(!kvv.src)kvv.src=kvv.getAttribute('data-src');var p=kvv.play();if(p&&p.catch)p.catch(function(){})}else kvv.pause()})}}
+/* spbar: hidden while the hero quick links are on screen */
+var qk=d.querySelector('.quick,.hero-btns'),sb=d.querySelector('.spbar');
+if(qk&&sb){var sbT=0;function sbSync(){sbT=0;sb.classList.toggle('is-hidden',qk.getBoundingClientRect().bottom>0)}
+ sbSync();window.addEventListener('scroll',function(){if(!sbT)sbT=requestAnimationFrame(sbSync)},{passive:true});window.addEventListener('resize',sbSync)}
+/* map pins */
+var pins=[].slice.call(d.querySelectorAll('[data-pin]'));
+function closePins(ex){pins.forEach(function(p){if(p!==ex){p.classList.remove('open');p.removeAttribute('data-pinned');p.querySelector('button').setAttribute('aria-expanded','false')}})}
+var hover=window.matchMedia('(hover: hover) and (min-width: 821px)');
+pins.forEach(function(p){var b=p.querySelector('button');
+ /* hover previews; click pins it open; a second click closes */
+ b.addEventListener('click',function(e){e.stopPropagation();var o=!p.hasAttribute('data-pinned');closePins(p);p.classList.toggle('open',o);p.toggleAttribute('data-pinned',o);b.setAttribute('aria-expanded',o)});
+ p.addEventListener('mouseenter',function(){if(hover.matches&&!pins.some(function(x){return x!==p&&x.hasAttribute('data-pinned')})){closePins(p);p.classList.add('open');b.setAttribute('aria-expanded','true')}});
+ /* short grace period: crossing the gap to the popover (or brushing past) must not flicker it shut */
+ p.addEventListener('mouseenter',function(){clearTimeout(p._lt)});
+ p.addEventListener('mouseleave',function(){if(hover.matches&&!p.hasAttribute('data-pinned')){clearTimeout(p._lt);p._lt=setTimeout(function(){if(!p.hasAttribute('data-pinned')){p.classList.remove('open');b.setAttribute('aria-expanded','false')}},120)}});
+ var x=p.querySelector('[data-pop-close]');if(x)x.addEventListener('click',function(e){e.stopPropagation();closePins()});
+});
+d.addEventListener('click',function(e){if(!e.target.closest('[data-pin]'))closePins()});
+/* lazy images: hold transparent until decoded, then dissolve in (WAAPI, so component transitions stay untouched) */
+[].slice.call(d.querySelectorAll('img[loading="lazy"]:not([data-soup-img])')).forEach(function(im){if(im.complete)return;im.classList.add('img-wait');
+ function done(){im.classList.remove('img-wait');if(!reduce&&im.animate)im.animate([{opacity:0},{opacity:1}],{duration:cssMs('--dur-4',560),easing:cssEase()})}
+ im.addEventListener('load',done,{once:true});im.addEventListener('error',function(){im.classList.remove('img-wait')},{once:true})});
+/* filtered lists (食材図鑑 / 店舗リスト): items that come back arrive with a short rise instead of popping in */
+function enter(list){if(reduce||!list.length||!list[0].animate)return;list.slice(0,16).forEach(function(el,k){el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:cssMs('--dur-3',320),delay:k*18,easing:cssEase(),fill:'backwards'})})}
+if('MutationObserver' in window){var fT=0,fq=[];new MutationObserver(function(ms){ms.forEach(function(m){var el=m.target;if(m.oldValue!==null&&!el.hidden&&el.matches('.zk-group,.slist li,.area-stores'))fq.push(el)});
+  clearTimeout(fT);fT=setTimeout(function(){var out=[];fq.forEach(function(el){var cards=el.querySelectorAll('.zk-card,.area-stores>li');if(cards.length)out=out.concat([].slice.call(cards));else out.push(el)});fq=[];enter(out.filter(function(el){return !el.classList.contains('rv')}))},0)})
+ .observe(d.body,{subtree:true,attributes:true,attributeFilter:['hidden'],attributeOldValue:true})}
+})();
+"""
+
+def head(title, desc, fonts_href, extra_css):
+    return f'''<!doctype html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js')</script>
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="icon" href="{IMG}logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{fonts_href}" rel="stylesheet">
+<style>{SHARED_CSS}
+{extra_css}</style>
+</head>'''
+
+def scripts():
+    return "<script>" + SHARED_JS.replace("__SOUPS__", soup_json()) + "</script>"

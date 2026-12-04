@@ -1,0 +1,440 @@
+[
+ {
+  "file": "img/logo.png",
+  "media": "image",
+  "source": "client asset",
+  "credit": "張亮麻辣燙 ロゴ（客户提供）",
+  "purpose": "ブランドマーク",
+  "reads_as": "中国麻辣燙チェーンの公式ロゴ"
+ },
+ {
+  "file": "img/hero-bowl.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "見た瞬間に一杯の麻辣燙だとわかり、湯気とともに食欲をそそる主 visual",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/soup-mala.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1555126634-323283e090fa",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "麻辣スープの深い赤褐色と辛さのイメージ",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/soup-kinoko.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1547592166-23ac45744acd",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "きのこ和風スープのあっさりとした優しい見た目",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/soup-hakutang.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "白湯スープの清潔でまろやかな印象",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/soup-golden.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "酸辣金湯の黄金色",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/soup-tomato.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1604152135912-04a022e23696",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "トマトスープの明るいオレンジ色",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/soup-tomyam.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1596797038530-2c107229654b",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "冬陰功風味のハーブと赤いスープ",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/soup-xiangguo.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1504674900247-0877df9cc836",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "四川麻辣香鍋の汁なし鍋のぼリューム",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/seasonal-banmen.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1526318896980-cf78c088247c",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "季節限定拌麺の汁なし麺のイメージ",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/ingredients-market.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1488459716781-31db52582fe9",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "市場から仕入れる新鮮な野菜",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/steamers.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1563245372-f21724e3856d",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "丸焼き・具材の variety",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/kitchen-prep.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1556910103-1c02745aae4d",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "スタッフが毎日仕込みをする姿（食と安心）",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/table-sharing.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1424847651672-bf20a4b0982b",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "家族や友人で囲む食卓（地域と人・売れ筋）",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/team-outdoor.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1529156069898-49953e39b3ac",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "笑顔のスタッフたち（地域と人・採用・加盟）",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/icecream.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "食後のミニソフトサービス",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/interior-bright.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "明るく清潔な店内",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/interior-wood.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1552566626-52f8b828add9",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "あたたかな店内の雰囲気",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/storefront-japan.jpg",
+  "media": "image",
+  "remote-origin": "https://images.unsplash.com/photo-1480796927426-f609979314bd",
+  "credit": "Unsplash (Unsplash License — 無償・商用可・表示不要)",
+  "generated": false,
+  "purpose": "日本の街に馴染む店舗の姿（日本1号店・店舗情報）",
+  "reads_as": "日本の麻辣燙レストランの食写真",
+  "note": "DESIGN DEMO PLACEHOLDER — 本番は素材清单どおり客户提供写真に差し替え"
+ },
+ {
+  "file": "img/logo_jp.png",
+  "media": "image",
+  "source": "client asset",
+  "credit": "張亮麻辣燙 横ロゴ（客户提供 zlmlt-stores/logo_jp.png）"
+ },
+ {
+  "file": "(inline SVG)",
+  "media": "illustration",
+  "generated": true,
+  "tool": "hand-coded SVG",
+  "purpose": "食材散開・アイコン用の手描き風食材イラスト（デモ用・本番はデザイナー制作）"
+ },
+ {
+  "file": "official/processed/soup-mala.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：四川麻辣（赤）。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "official/processed/soup-tomato.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：番茄。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "official/processed/soup-kinoko.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：姬松茸菌汤。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "official/processed/soup-tomyam.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：冬阴功。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "official/processed/soup-golden.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：酸辣金汤。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "official/processed/soup-xiangguo.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：麻辣香锅。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "official/processed/banmen-gold.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：金汤麻辣拌(季节限定)。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "official/processed/banmen-sesame.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：麻酱干拌(IG用)。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "official/processed/soup-lemon.webp",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/ (Product.html 公開素材)",
+  "credit": "張亮麻辣燙公式サイト掲載の公式製品写真（クライアントブランド素材）— 本デモ用に加工（角標除去・中央揃え・WebP変換）",
+  "purpose": "公式の実際の汤底写真：柠檬酸汤(IG用)。スープ切り替え・IGグリッドで使用",
+  "reads_as": "张亮麻辣烫官方产品图",
+  "generated": false,
+  "note": "soup-golden.webp は角標が白菜と重なるため公式角標を保持。正式版は角標なし素材をクライアントに依頼"
+ },
+ {
+  "file": "img/ingredients-sauce.jpg",
+  "media": "image",
+  "remote-origin": "https://www.pexels.com/photo/32909266/",
+  "credit": "Pexels License（無料・商用可・表示不要）",
+  "purpose": "小料台で調味料を足す3ステップ目のイメージ",
+  "reads_as": "アジア系レストランの調味料台",
+  "generated": false
+ },
+ {
+  "file": "img/staff-smiling.jpg",
+  "media": "image",
+  "remote-origin": "https://www.pexels.com/photo/36729740/",
+  "credit": "Pexels License（無料・商用可・表示不要）",
+  "purpose": "フランチャイズ募集：明るい店員・オーナーの笑顔",
+  "reads_as": "飲食店の働くスタッフ",
+  "generated": false,
+  "note": "本番は撮影素材（肖像使用同意書必須）に差し替え"
+ },
+ {
+  "file": "img/community-hotpot.jpg",
+  "media": "image",
+  "remote-origin": "https://www.pexels.com/photo/16143648/",
+  "credit": "Pexels License（無料・商用可・表示不要）",
+  "purpose": "社会への取り組み「地域と人」：仲間と食卓を囲む",
+  "reads_as": "アジア料理を囲む人々",
+  "generated": false
+ },
+ {
+  "file": "img/japan-alley.jpg",
+  "media": "image",
+  "remote-origin": "https://www.pexels.com/photo/19758359/",
+  "credit": "Pexels License（無料・商用可・表示不要）",
+  "purpose": "ブランドストーリー「日本の街角へ」の雰囲気写真",
+  "reads_as": "日本の路地・提灯",
+  "generated": false
+ },
+ {
+  "file": "img/veggie-bowl.jpg",
+  "media": "image",
+  "remote-origin": "site-demo assets 引き継ぎ（Unsplash）",
+  "credit": "Unsplash License（無償・商用可・表示不要）",
+  "purpose": "雰囲気写真（こだわり/SNSグリッド/取り組み）",
+  "reads_as": "飲食サイトの食・日本の風景写真",
+  "generated": false
+ },
+ {
+  "file": "img/ingredients-board.jpg",
+  "media": "image",
+  "remote-origin": "site-demo assets 引き継ぎ（Unsplash）",
+  "credit": "Unsplash License（無償・商用可・表示不要）",
+  "purpose": "雰囲気写真（こだわり/SNSグリッド/取り組み）",
+  "reads_as": "飲食サイトの食・日本の風景写真",
+  "generated": false
+ },
+ {
+  "file": "img/bowl-bright.jpg",
+  "media": "image",
+  "remote-origin": "site-demo assets 引き継ぎ（Unsplash）",
+  "credit": "Unsplash License（無償・商用可・表示不要）",
+  "purpose": "雰囲気写真（こだわり/SNSグリッド/取り組み）",
+  "reads_as": "飲食サイトの食・日本の風景写真",
+  "generated": false
+ },
+ {
+  "file": "img/bowl-colorful.jpg",
+  "media": "image",
+  "remote-origin": "site-demo assets 引き継ぎ（Unsplash）",
+  "credit": "Unsplash License（無償・商用可・表示不要）",
+  "purpose": "雰囲気写真（こだわり/SNSグリッド/取り組み）",
+  "reads_as": "飲食サイトの食・日本の風景写真",
+  "generated": false
+ },
+ {
+  "file": "img/japan-torii.jpg",
+  "media": "image",
+  "remote-origin": "site-demo assets 引き継ぎ（Unsplash）",
+  "credit": "Unsplash License（無償・商用可・表示不要）",
+  "purpose": "雰囲気写真（こだわり/SNSグリッド/取り組み）",
+  "reads_as": "飲食サイトの食・日本の風景写真",
+  "generated": false
+ },
+ {
+  "file": "img/official/bone-soup-video.mp4",
+  "media": "video",
+  "remote-origin": "https://shyohan.oss-cn-shanghai.aliyuncs.com/12月22日骨汤视频.mp4 (張亮麻辣燙公式サイト掲載)",
+  "credit": "張亮麻辣燙公式ブランド動画（牛骨スープを炊く工程・25.8秒）",
+  "purpose": "こだわりセクションの動画帯：毎朝店内で牛骨を炊く工程を見せる",
+  "reads_as": "公式の調理工程ムービー",
+  "generated": false,
+  "note": "本番はクライアント提供の正式ブランド動画に差し替え"
+ },
+ {
+  "file": "img/official/real-kitchen.jpg",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/Brand_News.html (2026/09/02 公式ニュース写真)",
+  "credit": "張亮麻辣燙公式サイト掲載写真（調理風景・字幕部をトリミング）",
+  "purpose": "社会への取り組み「食と安心」：衛生管理と調理の現場",
+  "reads_as": "公式のキッチン・調理写真",
+  "generated": false
+ },
+ {
+  "file": "img/official/real-team.jpg",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/shzr.html (公式ニュース写真)",
+  "credit": "張亮麻辣燙公式サイト掲載写真（チーム集合写真）",
+  "purpose": "社会への取り組み「地域と人」：ともに働く仲間",
+  "reads_as": "公式のスタッフ集合写真",
+  "generated": false
+ },
+ {
+  "file": "img/official/real-school.jpg",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/shzr.html (公式ニュース写真)",
+  "credit": "張亮麻辣燙公式サイト掲載写真（支援先の学校・空撮）",
+  "purpose": "お知らせ：こども食堂への食材寄付の記事",
+  "reads_as": "公式の社会貢献活動写真",
+  "generated": false
+ },
+ {
+  "file": "img/official/real-franchisee.jpg",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/Franchise_Story.html (加盟故事 p01)",
+  "credit": "張亮麻辣燙公式サイト掲載写真（加盟オーナー・ブランドウォール）",
+  "purpose": "フランチャイズ募集：実際の加盟オーナーの写真",
+  "reads_as": "公式の加盟者・店舗写真",
+  "generated": false,
+  "note": "本番は日本運営会社の加盟者写真に差し替え"
+ },
+ {
+  "file": "img/official/real-handbowl.jpg",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/Brand_News.html (2026/11/20 公式ニュース写真)",
+  "credit": "張亮麻辣燙公式サイト掲載写真（手に持った麻辣燙・方形碗）",
+  "purpose": "食材図鑑ページのヒーロー＋IGグリッド",
+  "reads_as": "公式の製品写真",
+  "generated": false
+ },
+ {
+  "file": "img/official/real-event.jpg",
+  "media": "image",
+  "remote-origin": "https://www.zlmlt.com/Brand_News.html (2026/11/20 公式ニュース写真)",
+  "credit": "張亮麻辣燙公式サイト掲載写真（イベント調理・来場者）",
+  "purpose": "IGグリッド：イベントの出店風景",
+  "reads_as": "公式のイベント写真",
+  "generated": false
+ }
+]

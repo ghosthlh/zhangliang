@@ -1,0 +1,56 @@
+---
+import { loadNews } from '../../data/content';
+import { selectNews } from '../../data/select';
+import type { Locale } from '../../data/types';
+import { localeLabels, messages } from '../../i18n/messages';
+import { siteModeFromAstro } from '../../site/mode';
+import {
+  categoryLanguageTargets,
+  detailLanguageTargets,
+  isUtilityPageKey,
+  languageSwitchTargets,
+  pageLanguageTargets,
+  utilityLanguageTargets,
+  type LanguageTarget,
+  type LayoutPageKey,
+  type NewsView,
+} from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+  pageKey: LayoutPageKey;
+  newsView?: NewsView;
+}
+const { locale, pageKey, newsView } = Astro.props;
+const mode = siteModeFromAstro();
+let targets: LanguageTarget[] = [];
+if (pageKey !== 'notFound') {
+  if (newsView?.kind === 'detail') {
+    const entries = await loadNews();
+    const entry = selectNews(entries, locale, mode).find((item) => item.slug === newsView.slug);
+    targets = entry ? languageSwitchTargets(detailLanguageTargets(entry, entries, mode), locale) : [];
+  } else if (newsView?.kind === 'category') {
+    targets = languageSwitchTargets(categoryLanguageTargets(newsView.category, mode), locale);
+  } else if (isUtilityPageKey(pageKey)) {
+    targets = languageSwitchTargets(utilityLanguageTargets(pageKey, mode), locale);
+  } else {
+    targets = languageSwitchTargets(pageLanguageTargets(pageKey, mode), locale);
+  }
+}
+const label = messages[locale].languageNavLabel;
+---
+{targets.length > 0 && (
+  <nav class="language-switch" aria-label={label}>
+    <ul>
+      {targets.map((target) => (
+        <li>
+          {target.locale === locale ? (
+            <span lang={target.locale}>{localeLabels[target.locale]}</span>
+          ) : (
+            <a href={target.href} lang={target.locale}>{localeLabels[target.locale]}</a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

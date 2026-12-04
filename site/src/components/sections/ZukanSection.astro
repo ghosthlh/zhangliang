@@ -1,0 +1,50 @@
+---
+import type { Ingredient, IngredientCategory, IngredientTranslation, Locale } from '../../data/types';
+import { labelName } from '../../data/select';
+import { messages } from '../../i18n/messages';
+import { sectionIds } from '../../site/routes';
+import EmptyState from './EmptyState.astro';
+import SampleFlag from './SampleFlag.astro';
+
+interface Props {
+  locale: Locale;
+  items: Array<Ingredient & { translation: IngredientTranslation }>;
+  categories: readonly IngredientCategory[];
+}
+const { locale, items, categories } = Astro.props;
+const t = messages[locale];
+const groups = new Map<string, Props['items']>();
+for (const item of items) {
+  const category = labelName(categories, item.categoryId, locale) ?? '';
+  const list = groups.get(category) ?? [];
+  list.push(item);
+  groups.set(category, list);
+}
+---
+<section id={sectionIds.zukan} class="section" data-section={sectionIds.zukan}>
+  <div class="shell">
+    <h2>{t.sections.zukan}</h2>
+    {items.length === 0 ? (
+      <EmptyState message={t.empty} />
+    ) : (
+      <div class="ingredient-groups">
+        {[...groups.entries()].map(([category, group]) => (
+          <div class="ingredient-group">
+            {category && <h3>{category}</h3>}
+            <ul class="record-list">
+              {group.map((item) => (
+                <li>
+                  <article>
+                    <h4>{item.translation.name}</h4>
+                    {item.translation.summary && <p>{item.translation.summary}</p>}
+                    {item.approval === 'sample' && <SampleFlag label={t.sampleFlag} />}
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

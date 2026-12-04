@@ -1,0 +1,172 @@
+<body>
+{{HEADER}}
+<main>
+<section class="hero" aria-labelledby="hero-ttl">
+  <div class="hero-frame">
+    <picture>
+      <source media="(max-width:760px)" srcset="{{IMG}}clean/hero-sp.jpg">
+      <img src="{{IMG}}clean/hero-pc.jpg" alt="具だくさんの麻辣燙（イメージ）" fetchpriority="high">
+    </picture>
+    <div class="hero-card rv">
+      <p class="kana">チョウリョウマーラータン</p>
+      <h1 id="hero-ttl">自分だけの<br>一杯を、<br><span>あたたかく。</span></h1>
+      <p>えらんで、はかって、ひと鍋ずつ。はじめての方も、おひとりさまも、気軽にどうぞ。</p>
+    </div>
+  </div>
+</section>
+<nav class="quick" aria-label="よく見られているページ">
+  <a href="#soup"><span class="qi">{{ICO_chingen}}</span><span>メニューを見る<small>7種のスープと食材</small></span></a>
+  <a href="#stores"><span class="qi">{{ICO_renkon}}</span><span>近くのお店を探す<small>関東・東海・関西</small></span></a>
+  <a href="#howto"><span class="qi">{{ICO_tako}}</span><span>はじめての方へ<small>注文は3ステップ</small></span></a>
+</nav>
+
+<section class="sec soup" id="soup" aria-labelledby="soup-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">SOUP</p><h2 id="soup-ttl" class="disp">スープを選ぶ</h2></div><p>7種のスープから、今日の気分で。辛さは<span class="nw">0〜4</span>で調整できます。</p></div>
+    <div class="sp-tabs rv" role="tablist" aria-label="スープの種類">{{SOUP_PIC_TABS}}</div>
+    <div class="sp-panel rv" id="soup-panel" role="tabpanel" aria-live="polite">
+      <div class="sp-stage">
+        <span class="sp-big" aria-hidden="true" data-soup-num>01</span>
+        <div class="soup-stage">{{SOUP_IMGS}}</div>
+      </div>
+      <div class="sp-info soup-fade">
+        <p class="sp-kicker">SOUP <span data-soup-num>01</span><span class="sp-of"> / 07</span></p>
+        <h3 data-soup-name>麻辣</h3>
+        <p class="soup-kana" data-soup-kana>マーラー</p>
+        <p class="soup-desc" data-soup-desc></p>
+        <dl class="sp-meta">
+          <div><dt>辛さ</dt><dd><span class="heat" data-heat>{{HEAT}}</span><span data-soup-heatlabel></span></dd></div>
+          <div><dt>ベース</dt><dd data-soup-base></dd></div>
+          <div><dt>こんな方に</dt><dd data-soup-who></dd></div>
+        </dl>
+        <p class="soup-note" data-soup-note></p>
+        <div class="sp-foot"><p class="sp-price">100gあたり<b>〇〇円〜</b><small>税込・料金体系は確認中</small></p><a class="btn btn-main" href="menu.html">メニュー・食べ方へ</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kodawari scatter" id="kodawari" data-scatter aria-labelledby="kd-ttl">
+  <div class="scatter-sticky">
+    <div class="wrap">
+      <div class="sh"><div><p class="sh-en">KODAWARI</p><h2 id="kd-ttl" class="disp">好きな具材で、自分だけの一杯。</h2></div><p>毎朝炊く牛骨スープに、好きな具材を。</p></div>
+      <div class="scatter-stage">
+        <div class="scatter-bowl"><img src="{{IMG}}clean/soup-golden.webp" alt="麻辣燙の一杯（公式製品写真）" loading="lazy"></div>
+        <ul class="ing-list">{{SCATTER}}</ul>
+        <p class="kd-done" aria-hidden="true">あなただけの一杯</p>
+      </div>
+      <p class="ing-more"><b class="ing-more-n">100<i>+</i></b><span>種類の食材から、好きなものを好きなだけ。<small>ここに並ぶのは、ほんの一部です。</small></span><a class="btn btn-main kd-cta" href="menu.html">メニューを見る</a></p>
+    </div>
+    <ol class="kd-steps" aria-hidden="true"><li>具材がひろがる</li><li>一杯にあつまる</li><li>あなただけの一杯</li></ol>
+  </div>
+</section>
+
+<section class="kv" aria-labelledby="kv-ttl">
+  <div class="wrap kv-in">
+    <figure class="kv-media rv"><video poster="{{IMG}}clean/bone-soup-poster.jpg" data-src="{{IMG}}clean/bone-soup-video.mp4" muted loop playsinline autoplay aria-label="店内で牛骨スープを炊く様子（ブランド動画）"></video></figure>
+    <div class="kv-txt rv" style="--d:1"><p class="sh-en">EVERY MORNING</p><h2 id="kv-ttl" class="disp">毎朝、牛骨を炊く<br>ところから。</h2><p>スープは毎朝、店内で牛骨から炊き上げます。じっくり引き出したコクに、好きな具材と辛さを合わせて、あなただけの一杯に。</p><a class="more" href="#soup">スープを選ぶ</a></div>
+  </div>
+</section>
+<section class="sec howto" id="howto" aria-labelledby="howto-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">HOW TO</p><h2 id="howto-ttl" class="disp">はじめての方へ：食べ方</h2></div><a class="more" href="menu.html#howto">食べ方と価格をくわしく</a></div>
+    <ol class="steps">
+      <li class="step rv"><div class="step-img"><img src="{{IMG}}ingredients-market.jpg" alt="食材がならぶ棚（イメージ）" loading="lazy"><span class="step-n">STEP 1</span></div><h3>食材をえらぶ</h3><p>カゴとトングで、好きな食材を好きなだけ。</p></li>
+      <li class="step rv" style="--d:1"><div class="step-img"><img src="{{IMG}}clean/real-kitchen.jpg" alt="店内で調理する様子（公式写真・仮）" loading="lazy"><span class="step-n">STEP 2</span></div><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープと辛さを選びます。</p></li>
+      <li class="step rv" style="--d:2"><div class="step-img"><img src="{{IMG}}ingredients-sauce.jpg" alt="調味料コーナーのイメージ" loading="lazy"><span class="step-n">STEP 3</span></div><h3>薬味コーナーで仕上げ</h3><p>ごま・パクチー・にんにくなど、お好みで味を足して。</p></li>
+    </ol>
+    <div class="gift rv"><img src="{{IMG}}icecream.jpg" alt="" loading="lazy"><div><b>食後はミニソフトをどうぞ</b><p>お食事のあとに、ちいさなデザートをご用意しています。</p></div><p class="price">100gあたり<b>〇〇円〜</b>税込・料金体系は確認中</p></div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-ttl">
+  <div class="story-grid">
+    <div class="story-txt rv">
+      <p class="story-since">SINCE 2008</p>
+      <h2 id="story-ttl" class="disp">2008年の一杯から、<br>日本の街へ。</h2>
+      <p class="story-lead">2008年に生まれた張亮麻辣燙。2016年に海外1号店を東京にひらき、いまは日本各地にお店を広げています。</p>
+      <div class="nums">
+        <div class="num"><b><span data-count="20">20</span><small>+</small></b><span>国・地域</span></div>
+        <div class="num"><b><span data-count="180">180</span><small>+</small></b><span>海外の店舗</span></div>
+        <div class="num"><b><span data-count="20">20</span></b><span>日本の店舗</span></div>
+      </div>
+      <p class="tiny">※数値はデモ用の仮表記です（出典・時点は確認後に記載）</p>
+      <a class="btn btn-ghost" href="about.html">張亮について</a>
+    </div>
+    <div class="story-img"><img src="{{IMG}}storefront-japan.jpg" alt="昼の日本の街角にある店先（イメージ）" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sec stores" id="stores" aria-labelledby="stores-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">SHOP</p><h2 id="stores-ttl" class="disp">店舗情報</h2></div><p>地図のアイコンかエリア名から、お近くのお店を探せます。</p></div>
+    <div class="store-ui">
+      <div class="map-card rv">{{MAP}}</div>
+      <div class="finder rv" style="--d:1">
+        <h3>エリアから探す</h3>
+        <div class="chips" role="group" aria-label="エリアで絞り込み"><button type="button" data-area="all" aria-pressed="true">すべて</button><button type="button" id="store-kanto" data-area="関東" aria-pressed="false">関東<b>13</b></button><button type="button" id="store-tokai" data-area="東海" aria-pressed="false">東海<b>1</b></button><button type="button" id="store-kansai" data-area="関西" aria-pressed="false">関西<b>4</b></button><button type="button" id="store-tohoku" data-area="東北" aria-pressed="false">東北<b>1</b></button><button type="button" id="store-kyushu" data-area="九州" aria-pressed="false">九州<b>1</b></button><button type="button" id="store-shikoku" data-area="四国" aria-pressed="false">四国<b>準備中</b></button></div>
+        <ul class="slist">
+<li><b>駒込本店</b><span>関東・東京都豊島区</span></li><li><b>大久保店</b><span>関東・東京都新宿区</span></li><li><b>池袋店</b><span>関東・東京都豊島区</span></li><li><b>中野店</b><span>関東・東京都中野区</span></li><li><b>新小岩店</b><span>関東・東京都葛飾区</span></li><li><b>町田店</b><span>関東・東京都町田市</span></li><li><b>イオンモール多摩平の森店</b><span>関東・東京都日野市</span></li><li><b>越谷レイクタウン店</b><span>関東・埼玉県越谷市</span></li><li><b>西川口店</b><span>関東・埼玉県川口市</span></li><li><b>イオンモール八千代緑が丘店</b><span>関東・千葉県八千代市</span></li><li><b>イオンモール柏店</b><span>関東・千葉県柏市</span></li><li><b>横浜中華街大通店</b><span>関東・神奈川県横浜市</span></li><li><b>横浜関内店</b><span>関東・神奈川県横浜市</span></li><li><b>名古屋大須店</b><span>東海・愛知県名古屋市</span></li><li><b>神戸南京町店</b><span>関西・兵庫県神戸市</span></li><li><b>三宮店</b><span>関西・兵庫県神戸市</span></li><li><b>三宮高架下店</b><span>関西・兵庫県神戸市</span></li><li class="is-prep"><b>大阪店</b><span>関西・大阪府</span><i class="stag">オープン準備中</i></li><li class="is-prep"><b>心斎橋店</b><span>関西・大阪府</span><i class="stag">オープン準備中</i></li><li><b>和歌山イオン店</b><span>関西・和歌山県</span></li><li><b>仙台商店街店</b><span>東北・宮城県仙台市</span></li><li><b>新市街店</b><span>九州・熊本県熊本市</span></li><li class="is-prep"><b>HAB@店</b><span>九州・熊本県熊本市</span><i class="stag">オープン準備中</i></li><li class="is-prep"><b>イオンモール店</b><span>四国・出店地確認中</span><i class="stag">オープン準備中</i></li></ul>
+        <a class="geo" href="#">現在地から近いお店を探す</a>
+        <p class="tiny">※件数は営業中の店舗です。準備中は「オープン準備中」と表示し、件数に含みません。</p>
+        <a class="btn btn-main" href="#">店舗一覧を見る</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="news" aria-labelledby="news-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">NEWS</p><h2 id="news-ttl" class="disp">お知らせ</h2></div><a class="more" href="#">一覧を見る</a></div>
+    <div class="news-grid">
+      <ul class="news-list rv">{{NEWS}}</ul>
+      <div class="side rv" style="--d:1">
+        <a class="line-bnr" href="#"><span class="ic"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></span><span><b>LINE友だち追加で<br>会員カード＆クーポン</b><span>来店ポイントもLINEでかんたん</span></span></a>
+        {{INSTA}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="social" aria-labelledby="social-ttl">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="sh-en">SOCIAL</p><h2 id="social-ttl" class="disp">社会への取り組み</h2></div><p>食べる人、働く人、お店のある街のために。</p></div>
+    <div class="cards3">{{SOCIAL_CARDS}}</div>
+  </div>
+</section>
+
+<section class="fc" id="contact" aria-labelledby="fc-ttl">
+  <img src="{{IMG}}clean/real-franchisee.jpg" alt="" loading="lazy">
+  <div class="fc-card rv">
+    <p class="sh-en">PARTNERSHIP</p>
+    <h2 id="fc-ttl" class="disp">一緒に広げませんか</h2>
+    <p>あたたかい一杯を、あなたの街にも。フランチャイズ加盟について、お気軽にご相談ください。</p>
+    <a class="btn btn-main" href="mailto:franchise@example.com">加盟のご相談</a><p class="fc-note">店舗・商品についてのご質問は<a href="mailto:info@example.com">お客様窓口</a>へ（連絡先はデモ用の仮表記）</p>
+  </div>
+</section>
+</main>
+{{FOOTER}}
+<nav class="spbar" aria-label="クイックメニュー">
+  <a href="#stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>店舗を探す</a>
+  <a href="#soup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>メニュー</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINE</a>
+</nav>
+{{SCRIPTS}}
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chips button'),items=document.querySelectorAll('.slist li');
+  function pick(area){
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.getAttribute('data-area')===area)});
+    items.forEach(function(li){li.hidden=area!=='all'&&li.querySelector('span').textContent.indexOf(area+'・')!==0});
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){pick(c.getAttribute('data-area'))})});
+  document.querySelectorAll('.map-pop a[href^="#store-"]').forEach(function(a){a.addEventListener('click',function(e){
+    var c=document.querySelector(a.getAttribute('href'));if(!c)return;
+    e.preventDefault();e.stopPropagation();pick(c.getAttribute('data-area'));
+    document.querySelectorAll('[data-pin].open').forEach(function(p){p.classList.remove('open');p.querySelector('button').setAttribute('aria-expanded','false')});
+    c.scrollIntoView({block:'center',behavior:'smooth'});c.focus({preventScroll:true});
+  })});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+---
+import type { Locale, NewsCategoryKey } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { categoryHref, hrefFor, newsCategoryKeys } from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+  current?: NewsCategoryKey | 'index';
+}
+const { locale, current = 'index' } = Astro.props;
+const t = messages[locale];
+const items = [
+  { href: hrefFor('news', locale), label: t.newsPage.all, current: current === 'index' },
+  ...newsCategoryKeys.map((category) => ({
+    href: categoryHref(locale, category),
+    label: t.newsPage.categories[category],
+    current: current === category,
+  })),
+];
+---
+<nav class="category-nav" aria-label={t.newsPage.categoryLabel}>
+  <ul>
+    {items.map((item) => (
+      <li>
+        <a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

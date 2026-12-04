@@ -1,0 +1,37 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { sectionIds } from '../../site/routes';
+import Breadcrumbs from '../site/Breadcrumbs.astro';
+import PageToc from '../site/PageToc.astro';
+import BrandNumbers from '../sections/BrandNumbers.astro';
+import BrandSection from '../sections/BrandSection.astro';
+import CompanySection from '../sections/CompanySection.astro';
+import HistorySection from '../sections/HistorySection.astro';
+import SocialActionSection from '../sections/SocialActionSection.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = messages[locale];
+const toc = [
+  { href: `#${sectionIds.brand}`, label: t.sections.brand },
+  { href: `#${sectionIds.history}`, label: t.sections.history },
+  { href: `#${sectionIds.numbers}`, label: t.sections.numbers },
+  { href: `#${sectionIds.socialAction}`, label: t.sections.socialAction },
+  { href: `#${sectionIds.company}`, label: t.sections.company },
+];
+---
+<div class="page-intro">
+  <div class="shell">
+    <Breadcrumbs locale={locale} pageKey="about" />
+    <h1>{t.headings.about}</h1>
+    <PageToc label={t.tocLabel} items={toc} />
+  </div>
+</div>
+<BrandSection locale={locale} />
+<HistorySection locale={locale} />
+<BrandNumbers locale={locale} variant="full" />
+<SocialActionSection locale={locale} />
+<CompanySection locale={locale} />

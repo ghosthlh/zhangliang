@@ -1,0 +1,20 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const caption = messages[locale].media.hero.caption;
+---
+<figure class="media-frame media-frame--hero" data-media="hero">
+  <div class="media-canvas">
+    <svg viewBox="0 0 160 90" aria-hidden="true">
+      <rect x="8" y="10" width="144" height="70" fill="none" stroke="currentColor" stroke-width="2"></rect>
+      <rect x="20" y="24" width="52" height="36" fill="currentColor" opacity="0.18"></rect>
+      <path d="M84 58h52M84 46h36" fill="none" stroke="currentColor" stroke-width="3"></path>
+    </svg>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>

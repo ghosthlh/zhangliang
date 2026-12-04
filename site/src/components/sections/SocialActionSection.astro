@@ -1,0 +1,18 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { hrefFor, sectionIds } from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<section id={sectionIds.socialAction} class="section" data-section={sectionIds.socialAction}>
+  <div class="shell">
+    <h2>{t.sections.socialAction}</h2>
+    <p class="empty-state">{t.empty}</p>
+    <p><a href={hrefFor('sustainability', locale)}>{t.nav.sustainability}</a></p>
+  </div>
+</section>

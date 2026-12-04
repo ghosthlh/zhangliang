@@ -1,0 +1,67 @@
+{
+  "project": "/Users/HAI/Documents/张亮",
+  "host_filter": "claude",
+  "companions": {
+    "taste": {
+      "found": true,
+      "usable": true,
+      "locations": [
+        {
+          "host": "claude",
+          "scope": "user",
+          "path": "/Users/HAI/.claude/skills/design-taste-frontend/SKILL.md",
+          "usable": true
+        }
+      ]
+    },
+    "ui_ux_pro_max": {
+      "found": true,
+      "usable": true,
+      "locations": [
+        {
+          "host": "claude",
+          "scope": "user",
+          "path": "/Users/HAI/.claude/skills/ui-ux-pro-max/SKILL.md",
+          "usable": true
+        }
+      ]
+    },
+    "impeccable": {
+      "found": true,
+      "usable": true,
+      "locations": [
+        {
+          "host": "claude",
+          "scope": "user",
+          "path": "/Users/HAI/.claude/skills/impeccable/SKILL.md",
+          "usable": true
+        }
+      ]
+    }
+  },
+  "note": "A local SKILL.md file is evidence of a possible installation, not proof that the current host enabled or invoked it. This scanner does not inspect plugin caches or execute companion code.",
+  "installation": [
+    {
+      "role": "ui_ux_pro_max",
+      "dir": "ui-ux-pro-max",
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "ref": "9a3f14f7423037ccb8feeb4fee7482291b9c820e",
+      "status": "installed",
+      "path": "/Users/HAI/.claude/skills/ui-ux-pro-max"
+    },
+    {
+      "role": "impeccable",
+      "dir": "impeccable",
+      "repo": "https://github.com/pbakaus/impeccable.git",
+      "ref": "df3a4abe7d0840d5f60324812c432e00b66a4e75",
+      "status": "installed",
+      "path": "/Users/HAI/.claude/skills/impeccable"
+    }
+  ],
+  "required": [
+    "taste",
+    "ui_ux_pro_max",
+    "impeccable"
+  ],
+  "ready": true
+}

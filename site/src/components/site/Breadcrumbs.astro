@@ -1,0 +1,26 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { hrefFor, type PageKey } from '../../site/routes';
+
+interface Props {
+  locale: Locale;
+  pageKey: Exclude<PageKey, 'home'>;
+  current?: string;
+}
+const { locale, pageKey, current } = Astro.props;
+const t = messages[locale];
+---
+<nav class="breadcrumbs" aria-label={t.breadcrumbLabel}>
+  <ol>
+    <li><a href={hrefFor('home', locale)}>{t.nav.home}</a></li>
+    {current ? (
+      <>
+        <li><a href={hrefFor(pageKey, locale)}>{t.headings[pageKey]}</a></li>
+        <li aria-current="page">{current}</li>
+      </>
+    ) : (
+      <li aria-current="page">{t.headings[pageKey]}</li>
+    )}
+  </ol>
+</nav>

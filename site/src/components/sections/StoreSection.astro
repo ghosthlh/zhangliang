@@ -1,0 +1,39 @@
+---
+import type { StoreGroup } from '../../data/select';
+import type { Locale, Store, StoreTranslation } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { hrefFor, sectionIds } from '../../site/routes';
+import EmptyState from './EmptyState.astro';
+import StoreCard from './StoreCard.astro';
+
+interface Props {
+  locale: Locale;
+  groups: ReadonlyArray<StoreGroup<Store & { translation: StoreTranslation }>>;
+}
+const { locale, groups } = Astro.props;
+const t = messages[locale];
+const storesHref = hrefFor('stores', locale);
+---
+<section id={sectionIds.stores} class="section" data-section={sectionIds.stores}>
+  <div class="shell">
+    <h2>{t.sections.stores}</h2>
+    {groups.length === 0 ? (
+      <EmptyState message={t.empty} />
+    ) : (
+      <ul class="record-list">
+        {groups.flatMap((group) => group.stores.map((item) => (
+          <li>
+            <StoreCard
+              locale={locale}
+              item={item}
+              heading="h3"
+              regionName={group.regionName}
+              regionHref={`${storesHref}#region-${group.regionId}`}
+              nameHref={`${storesHref}#store-${item.id}`}
+            />
+          </li>
+        )))}
+      </ul>
+    )}
+  </div>
+</section>

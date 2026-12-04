@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { messages } from '../i18n/messages';
+
+const t = messages.ja;
+---
+<SiteLayout locale="ja" pageKey="notFound">
+  <div class="page-intro">
+    <div class="shell">
+      <h1>{t.headings.notFound}</h1>
+      <p>{t.notFound.message}</p>
+      <p><a href="/">{t.notFound.home}</a></p>
+    </div>
+  </div>
+</SiteLayout>

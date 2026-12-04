@@ -1,0 +1,39 @@
+---
+import type { Locale, MenuItem, MenuTranslation } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { itemHref } from '../../site/routes';
+import EmptyState from './EmptyState.astro';
+import SampleFlag from './SampleFlag.astro';
+
+interface Props {
+  locale: Locale;
+  id: string;
+  title: string;
+  items: Array<MenuItem & { translation: MenuTranslation }>;
+  linked: boolean;
+}
+const { locale, id, title, items, linked } = Astro.props;
+const t = messages[locale];
+---
+<section id={id} class="section" data-section={id}>
+  <div class="shell">
+    <h2>{title}</h2>
+    {items.length === 0 ? (
+      <EmptyState message={t.empty} />
+    ) : (
+      <ul class="record-list">
+        {items.map((item) => (
+          <li>
+            <article id={linked ? undefined : `item-${item.id}`}>
+              <h3>
+                {linked ? <a href={itemHref(locale, item.id)}>{item.translation.name}</a> : item.translation.name}
+              </h3>
+              {item.translation.summary && <p>{item.translation.summary}</p>}
+              {item.approval === 'sample' && <SampleFlag label={t.sampleFlag} />}
+            </article>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</section>

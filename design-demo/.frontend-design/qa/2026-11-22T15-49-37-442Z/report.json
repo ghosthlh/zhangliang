@@ -1,0 +1,2610 @@
+{
+  "tool": "frontend-design-director/visual-check",
+  "schema_version": 1,
+  "url": "http://127.0.0.1:8092/design-demo/C_mincho/index.html",
+  "browser": "chrome via playwright-core (C:\\Users\\a6460\\AppData\\Local\\frontend-design-director\\runtime)",
+  "outDir": "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\.frontend-design\\qa\\2026-11-22T15-49-37-442Z",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "loadError": null,
+      "events": {
+        "console": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": []
+      },
+      "screenshots": {
+        "viewport": "1440-viewport.png",
+        "full": "1440-full.png"
+      },
+      "overflow": {
+        "viewportWidth": 1440,
+        "scrollWidth": 1440,
+        "hasHorizontalScroll": false,
+        "offenders": []
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "loadError": null,
+      "events": {
+        "console": [],
+        "pageErrors": [],
+        "failedRequests": [],
+        "httpErrors": []
+      },
+      "screenshots": {
+        "viewport": "390-viewport.png",
+        "full": "390-full.png"
+      },
+      "overflow": {
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "hasHorizontalScroll": false,
+        "offenders": [
+          {
+            "selector": "span.map-pin-label",
+            "overflowPx": 63,
+            "rect": {
+              "left": -63,
+              "right": 23,
+              "width": 87
+            },
+            "text": "九州2店"
+          }
+        ]
+      }
+    }
+  ],
+  "states": [],
+  "focus": {
+    "width": 1440,
+    "stops": 30,
+    "cycledBackToStart": false,
+    "truncated": true,
+    "steps": [
+      {
+        "selector": "a.hd-logo",
+        "role": "a",
+        "name": "張亮麻辣燙 チョウリョウマーラータン",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 72,
+          "y": 28,
+          "w": 188,
+          "h": 30
+        }
+      },
+      {
+        "selector": "a.nav-a",
+        "role": "a",
+        "name": "MENU メニュー",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 482,
+          "y": 20,
+          "w": 93,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "スープ",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 450,
+          "y": 77,
+          "w": 158,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "食材",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 450,
+          "y": 123,
+          "w": 158,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "食べ方・価格",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 450,
+          "y": 169,
+          "w": 158,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "アレルギー情報",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 450,
+          "y": 215,
+          "w": 158,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a.nav-a",
+        "role": "a",
+        "name": "SHOP 店舗情報",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 579,
+          "y": 20,
+          "w": 93,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a.nav-a",
+        "role": "a",
+        "name": "ABOUT 張亮について",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 676,
+          "y": 20,
+          "w": 125,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a.nav-a",
+        "role": "a",
+        "name": "SOCIAL 社会への取り組み",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 806,
+          "y": 20,
+          "w": 158,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a.nav-a",
+        "role": "a",
+        "name": "NEWS お知らせ",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 968,
+          "y": 20,
+          "w": 93,
+          "h": 46
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "日本語",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 1089,
+          "y": 25,
+          "w": 51,
+          "h": 36
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "EN",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 1141,
+          "y": 25,
+          "w": 29,
+          "h": 36
+        }
+      },
+      {
+        "selector": "a",
+        "role": "a",
+        "name": "中文",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 1172,
+          "y": 25,
+          "w": 38,
+          "h": 36
+        }
+      },
+      {
+        "selector": "a.hd-contact",
+        "role": "a",
+        "name": "お問い合わせ",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 1226,
+          "y": 18,
+          "w": 142,
+          "h": 50
+        }
+      },
+      {
+        "selector": "a.btn.btn-main",
+        "role": "a",
+        "name": "メニューを見る",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 159,
+          "y": 835,
+          "w": 230,
+          "h": 54
+        }
+      },
+      {
+        "selector": "a.btn.btn-line",
+        "role": "a",
+        "name": "お店を探す",
+        "visible": true,
+        "inViewport": true,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 176,
+          "y": 853,
+          "w": 196,
+          "h": 54
+        }
+      },
+      {
+        "selector": "button#tab-mala.soup-tab",
+        "role": "tab",
+        "name": "麻辣",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 152,
+          "y": 1312,
+          "w": 472,
+          "h": 63
+        }
+      },
+      {
+        "selector": "a.btn.btn-line",
+        "role": "a",
+        "name": "スープと辛さの詳細へ",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 152,
+          "y": 1720,
+          "w": 281,
+          "h": 54
+        }
+      },
+      {
+        "selector": "a.btn.btn-line",
+        "role": "a",
+        "name": "張亮について",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 763,
+          "y": 6910,
+          "w": 213,
+          "h": 54
+        }
+      },
+      {
+        "selector": "a.s-card.rv",
+        "role": "a",
+        "name": "Food & Safety 食と安心 毎日の衛生管理と、ていねいな食材補充。 詳しく見る",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 152,
+          "y": 7521,
+          "w": 350,
+          "h": 661
+        }
+      },
+      {
+        "selector": "a.s-card.rv",
+        "role": "a",
+        "name": "Environment 環境 食べきれる分だけの量り売りで、食品ロスを減らす。 詳しく見る",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 545,
+          "y": 7317,
+          "w": 350,
+          "h": 661
+        }
+      },
+      {
+        "selector": "a.s-card.rv",
+        "role": "a",
+        "name": "Community 地域と人 各地の仲間と育てる、お店と街の日々。 詳しく見る",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 938,
+          "y": 6925,
+          "w": 350,
+          "h": 661
+        }
+      },
+      {
+        "selector": "button.map-pin-btn",
+        "role": "button",
+        "name": "関東13店",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 506,
+          "y": 8446,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "button.map-pin-btn",
+        "role": "button",
+        "name": "東海1店",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 403,
+          "y": 8421,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "button.map-pin-btn",
+        "role": "button",
+        "name": "近畿6店",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 346,
+          "y": 8394,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "button.map-pin-btn",
+        "role": "button",
+        "name": "東北1店",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 547,
+          "y": 8175,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "button.map-pin-btn",
+        "role": "button",
+        "name": "九州2店",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 177,
+          "y": 8369,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "button.map-pin-btn",
+        "role": "button",
+        "name": "四国1店",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 283,
+          "y": 8284,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "selector": "a.btn.btn-main",
+        "role": "a",
+        "name": "店舗一覧を見る",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 842,
+          "y": 8309,
+          "w": 230,
+          "h": 54
+        }
+      },
+      {
+        "selector": "a.news-card",
+        "role": "a",
+        "name": "2026.11.12 新店 名古屋大須店 リニューアルオープンのお知らせ",
+        "visible": true,
+        "inViewport": false,
+        "indicatorChanged": true,
+        "rect": {
+          "x": 152,
+          "y": 8873,
+          "w": 1136,
+          "h": 82
+        }
+      }
+    ],
+    "focusOnHiddenElement": [],
+    "noVisibleStyleChange": [],
+    "unnamedControls": []
+  },
+  "style": {
+    "tokens": 35,
+    "spaceScale": [
+      8,
+      16,
+      20,
+      28,
+      48,
+      72,
+      80,
+      96,
+      170
+    ],
+    "colors": [
+      {
+        "selector": ".site-header.is-compact",
+        "prop": "background",
+        "value": "rgba(244, 238, 228, 0.92)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".site-header",
+        "prop": "background",
+        "value": "rgba(244, 238, 228, 0.92)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ch p.lead",
+        "prop": "color",
+        "value": "rgb(78, 67, 56)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-cap",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-fig .soup-stage",
+        "prop": "background",
+        "value": "radial-gradient(circle at 50% 62%, #fff, var(--bg) 78%)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-dots",
+        "prop": "fill",
+        "value": "rgba(47, 39, 35, 0.22)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-bowl",
+        "prop": "box-shadow",
+        "value": "rgba(200, 69, 43, 0.16) 0px 0px 0px 6px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-btn:hover .map-pin-bowl, .map-pin.open .map-pin-bowl",
+        "prop": "box-shadow",
+        "value": "rgba(200, 69, 43, 0.2) 0px 0px 0px 12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-label",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr",
+        "prop": "border",
+        "value": "1px solid rgb(6, 199, 85)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr .ic",
+        "prop": "background",
+        "value": "rgb(6, 199, 85)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr .ic",
+        "prop": "color",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".site-footer::before",
+        "prop": "color",
+        "value": "rgba(47, 39, 35, 0.04)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".kv-media video",
+        "prop": "background",
+        "value": "rgb(32, 20, 14)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".heat-box",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".al-box",
+        "prop": "background",
+        "value": "rgb(255, 255, 255)",
+        "sheet": "inline <style>"
+      }
+    ],
+    "fontSizes": [
+      {
+        "selector": ".lang",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "font-size",
+        "value": "17px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".lang",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ing-txt b",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ing-txt small",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pop small",
+        "prop": "font-size",
+        "value": "11px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pop-x",
+        "prop": "font-size",
+        "value": "20px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": "body",
+        "prop": "font-size",
+        "value": "15.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".en-i",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "font-size",
+        "value": "14.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nav-en",
+        "prop": "font-size",
+        "value": "10.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".dd a",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hd-contact",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".btn",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ch-no",
+        "prop": "font-size",
+        "value": "clamp(60px, 7vw, 110px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero h1",
+        "prop": "font-size",
+        "value": "clamp(32px, min(4.4vw, 6.2vh), 64px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-sub p",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-cap",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero-kana",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "font-size",
+        "value": "17px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-tab::before",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-tab[data-seasonal]",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-cap h3",
+        "prop": "font-size",
+        "value": "clamp(28px, 3vw, 40px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-kana",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-badge",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-meta dt",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-meta dd",
+        "prop": "font-size",
+        "value": "13.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-note",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".step-n",
+        "prop": "font-size",
+        "value": "46px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".step p",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".gift b",
+        "prop": "font-size",
+        "value": "19px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".gift p",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".price",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".price b",
+        "prop": "font-size",
+        "value": "22px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".story-v h2",
+        "prop": "font-size",
+        "value": "clamp(22px, 2.2vw, 32px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".num b",
+        "prop": "font-size",
+        "value": "clamp(32px, 3.4vw, 48px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".num > span",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tiny",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-kan",
+        "prop": "font-size",
+        "value": "150px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-en",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-ttl",
+        "prop": "font-size",
+        "value": "24px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-txt",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-more",
+        "prop": "font-size",
+        "value": "13.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-label",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".map-pin-label b",
+        "prop": "font-size",
+        "value": "16px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".area b",
+        "prop": "font-size",
+        "value": "19px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".area span",
+        "prop": "font-size",
+        "value": "13.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".area em",
+        "prop": "font-size",
+        "value": "22px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nc-meta time",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nc-cat",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".nc-ttl",
+        "prop": "font-size",
+        "value": "16.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr b",
+        "prop": "font-size",
+        "value": "18px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".line-bnr span",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".fc-body h2",
+        "prop": "font-size",
+        "value": "clamp(24px, 2.6vw, 34px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".fc-body p",
+        "prop": "font-size",
+        "value": "14.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".stamp",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".site-footer::before",
+        "prop": "font-size",
+        "value": "clamp(90px, 16vw, 240px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-nav ul",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-legal",
+        "prop": "font-size",
+        "value": "12px !important",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-bottom",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ft-demo",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".ph h1",
+        "prop": "font-size",
+        "value": "clamp(32px, 3.8vw, 50px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".crumb",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".manifest h2",
+        "prop": "font-size",
+        "value": "clamp(28px, 3.2vw, 44px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".manifest .body > p",
+        "prop": "font-size",
+        "value": "16px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".value h3",
+        "prop": "font-size",
+        "value": "20px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".value p",
+        "prop": "font-size",
+        "value": "14.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tl .yr",
+        "prop": "font-size",
+        "value": "clamp(34px, 4vw, 58px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tl h3",
+        "prop": "font-size",
+        "value": "22px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".tl p",
+        "prop": "font-size",
+        "value": "14.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".co-table th, .co-table td",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hero h1",
+        "prop": "font-size",
+        "value": "clamp(30px, 8vw, 44px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".s-kan",
+        "prop": "font-size",
+        "value": "110px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".kv-txt h2",
+        "prop": "font-size",
+        "value": "clamp(24px, 2.6vw, 32px)",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-name",
+        "prop": "font-size",
+        "value": "21px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-kana",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-badge",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-kotsu",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-desc",
+        "prop": "font-size",
+        "value": "13.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mr-m",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".heat-box h3",
+        "prop": "font-size",
+        "value": "17px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".hs-row",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".mild",
+        "prop": "font-size",
+        "value": "13px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-pill",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-group h3",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-card b",
+        "prop": "font-size",
+        "value": "14px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-card small",
+        "prop": "font-size",
+        "value": "12.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".zk-dot",
+        "prop": "font-size",
+        "value": "15px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".al-table",
+        "prop": "font-size",
+        "value": "13.5px",
+        "sheet": "inline <style>"
+      },
+      {
+        "selector": ".al-table thead th",
+        "prop": "font-size",
+        "value": "12px",
+        "sheet": "inline <style>"
+      }
+    ],
+    "spacing": [
+      {
+        "selector": ".hd-in",
+        "prop": "gap",
+        "value": "24px",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".gnav-list",
+        "prop": "gap",
+        "value": "4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "padding",
+        "value": "10px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          10,
+          12
+        ]
+      },
+      {
+        "selector": ".dd",
+        "prop": "padding",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".dd a",
+        "prop": "padding",
+        "value": "9px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          9,
+          14
+        ]
+      },
+      {
+        "selector": ".lang a",
+        "prop": "padding",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".gnav",
+        "prop": "padding",
+        "value": "12px 20px 40px",
+        "sheet": "inline <style>",
+        "off": [
+          12,
+          40
+        ]
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "padding",
+        "value": "18px 4px",
+        "sheet": "inline <style>",
+        "off": [
+          18,
+          4
+        ]
+      },
+      {
+        "selector": ".dd",
+        "prop": "padding",
+        "value": "0px 0px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".has-dd.open .dd",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".hd-sub",
+        "prop": "gap",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".hd-sub",
+        "prop": "padding-top",
+        "value": "24px",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".soup-tabs",
+        "prop": "padding",
+        "value": "4px 2px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          10
+        ]
+      },
+      {
+        "selector": ".heat",
+        "prop": "gap",
+        "value": "5px",
+        "sheet": "inline <style>",
+        "off": [
+          5
+        ]
+      },
+      {
+        "selector": ".ing",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".scatter-stage",
+        "prop": "margin-top",
+        "value": "24px !important",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".ing-list",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".ing",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".map-pin",
+        "prop": "margin",
+        "value": "-22px 0px 0px -22px",
+        "sheet": "inline <style>",
+        "off": [
+          22,
+          22
+        ]
+      },
+      {
+        "selector": ".map-pop ul a",
+        "prop": "padding",
+        "value": "8px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".map-pop-ttl",
+        "prop": "padding",
+        "value": "4px 10px 6px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          10,
+          6
+        ]
+      },
+      {
+        "selector": ".map-pop",
+        "prop": "padding",
+        "value": "14px 16px calc(20px + env(safe-area-inset-bottom)) !important",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".map-pop ul a",
+        "prop": "padding",
+        "value": "14px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          14,
+          10
+        ]
+      },
+      {
+        "selector": ".en-i",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".hd-in",
+        "prop": "padding",
+        "value": "18px var(--gutter)",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".is-compact .hd-in",
+        "prop": "padding-top",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".is-compact .hd-in",
+        "prop": "padding-bottom",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".nav-a",
+        "prop": "padding",
+        "value": "8px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".hd-contact",
+        "prop": "padding",
+        "value": "10px 22px",
+        "sheet": "inline <style>",
+        "off": [
+          10,
+          22
+        ]
+      },
+      {
+        "selector": ".btn",
+        "prop": "gap",
+        "value": "18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".btn",
+        "prop": "padding",
+        "value": "0px 30px",
+        "sheet": "inline <style>",
+        "off": [
+          30
+        ]
+      },
+      {
+        "selector": ".ch h2",
+        "prop": "margin",
+        "value": "8px 0px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".hero-text",
+        "prop": "padding",
+        "value": "40px var(--gutter) 60px",
+        "sheet": "inline <style>",
+        "off": [
+          40,
+          60
+        ]
+      },
+      {
+        "selector": ".hero-sub",
+        "prop": "gap",
+        "value": "22px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".hero-sub",
+        "prop": "margin-top",
+        "value": "40px",
+        "sheet": "inline <style>",
+        "off": [
+          40
+        ]
+      },
+      {
+        "selector": ".hero-btns",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".soup-grid",
+        "prop": "gap",
+        "value": "clamp(30px, 6vw, 100px)",
+        "sheet": "inline <style>",
+        "off": [
+          30,
+          100
+        ]
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "padding",
+        "value": "14px 4px",
+        "sheet": "inline <style>",
+        "off": [
+          14,
+          4
+        ]
+      },
+      {
+        "selector": ".soup-cap",
+        "prop": "gap",
+        "value": "6px 20px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".soup-cap",
+        "prop": "margin-top",
+        "value": "22px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".soup-badge",
+        "prop": "padding",
+        "value": "2px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".soup-desc",
+        "prop": "margin-top",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".soup-meta",
+        "prop": "margin-top",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".soup-meta > div",
+        "prop": "padding",
+        "value": "14px 12px 0px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          14,
+          12
+        ]
+      },
+      {
+        "selector": ".soup-meta > div + div",
+        "prop": "padding-left",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".soup-meta .heat",
+        "prop": "margin",
+        "value": "4px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".soup-left .btn",
+        "prop": "margin-top",
+        "value": "36px",
+        "sheet": "inline <style>",
+        "off": [
+          36
+        ]
+      },
+      {
+        "selector": ".scatter-stage",
+        "prop": "margin-top",
+        "value": "60px",
+        "sheet": "inline <style>",
+        "off": [
+          60
+        ]
+      },
+      {
+        "selector": ".ing-ico",
+        "prop": "padding",
+        "value": "7px",
+        "sheet": "inline <style>",
+        "off": [
+          7
+        ]
+      },
+      {
+        "selector": ".step",
+        "prop": "padding",
+        "value": "40px clamp(18px, 2.6vw, 40px) 44px",
+        "sheet": "inline <style>",
+        "off": [
+          40,
+          18,
+          40,
+          44
+        ]
+      },
+      {
+        "selector": ".step p",
+        "prop": "margin-top",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".gift",
+        "prop": "padding",
+        "value": "30px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          30
+        ]
+      },
+      {
+        "selector": ".story-grid",
+        "prop": "gap",
+        "value": "clamp(30px, 6vw, 100px)",
+        "sheet": "inline <style>",
+        "off": [
+          30,
+          100
+        ]
+      },
+      {
+        "selector": ".story-v",
+        "prop": "gap",
+        "value": "clamp(24px, 4vw, 50px)",
+        "sheet": "inline <style>",
+        "off": [
+          24,
+          50
+        ]
+      },
+      {
+        "selector": ".nums",
+        "prop": "margin",
+        "value": "28px 0px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".num",
+        "prop": "padding",
+        "value": "16px 0px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".cards3",
+        "prop": "gap",
+        "value": "clamp(24px, 3vw, 48px)",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".s-card",
+        "prop": "padding-top",
+        "value": "30px",
+        "sheet": "inline <style>",
+        "off": [
+          30
+        ]
+      },
+      {
+        "selector": ".s-txt",
+        "prop": "margin-top",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".s-more",
+        "prop": "margin-top",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".s-more",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".store-grid",
+        "prop": "gap",
+        "value": "clamp(30px, 6vw, 90px)",
+        "sheet": "inline <style>",
+        "off": [
+          30,
+          90
+        ]
+      },
+      {
+        "selector": ".map-pin-label",
+        "prop": "padding",
+        "value": "4px 10px 4px 12px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          10,
+          4,
+          12
+        ]
+      },
+      {
+        "selector": ".map-pin-label b",
+        "prop": "margin",
+        "value": "0px 2px 0px 6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".area li",
+        "prop": "gap",
+        "value": "12px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".area li",
+        "prop": "padding",
+        "value": "18px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".news-card",
+        "prop": "padding",
+        "value": "24px 4px",
+        "sheet": "inline <style>",
+        "off": [
+          24,
+          4
+        ]
+      },
+      {
+        "selector": ".news-card:hover",
+        "prop": "padding-left",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".nc-cat",
+        "prop": "padding",
+        "value": "2px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".news-foot",
+        "prop": "gap",
+        "value": "clamp(24px, 4vw, 60px)",
+        "sheet": "inline <style>",
+        "off": [
+          24,
+          60
+        ]
+      },
+      {
+        "selector": ".line-bnr",
+        "prop": "padding",
+        "value": "24px",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".insta",
+        "prop": "gap",
+        "value": "4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".fc-body",
+        "prop": "padding",
+        "value": "clamp(28px, 5vw, 70px)",
+        "sheet": "inline <style>",
+        "off": [
+          70
+        ]
+      },
+      {
+        "selector": ".ft-in",
+        "prop": "gap",
+        "value": "40px",
+        "sheet": "inline <style>",
+        "off": [
+          40
+        ]
+      },
+      {
+        "selector": ".sns",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".ft-nav ul",
+        "prop": "gap",
+        "value": "4px 44px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          44
+        ]
+      },
+      {
+        "selector": ".ft-nav a",
+        "prop": "padding",
+        "value": "4px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".ft-bottom",
+        "prop": "margin-top",
+        "value": "44px",
+        "sheet": "inline <style>",
+        "off": [
+          44
+        ]
+      },
+      {
+        "selector": ".ft-demo",
+        "prop": "margin-top",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".ph-text",
+        "prop": "padding",
+        "value": "40px var(--gutter) 50px",
+        "sheet": "inline <style>",
+        "off": [
+          40,
+          50
+        ]
+      },
+      {
+        "selector": ".crumb",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".manifest",
+        "prop": "gap",
+        "value": "clamp(30px, 7vw, 120px)",
+        "sheet": "inline <style>",
+        "off": [
+          30,
+          120
+        ]
+      },
+      {
+        "selector": ".values",
+        "prop": "margin-top",
+        "value": "44px",
+        "sheet": "inline <style>",
+        "off": [
+          44
+        ]
+      },
+      {
+        "selector": ".value",
+        "prop": "gap",
+        "value": "24px",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".value",
+        "prop": "padding",
+        "value": "24px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".tl li",
+        "prop": "gap",
+        "value": "24px",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".tl li",
+        "prop": "padding",
+        "value": "30px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          30
+        ]
+      },
+      {
+        "selector": ".nums4 .num",
+        "prop": "padding",
+        "value": "40px 8px",
+        "sheet": "inline <style>",
+        "off": [
+          40
+        ]
+      },
+      {
+        "selector": ".co-table th, .co-table td",
+        "prop": "padding",
+        "value": "22px 8px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".hero-text",
+        "prop": "padding",
+        "value": "48px var(--gutter) 64px",
+        "sheet": "inline <style>",
+        "off": [
+          64
+        ]
+      },
+      {
+        "selector": ".news-card",
+        "prop": "gap",
+        "value": "4px 14px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          14
+        ]
+      },
+      {
+        "selector": ".ph-text",
+        "prop": "padding",
+        "value": "40px var(--gutter) 30px",
+        "sheet": "inline <style>",
+        "off": [
+          40,
+          30
+        ]
+      },
+      {
+        "selector": ".value",
+        "prop": "gap",
+        "value": "4px 18px",
+        "sheet": "inline <style>",
+        "off": [
+          4,
+          18
+        ]
+      },
+      {
+        "selector": ".soup-tabs",
+        "prop": "margin",
+        "value": "0 calc(var(--gutter)*-1) 22px",
+        "sheet": "inline <style>",
+        "off": [
+          22
+        ]
+      },
+      {
+        "selector": ".soup-tab",
+        "prop": "padding",
+        "value": "12px 16px",
+        "sheet": "inline <style>",
+        "off": [
+          12
+        ]
+      },
+      {
+        "selector": ".ing",
+        "prop": "padding-top",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".tl li",
+        "prop": "gap",
+        "value": "4px",
+        "sheet": "inline <style>",
+        "off": [
+          4
+        ]
+      },
+      {
+        "selector": ".co-table th, .co-table td",
+        "prop": "padding",
+        "value": "6px 0px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".co-table th",
+        "prop": "padding-top",
+        "value": "18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".soup-meta > div:nth-child(3)",
+        "prop": "margin-top",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".kv-in",
+        "prop": "gap",
+        "value": "clamp(30px, 5vw, 64px)",
+        "sheet": "inline <style>",
+        "off": [
+          30,
+          64
+        ]
+      },
+      {
+        "selector": ".kv-txt p",
+        "prop": "margin-top",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".mr-row",
+        "prop": "gap",
+        "value": "26px",
+        "sheet": "inline <style>",
+        "off": [
+          26
+        ]
+      },
+      {
+        "selector": ".mr-row",
+        "prop": "padding",
+        "value": "22px 4px",
+        "sheet": "inline <style>",
+        "off": [
+          22,
+          4
+        ]
+      },
+      {
+        "selector": ".mr-top",
+        "prop": "gap",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".mr-badge",
+        "prop": "padding",
+        "value": "2px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".mr-kotsu",
+        "prop": "padding",
+        "value": "2px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".mr-desc",
+        "prop": "margin-top",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".mr-meta",
+        "prop": "gap",
+        "value": "6px 24px",
+        "sheet": "inline <style>",
+        "off": [
+          6,
+          24
+        ]
+      },
+      {
+        "selector": ".heat-box",
+        "prop": "padding",
+        "value": "26px 30px",
+        "sheet": "inline <style>",
+        "off": [
+          26,
+          30
+        ]
+      },
+      {
+        "selector": ".heat-box",
+        "prop": "margin",
+        "value": "24px auto 0px",
+        "sheet": "inline <style>",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": ".hs",
+        "prop": "gap",
+        "value": "11px",
+        "sheet": "inline <style>",
+        "off": [
+          11
+        ]
+      },
+      {
+        "selector": ".hs-dots",
+        "prop": "gap",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".mild",
+        "prop": "padding-top",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".zk-filter",
+        "prop": "gap",
+        "value": "6px",
+        "sheet": "inline <style>",
+        "off": [
+          6
+        ]
+      },
+      {
+        "selector": ".zk-pill",
+        "prop": "padding",
+        "value": "9px 16px",
+        "sheet": "inline <style>",
+        "off": [
+          9
+        ]
+      },
+      {
+        "selector": ".zk-group",
+        "prop": "margin-bottom",
+        "value": "34px",
+        "sheet": "inline <style>",
+        "off": [
+          34
+        ]
+      },
+      {
+        "selector": ".zk-group h3",
+        "prop": "margin-bottom",
+        "value": "14px",
+        "sheet": "inline <style>",
+        "off": [
+          14
+        ]
+      },
+      {
+        "selector": ".zk-card",
+        "prop": "padding",
+        "value": "16px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".zk-card b",
+        "prop": "margin-top",
+        "value": "10px",
+        "sheet": "inline <style>",
+        "off": [
+          10
+        ]
+      },
+      {
+        "selector": ".zk-card small",
+        "prop": "margin-top",
+        "value": "5px",
+        "sheet": "inline <style>",
+        "off": [
+          5
+        ]
+      },
+      {
+        "selector": ".al-box",
+        "prop": "padding",
+        "value": "8px 26px",
+        "sheet": "inline <style>",
+        "off": [
+          26
+        ]
+      },
+      {
+        "selector": ".al-table th, .al-table td",
+        "prop": "padding",
+        "value": "13px 10px",
+        "sheet": "inline <style>",
+        "off": [
+          13,
+          10
+        ]
+      },
+      {
+        "selector": ".mr-row",
+        "prop": "gap",
+        "value": "18px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": ".mr-row",
+        "prop": "padding",
+        "value": "18px 2px",
+        "sheet": "inline <style>",
+        "off": [
+          18
+        ]
+      },
+      {
+        "selector": "a[style]",
+        "prop": "margin-top",
+        "value": "24px",
+        "sheet": "inline style attribute",
+        "off": [
+          24
+        ]
+      },
+      {
+        "selector": "p[style]",
+        "prop": "margin",
+        "value": "12px 0px 26px",
+        "sheet": "inline style attribute",
+        "off": [
+          12,
+          26
+        ]
+      }
+    ],
+    "svgColors": [
+      "path fill=\"#F2A08F\"",
+      "path stroke=\"#FCE3DA\"",
+      "path fill=\"#F4D9A6\"",
+      "path stroke=\"#E2BB72\"",
+      "path fill=\"#E9F2D8\"",
+      "path fill=\"#7FB069\"",
+      "path fill=\"#A6CD86\"",
+      "path fill=\"#C98F5C\"",
+      "path fill=\"#F6EBDD\"",
+      "circle fill=\"#E8C29C\"",
+      "circle fill=\"#F3E6D0\"",
+      "circle fill=\"#fff\"",
+      "circle stroke=\"#C9AE86\"",
+      "g fill=\"#fff\"",
+      "g stroke=\"#C9AE86\"",
+      "circle fill=\"#B9774F\"",
+      "circle fill=\"#CF9470\"",
+      "g fill=\"#8E5536\"",
+      "path stroke=\"#E7DCCB\"",
+      "path fill=\"#EF6B4F\"",
+      "path stroke=\"#EF6B4F\""
+    ],
+    "counts": {
+      "radius": 7,
+      "shadow": 5,
+      "lineHeight": 12,
+      "letterSpacing": 12,
+      "duration": 22
+    },
+    "skipped": [
+      "https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap (cross-origin, not readable)"
+    ]
+  },
+  "typeSteps": [
+    {
+      "width": 1440,
+      "steps": [
+        {
+          "size": 7.6,
+          "elements": 1
+        },
+        {
+          "size": 10.5,
+          "elements": 5
+        },
+        {
+          "size": 12,
+          "elements": 15
+        },
+        {
+          "size": 12.5,
+          "elements": 12
+        },
+        {
+          "size": 13,
+          "elements": 14
+        },
+        {
+          "size": 13.5,
+          "elements": 12
+        },
+        {
+          "size": 14,
+          "elements": 19
+        },
+        {
+          "size": 14.5,
+          "elements": 7
+        },
+        {
+          "size": 15,
+          "elements": 17
+        },
+        {
+          "size": 15.5,
+          "elements": 9
+        },
+        {
+          "size": 16,
+          "elements": 6
+        },
+        {
+          "size": 16.5,
+          "elements": 3
+        },
+        {
+          "size": 17,
+          "elements": 6
+        },
+        {
+          "size": 18,
+          "elements": 1
+        },
+        {
+          "size": 19,
+          "elements": 7
+        },
+        {
+          "size": 22,
+          "elements": 7
+        },
+        {
+          "size": 23,
+          "elements": 3
+        },
+        {
+          "size": 24,
+          "elements": 5
+        },
+        {
+          "size": 31.7,
+          "elements": 1
+        },
+        {
+          "size": 32,
+          "elements": 1
+        },
+        {
+          "size": 34,
+          "elements": 1
+        },
+        {
+          "size": 40,
+          "elements": 7
+        },
+        {
+          "size": 46,
+          "elements": 3
+        },
+        {
+          "size": 48,
+          "elements": 3
+        },
+        {
+          "size": 55.8,
+          "elements": 2
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "steps": [
+        {
+          "size": 7.6,
+          "elements": 1
+        },
+        {
+          "size": 12,
+          "elements": 11
+        },
+        {
+          "size": 12.5,
+          "elements": 12
+        },
+        {
+          "size": 13,
+          "elements": 14
+        },
+        {
+          "size": 13.5,
+          "elements": 12
+        },
+        {
+          "size": 14,
+          "elements": 18
+        },
+        {
+          "size": 14.5,
+          "elements": 2
+        },
+        {
+          "size": 15,
+          "elements": 22
+        },
+        {
+          "size": 15.5,
+          "elements": 10
+        },
+        {
+          "size": 16,
+          "elements": 8
+        },
+        {
+          "size": 16.5,
+          "elements": 3
+        },
+        {
+          "size": 18,
+          "elements": 1
+        },
+        {
+          "size": 19,
+          "elements": 10
+        },
+        {
+          "size": 22,
+          "elements": 8
+        },
+        {
+          "size": 24,
+          "elements": 5
+        },
+        {
+          "size": 26,
+          "elements": 6
+        },
+        {
+          "size": 28,
+          "elements": 1
+        },
+        {
+          "size": 31.2,
+          "elements": 2
+        },
+        {
+          "size": 32,
+          "elements": 3
+        },
+        {
+          "size": 46,
+          "elements": 3
+        }
+      ]
+    }
+  ],
+  "images": {
+    "count": 27,
+    "missingAlt": [],
+    "broken": [],
+    "remote": [],
+    "oversized": [],
+    "upscaled": [],
+    "repeated": [],
+    "interfaceCut": [],
+    "distorted": [],
+    "heavyCrop": [],
+    "heavy": [],
+    "uncredited": [],
+    "noPurpose": [],
+    "placeholders": [],
+    "generated": 0,
+    "credited": 0
+  },
+  "findings": [
+    "check: 16 colour value(s) written outside tokens; define a named token for each role",
+    "check: 91 font size(s) written outside tokens; use the type scale or add a named step",
+    "check: 129 spacing value(s) off the project's own scale (8, 16, 20, 28, 48, 72, 80, 96, 170px)",
+    "check: 7 distinct radius values; review whether each has a role",
+    "check: 5 distinct shadow values; review whether each has a role",
+    "check: 12 distinct lineHeight values; review whether each has a role",
+    "check: 12 distinct letterSpacing values; review whether each has a role",
+    "check: 22 distinct duration values; review whether each has a role",
+    "check: 21 SVG fill/stroke colour(s) written inline; prefer currentColor or tokens for icons",
+    "check: 25 rendered font sizes at 1440px; review the type scale",
+    "check: 20 rendered font sizes at 390px; review the type scale"
+  ]
+}

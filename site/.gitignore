@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-preview/
+.astro/
+.acceptance/
+.DS_Store

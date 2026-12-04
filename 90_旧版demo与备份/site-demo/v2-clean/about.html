@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>張亮について｜張亮麻辣燙 チョウリョウマーラータン</title>
+<meta name="description" content="張亮麻辣燙のブランドについて。健康・自由な組み合わせ・一人一鍋現煮という3つの考え方と、2008年からのあゆみをご紹介します。">
+<!-- DESIGN DEMO — V2「せいけつモダン」方向（参考: https://www.akindo-sushiro.co.jp/） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens（V2共通） ============ */
+:root{
+  --color-bg:#FFFFFF; --color-bg-alt:#F4F6F3; --color-surface:#FFFFFF;
+  --color-ink:#1B2621; --color-ink-soft:#5B6A61; --color-ink-faint:#8FA096;
+  --color-brand:#E8491D; --color-brand-deep:#C73612; --color-brand-tint:#FEEEE7;
+  --color-accent:#0E8F87; --color-accent-tint:#E3F2F0;
+  --color-gold:#E9A23B; --color-line:#E3E8E3; --color-on-brand:#FFFFFF;
+  --font-display:'Noto Sans JP',sans-serif; --font-body:'Noto Sans JP',sans-serif;
+  --text-hero:clamp(2.2rem,1.4rem + 2.8vw,3.5rem); --text-h2:clamp(1.6rem,1.2rem + 1.6vw,2.2rem);
+  --text-h3:1.2rem; --text-body:1rem; --text-small:.9rem; --text-label:.78rem; --text-data:clamp(2.4rem,1.8rem + 2.2vw,3.4rem);
+  --lh-heading:1.3; --lh-body:1.75;
+  --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px;
+  --radius-s:8px; --radius-m:12px; --radius-l:20px; --radius-pill:999px;
+  --shadow-soft:0 4px 16px rgba(27,38,33,.08);
+  --dur-fast:.25s; --dur-slow:.7s; --ease-out:cubic-bezier(.22,.8,.36,1);
+}
+/* ============ Base ============ */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:var(--text-body);line-height:var(--lh-body);color:var(--color-ink);background:var(--color-bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+h1,h2,h3{line-height:var(--lh-heading);text-wrap:balance;font-weight:900}
+:focus-visible{outline:3px solid var(--color-brand);outline-offset:2px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important}
+}
+/* ============ Header ============ */
+.header{position:fixed;inset:0 0 auto;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--color-line)}
+.header.is-scrolled{box-shadow:var(--shadow-soft)}
+.header-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:var(--space-5);padding:var(--space-2) var(--space-5)}
+.brand{display:flex;align-items:center;gap:var(--space-3);flex-shrink:0}
+.brand img{width:38px;height:38px}
+.brand-name{font-weight:900;font-size:1.15rem;letter-spacing:.04em}
+.brand-name small{display:block;font-weight:500;font-size:var(--text-label);color:var(--color-ink-soft);letter-spacing:.22em}
+.gnav{margin-left:auto}
+.gnav ul{display:flex}
+.gnav a{display:block;font-weight:700;font-size:var(--text-small);padding:var(--space-4) var(--space-3);position:relative}
+.gnav a::after{content:"";position:absolute;left:var(--space-3);right:var(--space-3);bottom:8px;height:2px;background:var(--color-brand);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-fast) var(--ease-out)}
+.gnav a:hover::after,.gnav a[aria-current]::after{transform:scaleX(1)}
+.gnav a[aria-current]{color:var(--color-brand-deep)}
+.header-cta{display:flex;align-items:center;gap:var(--space-4)}
+.lang{display:flex;font-size:var(--text-label);font-weight:700;border:1px solid var(--color-line);border-radius:var(--radius-pill);overflow:hidden}
+.lang a{padding:var(--space-2) var(--space-3);color:var(--color-ink-soft)}
+.lang a[aria-current]{background:var(--color-ink);color:#fff}
+.lang a:not([aria-current]):hover{color:var(--color-brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:var(--space-3) var(--space-6);border-radius:var(--radius-pill);font-weight:900;font-size:var(--text-small);letter-spacing:.06em;transition:all var(--dur-fast) var(--ease-out)}
+.btn-primary{background:var(--color-brand);color:var(--color-on-brand)}
+.btn-primary:hover{background:var(--color-brand-deep);transform:translateY(-2px)}
+.btn-line{background:var(--color-surface);color:var(--color-ink);border:2px solid var(--color-ink)}
+.btn-line:hover{background:var(--color-ink);color:#fff;transform:translateY(-2px)}
+.menu-btn{display:none;width:48px;height:48px;border-radius:var(--radius-s);flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--color-ink);transition:transform var(--dur-fast),opacity var(--dur-fast)}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:1024px){
+  .gnav,.header-cta .lang,.header-cta .btn{display:none}
+  .menu-btn{display:flex;margin-left:auto}
+}
+.sp-nav{position:fixed;inset:0;z-index:90;background:#fff;padding:calc(64px + var(--space-6)) var(--space-5) var(--space-7);transform:translateX(100%);transition:transform var(--dur-fast) var(--ease-out);overflow:auto}
+.sp-nav.is-open{transform:none}
+.sp-nav ul{display:grid;gap:2px}
+.sp-nav a{display:block;min-height:56px;padding:var(--space-4);border-bottom:1px solid var(--color-line);font-weight:900}
+/* ============ Page hero ============ */
+.page-hero{padding:calc(64px + var(--space-7)) 0 var(--space-7);background:linear-gradient(180deg,#fff 60%,var(--color-bg-alt) 60%)}
+.page-hero-in{max-width:1160px;margin:0 auto;padding:0 var(--space-5);display:grid;gap:var(--space-5)}
+.page-hero .sec-en{display:inline-block;font-weight:900;font-size:var(--text-label);letter-spacing:.28em;color:var(--color-accent);text-transform:uppercase;justify-self:start}
+.page-hero h1{font-size:var(--text-hero);letter-spacing:.01em}
+.page-hero h1::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--color-brand);margin-top:var(--space-4)}
+.page-hero .lede{color:var(--color-ink-soft);max-width:36em}
+.page-hero .photo{border-radius:var(--radius-l);overflow:hidden;aspect-ratio:21/7;box-shadow:var(--shadow-soft)}
+.page-hero .photo img{width:100%;height:100%;object-fit:cover}
+/* ============ Section base ============ */
+.section{padding:var(--space-8) 0}
+.section-in{max-width:1160px;margin:0 auto;padding:0 var(--space-5)}
+.sec-head{max-width:36em;margin:0 auto var(--space-7);text-align:center}
+.sec-head .sec-en{display:inline-block;font-weight:900;font-size:var(--text-label);letter-spacing:.28em;color:var(--color-accent);text-transform:uppercase}
+.sec-head h2{margin-top:var(--space-3);font-size:var(--text-h2)}
+.sec-head h2::after{content:"";display:block;width:44px;height:4px;border-radius:2px;background:var(--color-brand);margin:var(--space-4) auto 0}
+.sec-head p{margin-top:var(--space-4);color:var(--color-ink-soft)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity var(--dur-slow) var(--ease-out),transform var(--dur-slow) var(--ease-out)}
+.reveal.is-in{opacity:1;transform:none}
+/* ============ Brand ============ */
+.brand-block{background:var(--color-bg-alt);border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line)}
+.brand-grid{display:grid;gap:var(--space-7);align-items:center}
+.declaration{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.1rem);font-weight:900;line-height:1.6}
+.declaration span{color:var(--color-brand)}
+.brand-grid p{margin-top:var(--space-5);color:var(--color-ink-soft)}
+.brand-photo{border-radius:var(--radius-l);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--shadow-soft)}
+.brand-photo img{width:100%;height:100%;object-fit:cover}
+.values{margin-top:var(--space-7);display:grid;gap:var(--space-4)}
+.value{background:#fff;border:1px solid var(--color-line);border-radius:var(--radius-l);padding:var(--space-6)}
+.value h3{display:flex;align-items:center;gap:var(--space-3);font-size:var(--text-h3)}
+.value h3 .no{width:40px;height:40px;flex-shrink:0;border-radius:var(--radius-m);background:var(--color-brand);color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:900}
+.value:nth-child(2) h3 .no{background:var(--color-accent)}
+.value:nth-child(3) h3 .no{background:var(--color-gold)}
+.value p{margin-top:var(--space-3);font-size:var(--text-small);color:var(--color-ink-soft)}
+@media (min-width:840px){.brand-grid{grid-template-columns:1fr 1fr}.values{grid-template-columns:repeat(3,1fr)}}
+/* ============ Timeline ============ */
+.timeline{max-width:680px;margin:0 auto;display:grid;gap:0;position:relative}
+.tl-item{position:relative;padding:0 0 var(--space-6) var(--space-7);border-left:2px solid var(--color-line)}
+.tl-item:last-child{border-left-color:transparent;padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--color-brand);border:3px solid #fff;box-shadow:0 0 0 1px var(--color-line)}
+.tl-item time{font-weight:900;color:var(--color-brand-deep);font-size:var(--text-h3);font-variant-numeric:tabular-nums;display:inline-block;background:var(--color-brand-tint);border-radius:var(--radius-pill);padding:2px 14px}
+.tl-item h3{margin-top:var(--space-3);font-size:var(--text-h3)}
+.tl-item p{margin-top:var(--space-2);font-size:var(--text-small);color:var(--color-ink-soft)}
+/* ============ Numbers ============ */
+.nums{background:var(--color-bg-alt);border-top:1px solid var(--color-line);border-bottom:1px solid var(--color-line)}
+.numbers{display:grid;gap:var(--space-4)}
+.number{text-align:center;background:#fff;border:1px solid var(--color-line);border-radius:var(--radius-l);padding:var(--space-7) var(--space-5) var(--space-5)}
+.number strong{font-weight:900;font-size:var(--text-data);color:var(--color-brand-deep);font-variant-numeric:tabular-nums;display:block;line-height:1.1}
+.number strong small{font-size:1rem}
+.number span{font-size:var(--text-label);font-weight:700;color:var(--color-ink-soft)}
+.number-note{margin-top:var(--space-5);font-size:var(--text-label);color:var(--color-ink-faint);text-align:center}
+@media (min-width:640px){.numbers{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.numbers{grid-template-columns:repeat(4,1fr)}}
+/* ============ Company ============ */
+.company-table{max-width:760px;margin:0 auto;width:100%;border:1px solid var(--color-line);border-radius:var(--radius-l);overflow:hidden}
+.company-table th,.company-table td{padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--color-line);text-align:left;vertical-align:top;font-size:var(--text-small)}
+.company-table tr:last-child th,.company-table tr:last-child td{border-bottom:none}
+.company-table th{font-weight:900;width:9em;background:var(--color-bg-alt);color:var(--color-ink)}
+.company-table td{color:var(--color-ink-soft)}
+.company-note{max-width:760px;margin:var(--space-4) auto 0;font-size:var(--text-label);color:var(--color-ink-faint)}
+.company-cta{margin-top:var(--space-7);text-align:center}
+/* ============ Footer ============ */
+.footer{background:var(--color-ink);color:#DFE7E1;padding:var(--space-8) 0 var(--space-6)}
+.footer-in{max-width:1160px;margin:0 auto;padding:0 var(--space-5)}
+.footer-top{display:grid;gap:var(--space-6)}
+.footer .brand-name{color:#fff}
+.footer .brand-name small{color:#9AAFA4}
+.fnav{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--text-small)}
+.fnav a{opacity:.8}
+.fnav a:hover{opacity:1;color:#fff}
+.sns{display:flex;gap:var(--space-3)}
+.sns a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;transition:background var(--dur-fast)}
+.sns a:hover{background:var(--color-brand)}
+.sns svg{width:20px;height:20px;fill:#fff}
+.footer-bottom{margin-top:var(--space-7);padding-top:var(--space-5);border-top:1px solid rgba(255,255,255,.12);display:grid;gap:var(--space-3);font-size:var(--text-label);color:#9AAFA4}
+.footer-bottom .legal{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
+.footer-bottom .legal a{text-decoration:underline;text-underline-offset:3px}
+.demo-note{opacity:.7}
+@media (min-width:840px){.footer-top{grid-template-columns:auto 1fr auto;align-items:start}.footer-bottom{grid-template-columns:1fr auto;align-items:center}}
+/* ============ Pagetop ============ */
+.pagetop{position:fixed;right:var(--space-4);bottom:var(--space-4);z-index:80;width:52px;height:52px;border-radius:50%;background:var(--color-brand);color:#fff;box-shadow:var(--shadow-soft);display:grid;place-items:center;opacity:0;visibility:hidden;transition:all var(--dur-fast) var(--ease-out)}
+.pagetop.is-show{opacity:1;visibility:visible}
+.pagetop:hover{transform:translateY(-3px)}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="header-in">
+    <a class="brand" href="./index.html">
+      <img src="../assets/img/logo.png" alt="張亮麻辣燙のロゴ" width="38" height="38">
+      <span class="brand-name">張亮麻辣燙<small>チョウリョウマーラータン</small></span>
+    </a>
+    <nav class="gnav" aria-label="グローバルナビゲーション">
+      <ul>
+        <li><a href="./index.html#soup">メニュー</a></li>
+        <li><a href="./index.html#stores">店舗情報</a></li>
+        <li><a href="./about.html" aria-current="page">張亮について</a></li>
+        <li><a href="./index.html#social">社会への取り組み</a></li>
+        <li><a href="./index.html#news">お知らせ</a></li>
+      </ul>
+    </nav>
+    <div class="header-cta">
+      <nav class="lang" aria-label="言語切替"><a href="#" aria-current="true">日本語</a><a href="#">EN</a><a href="#">中文</a></nav>
+      <a class="btn btn-primary" href="#">お問い合わせ</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="spNav" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="sp-nav" id="spNav" aria-label="スマートフォン用ナビゲーション" hidden>
+  <ul>
+    <li><a href="./index.html#soup">メニュー</a></li>
+    <li><a href="./index.html#stores">店舗情報</a></li>
+    <li><a href="./about.html">張亮について</a></li>
+    <li><a href="./index.html#social">社会への取り組み</a></li>
+    <li><a href="./index.html#news">お知らせ</a></li>
+    <li><a href="#">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <div class="page-hero">
+    <div class="page-hero-in">
+      <p class="sec-en">About Us</p>
+      <h1>張亮について</h1>
+      <p class="lede">2008年の一杯から始まった、あたたかい「一人ひとりのお鍋」の物語。</p>
+      <div class="photo">
+        <img src="../assets/img/interior-bright.jpg" alt="明るく清潔な店内" width="1400" height="467" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. ブランドについて -->
+  <section class="section brand-block" id="brand">
+    <div class="section-in">
+      <div class="brand-grid">
+        <div class="reveal">
+          <p class="declaration">「好き」を自由に。<br>一人ひとりの<span>鍋</span>へ。</p>
+          <p>張亮麻辣燙（チョウリョウマーラータン）は、中国・2008年生まれの麻辣燙専門店です。麻辣燙は「自分だけのスープ鍋」。100種類以上の食材から好きなものをえらび、7種類のスープと辛さを選んで、一人鍋として煮立てます。</p>
+          <p>「はじめての方でも安心して注文できること」をいちばん大切に。味の説明、辛さの目安、食べ方の案内まで、すべて日本語で丁寧にご用意しています。</p>
+        </div>
+        <div class="brand-photo reveal">
+          <img src="../assets/img/interior-wood.jpg" alt="木のあたたかみのある店内" loading="lazy" width="1200" height="900">
+        </div>
+      </div>
+      <div class="values">
+        <div class="value reveal">
+          <h3><span class="no" aria-hidden="true">健</span>健康</h3>
+          <p>計量で量を決めるから、食べたい分量だけ。油の量や辛さも自分で調整できる、自由でヘルシーな食べ方です。</p>
+        </div>
+        <div class="value reveal">
+          <h3><span class="no" aria-hidden="true">由</span>自由な組み合わせ</h3>
+          <p>野菜・肉・海鮮・豆製品・麺類。100種類以上の食材を自由に組み合わせ、毎回違う一杯を楽しめます。</p>
+        </div>
+        <div class="value reveal">
+          <h3><span class="no" aria-hidden="true">鍋</span>一人一鍋・できたて</h3>
+          <p>お鍋は一人にひとつ。注文を受けてからその場で煮立てるので、いつもできたてのあつあつです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. あゆみ -->
+  <section class="section" id="history">
+    <div class="section-in">
+      <header class="sec-head reveal">
+        <p class="sec-en">History</p>
+        <h2>あゆみ</h2>
+        <p>ブランド自身の節目だけをご紹介します。</p>
+      </header>
+      <ol class="timeline">
+        <li class="tl-item reveal">
+          <time datetime="2008">2008年</time>
+          <h3>創業</h3>
+          <p>中国で張亮麻辣燙がスタート。「おいしくて、あたたかい、一人ひとりのお鍋」を追いかけます。</p>
+        </li>
+        <li class="tl-item reveal">
+          <time datetime="2016">2016年</time>
+          <h3>海外1号店を東京に開店</h3>
+          <p>海外初出店となる日本1号店がオープン。日本のお客様の味覚に合わせた調整を重ねます。</p>
+        </li>
+        <li class="tl-item reveal">
+          <time datetime="2018">2018年</time>
+          <h3>関西・中部へ展開</h3>
+          <p>神戸三宮、名古屋大須など、都市部の繁華街を中心にお店を広げます。</p>
+        </li>
+        <li class="tl-item reveal">
+          <time datetime="2022">2022年</time>
+          <h3>全国へ広げる取り組み</h3>
+          <p>東北・九州にもお店を届け、各地の街に馴染む店舗づくりを進めます。</p>
+        </li>
+        <li class="tl-item reveal">
+          <time datetime="2026">いま</time>
+          <h3>あなたの街の一杯へ</h3>
+          <p>「初めてでも安心して頼める麻辣燙」を掲げ、メニュー・店舗・サービスをアップデートし続けています。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 3. 数字でみる -->
+  <section class="section nums" id="numbers">
+    <div class="section-in">
+      <header class="sec-head reveal">
+        <p class="sec-en">In Numbers</p>
+        <h2>数字でみる張亮</h2>
+      </header>
+      <div class="numbers reveal">
+        <div class="number"><strong><span class="count" data-target="6000">0</span><small>店</small></strong><span>世界の店舗数以上</span></div>
+        <div class="number"><strong><span class="count" data-target="21">0</span><small>カ国</small></strong><span>展開する国・地域</span></div>
+        <div class="number"><strong><span class="count" data-target="25">0</span><small>店</small></strong><span>日本の店舗数</span></div>
+        <div class="number"><strong><span class="count" data-target="100">0</span><small>種</small></strong><span>食材の種類</span></div>
+      </div>
+      <p class="number-note">※2026年11月時点・当社調べ</p>
+    </div>
+  </section>
+
+  <!-- 4. 会社概要 -->
+  <section class="section" id="company">
+    <div class="section-in">
+      <header class="sec-head reveal">
+        <p class="sec-en">Company</p>
+        <h2>会社概要</h2>
+      </header>
+      <table class="company-table reveal">
+        <tr><th scope="row">会社名</th><td>株式会社チョウリョウ・ジャパン（デモ表記）</td></tr>
+        <tr><th scope="row">設立</th><td>2016年6月（デモ）</td></tr>
+        <tr><th scope="row">代表者</th><td>代表取締役 張 〇〇（デモ）</td></tr>
+        <tr><th scope="row">所在地</th><td>〒170-0013 東京都豊島区東池袋〇-〇-〇 〇〇ビル〇階（デモ）</td></tr>
+        <tr><th scope="row">事業内容</th><td>麻辣燙専門店の経営およびフランチャイズ事業、飲食店の運営支援</td></tr>
+      </table>
+      <p class="company-note">※本ページの会社情報はダミーです。正式情報はクライアント提供資料に基づき差し替えます。</p>
+      <div class="company-cta reveal">
+        <a class="btn btn-primary" href="#">お問い合わせ</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-top">
+      <a class="brand" href="./index.html">
+        <img src="../assets/img/logo.png" alt="張亮麻辣燙のロゴ" width="38" height="38">
+        <span class="brand-name">張亮麻辣燙<small>チョウリョウマーラータン</small></span>
+      </a>
+      <nav class="fnav" aria-label="フッターナビゲーション">
+        <a href="./index.html#soup">メニュー</a><a href="./index.html#stores">店舗情報</a><a href="./about.html">張亮について</a><a href="./index.html#social">社会への取り組み</a><a href="./index.html#news">お知らせ</a><a href="#">お問い合わせ</a>
+      </nav>
+      <div class="sns" aria-label="公式SNS">
+        <a href="#" aria-label="公式LINE"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.9 2 10.7c0 4.3 3.8 7.9 8.9 8.6.3.1.8.2.9.5.1.3.1.8 0 1.1l-.1 1c0 .3-.2 1.1 1 .6 1.2-.5 6.5-3.8 8.9-6.5 1.6-1.7 2.4-3.4 2.4-5.3C24 5.9 17.5 2 12 2Z"/></svg></a>
+        <a href="#" aria-label="公式Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.9.2 2.3.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.3.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.9-.4 2.3-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.3.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.9-.2-2.3-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.3-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8c.1-1.2.2-1.9.4-2.3.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.3-.4 1.2-.1 1.6-.1 4.8-.1Zm0 3.4a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8Zm0 7.2a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Zm5.6-7.4a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg></a>
+        <a href="#" aria-label="公式TikTok"><svg viewBox="0 0 24 24"><path d="M19.6 7.1a5.7 5.7 0 0 1-3.4-1.1 5.7 5.7 0 0 1-2.2-3.4h-3.3v12.9a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.2 6.2 0 0 0-.9-.1 6.2 6.2 0 1 0 6.2 6.2V9.6a9 9 0 0 0 5.6 1.9V7.1Z"/></svg></a>
+        <a href="#" aria-label="公式X"><svg viewBox="0 0 24 24"><path d="M17.7 3h3l-6.6 7.6L21.9 21h-6.1l-4.8-6.3L5.5 21h-3l7.1-8.1L2.1 3h6.2l4.3 5.7L17.7 3Zm-1.1 16.1h1.7L7.4 4.7H5.6l11 14.4Z"/></svg></a>
+        <a href="#" aria-label="小紅書（RED）"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3.2 3.6v2h3v-2h-1.6v.6H8.8v-.6H7.2Zm9.9.4v4.6h1.6V8h-1.6Zm-5.5.8v1.4H8.8v1.4h5.1a3.7 3.7 0 0 1-2.6 1.7v-1.2h-1.5v2.2c-1.4-.2-2.5-.8-3.2-1.7l-.9 1c.7 1 1.8 1.7 3.2 2v.9h1.5v-.9c2.2-.3 3.9-1.6 4.6-3.4h.7v2.5h1.6V9.4h-1.6v.6h-.8v-1.2h-3Z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="legal"><a href="#">プライバシーポリシー</a><a href="#">サイトのご利用について</a></p>
+      <p>運営会社：株式会社チョウリョウ・ジャパン（デモ表記）<br>© 張亮麻辣燙 ZHANGLIANG MALATANG</p>
+      <p class="demo-note">本ページはデザインデモです。写真はUnsplashのプレースホルダーを使用しています。</p>
+    </div>
+  </div>
+</footer>
+
+<button class="pagetop" id="pagetop" aria-label="ページの先頭へ戻る">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var header = document.getElementById("header");
+  var onScroll = function(){
+    header.classList.toggle("is-scrolled", window.scrollY > 40);
+    document.getElementById("pagetop").classList.toggle("is-show", window.scrollY > 600);
+  };
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  var menuBtn = document.getElementById("menuBtn");
+  var spNav = document.getElementById("spNav");
+  function closeNav(){ spNav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded","false"); menuBtn.setAttribute("aria-label","メニューを開く"); spNav.hidden = true; }
+  menuBtn.addEventListener("click", function(){
+    var open = menuBtn.getAttribute("aria-expanded") === "true";
+    if (open) { closeNav(); } else { spNav.hidden = false; spNav.classList.add("is-open"); menuBtn.setAttribute("aria-expanded","true"); menuBtn.setAttribute("aria-label","メニューを閉じる"); }
+  });
+  spNav.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeNav); });
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add("is-in");
+      io.unobserve(en.target);
+    });
+  }, {threshold:.18});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target, target = parseInt(el.dataset.target, 10);
+      cio.unobserve(el);
+      if (reduced) { el.textContent = target.toLocaleString(); return; }
+      var t0 = null, dur = 1400;
+      var tick = function(ts){
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }, {threshold:.4});
+  document.querySelectorAll(".count").forEach(function(el){ cio.observe(el); });
+
+  document.getElementById("pagetop").addEventListener("click", function(){
+    window.scrollTo({top:0, behavior: reduced ? "auto" : "smooth"});
+  });
+})();
+</script>
+</body>
+</html>

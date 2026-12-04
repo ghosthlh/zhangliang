@@ -1,0 +1,1969 @@
+{
+ "url": "http://127.0.0.1:8092/design-demo/D_standard/index.html",
+ "at": "2026-11-22T15:27:07.620Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 11,
+   "filled": [
+    1,
+    0.77,
+    0.21,
+    0.23,
+    1,
+    0.49,
+    0.31,
+    0.77,
+    0.43,
+    0.8,
+    0.79
+   ],
+   "motion": {
+    "elements": 42,
+    "css": 0,
+    "transitions": 42,
+    "scripted": 0,
+    "videos": 1,
+    "playingVideos": 1
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 9104,
+     "screens": 10.1,
+     "words": 134,
+     "img": 29,
+     "video": 1,
+     "canvas": 0,
+     "svg": 15,
+     "sections": 10,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 21,
+     "videoCount": 1,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero-bowl.jpg",
+      "soup-mala.webp",
+      "soup-tomato.webp",
+      "soup-kinoko.webp",
+      "soup-tomyam.webp",
+      "soup-golden.webp",
+      "soup-xiangguo.webp",
+      "banmen-gold.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "自分だけの 一杯を、 あたたかく。",
+     "words": 3,
+     "chars": 17,
+     "lines": 3,
+     "size": 56,
+     "vw": 3.9,
+     "font": "Noto Sans JP",
+     "weight": 900,
+     "tracking": 0.06,
+     "leading": 1.45,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.33,
+     "top": 192,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "自分だけの 一杯を、 あたたかく。",
+     "words": 3,
+     "lines": 3,
+     "size": 56,
+     "font": "Noto Sans JP"
+    },
+    "headings": [
+     {
+      "text": "自分だけの 一杯を、 あたたかく。",
+      "words": 3,
+      "chars": 17,
+      "lines": 3,
+      "size": 56,
+      "vw": 3.9,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.06,
+      "leading": 1.45,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 192,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "スープを選ぶ",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 783,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "麻辣",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 34,
+      "vw": 2.4,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.01,
+      "leading": 1.4,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.05,
+      "top": 1041,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "一杯の中の、こだわり",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.38,
+      "top": 1757,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "毎朝、牛骨を炊く ところから。",
+      "words": 2,
+      "chars": 15,
+      "lines": 2,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.04,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.34,
+      "top": 3866,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "はじめての方へ：食べ方",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 4305,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "2008年の一杯から、 日本の街角へ。",
+      "words": 2,
+      "chars": 19,
+      "lines": 2,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.39,
+      "top": 5155,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "20",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.01,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.03,
+      "top": 5387,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "180",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.01,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.05,
+      "top": 5387,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "6",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.01,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.02,
+      "top": 5387,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "社会への取り組み",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 5804,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "店舗情報",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.04,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.34,
+      "top": 6659,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "お知らせ",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 7349,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "一緒に広げませんか",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 8270,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 14,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 4,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Noto Sans JP",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      17,
+      20,
+      32,
+      34,
+      36,
+      56
+     ],
+     "sizeCount": 10,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 56,
+      "vw": 3.9,
+      "font": "Noto Sans JP",
+      "text": "自分だけのを、あたたかく。"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0.09,
+     "smallText": 9
+    },
+    "eyebrows": [
+     {
+      "text": "チョウリョウマーラータン",
+      "above": "自分だけの 一杯を、 あたたかく。",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 158
+     },
+     {
+      "text": "スープ",
+      "above": "スープを選ぶ",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 750
+     },
+     {
+      "text": "ストーリー",
+      "above": "2008年の一杯から、 日本の街角へ。",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 5119
+     },
+     {
+      "text": "パートナー募集",
+      "above": "一緒に広げませんか",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 15,
+      "top": 8235
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f7f4ef",
+       "top": 74,
+       "hsl": {
+        "h": 38,
+        "s": 0.33,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 1623,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#26221e",
+       "top": 8732,
+       "hsl": {
+        "h": 30,
+        "s": 0.12,
+        "l": 0.13
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#6e655c",
+       "share": 0.46
+      },
+      {
+       "color": "#2b2723",
+       "share": 0.33
+      },
+      {
+       "color": "#9c9284",
+       "share": 0.06
+      },
+      {
+       "color": "#bf3510",
+       "share": 0.04
+      },
+      {
+       "color": "#877d6f",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#2b2723"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "お問い合わせ",
+      "メニューを見る",
+      "近くのお店を探す"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 1,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 11,
+     "hairlineSamples": [
+      "header.site-header 1440px",
+      "dl.soup-meta 508px",
+      "div 508px",
+      "div 508px",
+      "div 508px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 14,
+     "boxRadius": 12,
+     "squareMedia": 7,
+     "roundedMedia": 14,
+     "mediaRadius": 12,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 4397
+      },
+      {
+       "count": 3,
+       "iconTopped": false,
+       "rounded": true,
+       "top": 5934
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.13
+     }
+    ],
+    "nav": {
+     "links": 12,
+     "fixed": true,
+     "height": 74,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "noto sans jp"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 9104,
+    "margins": {
+     "left": 184,
+     "right": 184
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 74,
+      "height": 565,
+      "words": 9,
+      "media": 1,
+      "middle": 76,
+      "heading": {
+       "text": "自分だけの",
+       "size": 56,
+       "tag": "h1"
+      },
+      "left": 184,
+      "right": 184,
+      "textLeft": 184,
+      "textRight": 788,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#soup.sec.soup",
+      "tag": "section",
+      "top": 639,
+      "height": 984,
+      "words": 22,
+      "media": 1,
+      "middle": 10,
+      "heading": {
+       "text": "麻辣",
+       "size": 34,
+       "tag": "h3"
+      },
+      "left": 184,
+      "right": 195,
+      "textLeft": 184,
+      "textRight": 195,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#kodawari.kodawari.scatter",
+      "tag": "section",
+      "top": 1623,
+      "height": 2070,
+      "words": 1,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "一杯の中の、こだわり",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 450,
+      "right": 450,
+      "textLeft": 552,
+      "textRight": 552,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section.kv",
+      "tag": "section",
+      "top": 3693,
+      "height": 508,
+      "words": 3,
+      "media": 1,
+      "middle": 56,
+      "heading": {
+       "text": "毎朝、牛骨を炊く",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 184,
+      "right": 351,
+      "textLeft": 773,
+      "textRight": 351,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#howto.sec.howto",
+      "tag": "section",
+      "top": 4201,
+      "height": 812,
+      "words": 11,
+      "media": 3,
+      "middle": 21,
+      "heading": {
+       "text": "はじめての方へ：食べ方",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 184,
+      "right": 198,
+      "textLeft": 184,
+      "textRight": 259,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#story.sec.story",
+      "tag": "section",
+      "top": 5012,
+      "height": 688,
+      "words": 12,
+      "media": 1,
+      "middle": 56,
+      "heading": {
+       "text": "20",
+       "size": 36,
+       "tag": "span"
+      },
+      "left": 184,
+      "right": 198,
+      "textLeft": 697,
+      "textRight": 198,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#social.sec",
+      "tag": "section",
+      "top": 5700,
+      "height": 763,
+      "words": 11,
+      "media": 3,
+      "middle": 22,
+      "heading": {
+       "text": "社会への取り組み",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 184,
+      "right": 184,
+      "textLeft": 184,
+      "textRight": 261,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#stores.sec.stores",
+      "tag": "section",
+      "top": 6463,
+      "height": 782,
+      "words": 13,
+      "media": 1,
+      "middle": 90,
+      "heading": {
+       "text": "店舗情報",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 218,
+      "right": 188,
+      "textLeft": 305,
+      "textRight": 188,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#news.sec.news",
+      "tag": "section",
+      "top": 7245,
+      "height": 831,
+      "words": 14,
+      "media": 3,
+      "middle": 22,
+      "heading": {
+       "text": "お知らせ",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 184,
+      "right": 184,
+      "textLeft": 184,
+      "textRight": 216,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#franchise.fc",
+      "tag": "section",
+      "top": 8076,
+      "height": 552,
+      "words": 4,
+      "media": 1,
+      "middle": 54,
+      "heading": {
+       "text": "一緒に広げませんか",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 236,
+      "right": 184,
+      "textLeft": 236,
+      "textRight": 693,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 8732,
+      "height": 372,
+      "words": 15,
+      "media": 0,
+      "middle": 85,
+      "heading": null,
+      "left": 184,
+      "right": 184,
+      "textLeft": 184,
+      "textRight": 184,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "自分だけの 一杯を、 あたたかく。",
+      "size": 56,
+      "top": 192,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 184,
+      "n": 7
+     },
+     {
+      "x": 773,
+      "n": 3
+     },
+     {
+      "x": 697,
+      "n": 2
+     },
+     {
+      "x": 236,
+      "n": 1
+     },
+     {
+      "x": 297,
+      "n": 1
+     },
+     {
+      "x": 748,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 15,
+    "bodySize": 15,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0.19,
+    "voidBox": {
+     "x": 420,
+     "y": 660,
+     "w": 1020,
+     "h": 240
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 12,
+   "filled": [
+    0.96,
+    0.97,
+    0.53,
+    0.65,
+    0.84,
+    0.66,
+    0.53,
+    0.64,
+    0.58,
+    0.86,
+    0.71,
+    0.73
+   ],
+   "motion": {
+    "elements": 42,
+    "css": 0,
+    "transitions": 42,
+    "scripted": 0,
+    "videos": 1,
+    "playingVideos": 1
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 11253,
+     "screens": 13.3,
+     "words": 126,
+     "img": 29,
+     "video": 1,
+     "canvas": 0,
+     "svg": 15,
+     "sections": 10,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 21,
+     "videoCount": 1,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "hero-bowl.jpg",
+      "soup-mala.webp",
+      "soup-tomato.webp",
+      "soup-kinoko.webp",
+      "soup-tomyam.webp",
+      "soup-golden.webp",
+      "soup-xiangguo.webp",
+      "banmen-gold.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "自分だけの 一杯を、 あたたかく。",
+     "words": 3,
+     "chars": 17,
+     "lines": 3,
+     "size": 34,
+     "vw": 8.7,
+     "font": "Noto Sans JP",
+     "weight": 900,
+     "tracking": 0.06,
+     "leading": 1.45,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.91,
+     "top": 409,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "自分だけの 一杯を、 あたたかく。",
+     "words": 3,
+     "lines": 3,
+     "size": 34,
+     "font": "Noto Sans JP"
+    },
+    "headings": [
+     {
+      "text": "自分だけの 一杯を、 あたたかく。",
+      "words": 3,
+      "chars": 17,
+      "lines": 3,
+      "size": 34,
+      "vw": 8.7,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.06,
+      "leading": 1.45,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 409,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "スープを選ぶ",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 952,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "麻辣",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 26,
+      "vw": 6.7,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.01,
+      "leading": 1.4,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.13,
+      "top": 1626,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "一杯の中の、こだわり",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 2153,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "毎朝、牛骨を炊く ところから。",
+      "words": 2,
+      "chars": 15,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.04,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 3246,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "はじめての方へ：食べ方",
+      "words": 1,
+      "chars": 11,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 3505,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "2008年の一杯から、 日本の街角へ。",
+      "words": 2,
+      "chars": 19,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 5383,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "20",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.01,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "left",
+      "widthRatio": 0.07,
+      "top": 5612,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "180",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.01,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.1,
+      "top": 5612,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "6",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.01,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "right",
+      "widthRatio": 0.03,
+      "top": 5612,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "社会への取り組み",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 5926,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "店舗情報",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.04,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 7869,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "お知らせ",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.5,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 8405,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "一緒に広げませんか",
+      "words": 1,
+      "chars": 9,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Noto Sans JP",
+      "weight": 900,
+      "tracking": 0.05,
+      "leading": 1.9,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 10291,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 14,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 4,
+     "medianWords": 1,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Noto Sans JP",
+       "share": 1,
+       "mono": false
+      }
+     ],
+     "familyCount": 1,
+     "sizes": [
+      12,
+      13,
+      14,
+      15,
+      17,
+      22,
+      24,
+      26,
+      34
+     ],
+     "sizeCount": 9,
+     "notLoaded": [],
+     "body": null,
+     "measureChars": null,
+     "max": {
+      "size": 34,
+      "vw": 8.7,
+      "font": "Noto Sans JP",
+      "text": "自分だけのを、あたたかく。"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.03,
+     "centerShare": 0.12,
+     "smallText": 9
+    },
+    "eyebrows": [
+     {
+      "text": "チョウリョウマーラータン",
+      "above": "自分だけの 一杯を、 あたたかく。",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 374
+     },
+     {
+      "text": "スープ",
+      "above": "スープを選ぶ",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 919
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#ffffff",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 1
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#f7f4ef",
+       "top": 73,
+       "hsl": {
+        "h": 38,
+        "s": 0.33,
+        "l": 0.95
+       }
+      },
+      {
+       "color": "#fdf2ef",
+       "top": 1245,
+       "hsl": {
+        "h": 13,
+        "s": 0.78,
+        "l": 0.96
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 2153,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#26221e",
+       "top": 10661,
+       "hsl": {
+        "h": 30,
+        "s": 0.12,
+        "l": 0.13
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#6e655c",
+       "share": 0.48
+      },
+      {
+       "color": "#2b2723",
+       "share": 0.32
+      },
+      {
+       "color": "#9c9284",
+       "share": 0.06
+      },
+      {
+       "color": "#bf3510",
+       "share": 0.04
+      },
+      {
+       "color": "#877d6f",
+       "share": 0.04
+      }
+     ],
+     "button": {
+      "bg": "#ffffff",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 1
+      },
+      "fg": "#2b2723"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 15,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 50,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "メニューを見る",
+      "近くのお店を探す"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 9,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "div.scatter-bowl → rgb(255, 255, 255) 0px 0px 0px 10px",
+      "svg → rgb(232, 225, 215) 0px 0px 0px 1.5px, rgba(43, 39, 35, 0.25) 0px 10px 22px -10px",
+      "svg → rgb(232, 225, 215) 0px 0px 0px 1.5px, rgba(43, 39, 35, 0.25) 0px 10px 22px -10px",
+      "svg → rgb(232, 225, 215) 0px 0px 0px 1.5px, rgba(43, 39, 35, 0.25) 0px 10px 22px -10px"
+     ],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 11,
+     "hairlineSamples": [
+      "header.site-header 390px",
+      "dl.soup-meta 354px",
+      "div 354px",
+      "div 354px",
+      "div 354px"
+     ],
+     "outlinedBoxes": 0,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 14,
+     "boxRadius": 12,
+     "squareMedia": 7,
+     "roundedMedia": 14,
+     "mediaRadius": 12,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.24
+     }
+    ],
+    "nav": {
+     "links": 3,
+     "fixed": true,
+     "height": 73,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "noto sans jp"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 11253,
+    "margins": {
+     "left": 18,
+     "right": 18
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 73,
+      "height": 774,
+      "words": 9,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "自分だけの",
+       "size": 34,
+       "tag": "h1"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 18,
+      "textRight": 25,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#soup.sec.soup",
+      "tag": "section",
+      "top": 847,
+      "height": 1306,
+      "words": 22,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "スープを選ぶ",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 18,
+      "textRight": 26,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#kodawari.kodawari.scatter",
+      "tag": "section",
+      "top": 2153,
+      "height": 802,
+      "words": 9,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "一杯の中の、こだわり",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 55,
+      "right": 35,
+      "textLeft": 58,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.kv",
+      "tag": "section",
+      "top": 2955,
+      "height": 486,
+      "words": 3,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "毎朝、牛骨を炊く",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 18,
+      "textRight": 67,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#howto.sec.howto",
+      "tag": "section",
+      "top": 3441,
+      "height": 1530,
+      "words": 11,
+      "media": 3,
+      "middle": 0,
+      "heading": {
+       "text": "はじめての方へ：食べ方",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 22,
+      "textLeft": 18,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#story.sec.story",
+      "tag": "section",
+      "top": 4971,
+      "height": 892,
+      "words": 12,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "2008年の一杯から、",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 18,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#social.sec",
+      "tag": "section",
+      "top": 5862,
+      "height": 1524,
+      "words": 11,
+      "media": 3,
+      "middle": 0,
+      "heading": {
+       "text": "社会への取り組み",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 18,
+      "textRight": 53,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#stores.sec.stores",
+      "tag": "section",
+      "top": 7386,
+      "height": 933,
+      "words": 13,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "店舗情報",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 22,
+      "textLeft": 18,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#news.sec.news",
+      "tag": "section",
+      "top": 8319,
+      "height": 1622,
+      "words": 13,
+      "media": 3,
+      "middle": 0,
+      "heading": null,
+      "left": 18,
+      "right": 18,
+      "textLeft": 36,
+      "textRight": 45,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#franchise.fc",
+      "tag": "section",
+      "top": 9941,
+      "height": 656,
+      "words": 4,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "一緒に広げませんか",
+       "size": 24,
+       "tag": "h2"
+      },
+      "left": 18,
+      "right": 18,
+      "textLeft": 46,
+      "textRight": 51,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.site-footer",
+      "tag": "footer",
+      "top": 10661,
+      "height": 592,
+      "words": 15,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 24,
+      "right": 27,
+      "textLeft": 24,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "自分だけの 一杯を、 あたたかく。",
+      "size": 34,
+      "top": 409,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 18,
+      "n": 12
+     },
+     {
+      "x": 46,
+      "n": 1
+     },
+     {
+      "x": 87,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 14,
+    "bodySize": 15,
+    "stage": false,
+    "explains": false,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "1 headline(s) wrap past two lines at 1440px: \"自分だけの 一杯を、 あたたかく。\" → 3 lines (3 words, 56px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "4 eyebrow/kicker label(s) above headings: \"チョウリョウマーラータン\" above \"自分だけの 一杯を、 あたたかく。\"; \"スープ\" above \"スープを選ぶ\"; \"ストーリー\" above \"2008年の一杯から、 日本の街角へ。\"; \"パートナー募集\" above \"一緒に広げませんか\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "11 thin rule(s)/divider line(s): header.site-header 1440px | dl.soup-meta 508px | div 508px | div 508px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "card-rows",
+   "width": 1440,
+   "message": "2 rows of identical boxed cards.",
+   "fix": "Vary the composition; not every section is a card grid."
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (section #f7f4ef).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "10 different font sizes (12, 13, 14, 15, 17, 20, 32, 34, 36, 56).",
+   "fix": "A page needs about five: display, heading, lead, body, small."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "9 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "focal-point",
+   "width": 1440,
+   "message": "The first screen has no dominant element: the largest type is 56px (3.9vw) and no single picture holds a third of the viewport.",
+   "fix": "Make one thing lead: the headline at display size, or one large picture. A grid of many small pictures is not one thing; in blind tests jurors marked a first screen without a headline down every time. On the strongest studied sites the largest type has a median of 8.4vw."
+  },
+  {
+   "level": "WARN",
+   "id": "name-only-title",
+   "width": 1440,
+   "message": "The h1 is a bare name (\"自分だけの 一杯を、 あたたかく。\") and nothing else on the first screen says what this is.",
+   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "long-pin",
+   "width": 1440,
+   "message": "The same large text stays on screen for 3 screens in a row: \"一杯の中の、こだわり\"",
+   "fix": "A pinned element earns two screens, and something must change at each. Shorten the run or give every screen its own content."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"自分だけの 一杯を、 あたたかく。\" → 3 lines (3 words, 34px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 390,
+   "message": "9 box-shadow(s) on elements at rest: div.scatter-bowl → rgb(255, 255, 255) 0px 0px 0px 10px | svg → rgb(232, 225, 215) 0px 0px 0px 1.5px, rgba(43, 39, 35, 0.25) 0px 10px 22px -10px | svg → rgb(232, 225, 215) 0px 0px 0px 1.5px, rgba(43, 39, 35, 0.25) 0px 10px 22px -10px",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars)."
+  },
+  {
+   "level": "FAIL",
+   "id": "reduced-hidden",
+   "width": 1440,
+   "message": "With reduced motion requested, 3 text block(s) on the first screen stay invisible: \"スープ\", \"食べ方・価格\", \"アレルギー情報\"",
+   "fix": "Put every hidden starting state inside @media (prefers-reduced-motion: no-preference); the reduced page is the finished page (references/motion.md §8)."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\_src\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\_src\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\_src\\.taste-skill\\inspect\\desktop-page-02.jpg",
+    "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\_src\\.taste-skill\\inspect\\desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\_src\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\_src\\.taste-skill\\inspect\\mobile-page-01.jpg",
+    "C:\\Users\\a6460\\Documents\\Develop\\张亮\\design-demo\\_src\\.taste-skill\\inspect\\mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

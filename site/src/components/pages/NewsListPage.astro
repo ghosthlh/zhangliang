@@ -1,0 +1,41 @@
+---
+import { newsInCategory } from '../../data/select';
+import type { Locale, NewsCategoryKey } from '../../data/types';
+import { getPublishedContent } from '../../data/content';
+import { messages } from '../../i18n/messages';
+import { hrefFor } from '../../site/routes';
+import Breadcrumbs from '../site/Breadcrumbs.astro';
+import EmptyState from '../sections/EmptyState.astro';
+import NewsCard from '../sections/NewsCard.astro';
+import NewsCategoryNav from '../sections/NewsCategoryNav.astro';
+
+interface Props {
+  locale: Locale;
+  category?: NewsCategoryKey;
+}
+const { locale, category } = Astro.props;
+const content = await getPublishedContent(locale);
+const items = category ? newsInCategory(content.news, category) : content.news;
+const t = messages[locale];
+const categoryLabel = category ? t.newsPage.categories[category] : undefined;
+---
+<div class="page-intro">
+  <div class="shell">
+    <Breadcrumbs locale={locale} pageKey="news" current={categoryLabel} />
+    <h1>{t.headings.news}</h1>
+    <NewsCategoryNav locale={locale} current={category ?? 'index'} />
+    {categoryLabel && <h2>{categoryLabel}</h2>}
+    {items.length === 0 ? (
+      <EmptyState message={t.empty} />
+    ) : (
+      <ul class="record-list">
+        {items.map((entry) => (
+          <li>
+            <NewsCard locale={locale} entry={entry} heading={category ? 'h3' : 'h2'} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {category && <p><a href={hrefFor('news', locale)}>{t.newsPage.backToList}</a></p>}
+  </div>
+</div>

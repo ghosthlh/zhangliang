@@ -1,0 +1,60 @@
+---
+import type { ResponsibilityView } from '../../data/select';
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { hrefFor, sectionIds } from '../../site/routes';
+import EmptyState from './EmptyState.astro';
+import SampleFlag from './SampleFlag.astro';
+
+interface Props {
+  locale: Locale;
+  items: readonly ResponsibilityView[];
+  variant: 'summary' | 'detail';
+}
+const { locale, items, variant } = Astro.props;
+const t = messages[locale];
+const pageHref = hrefFor('sustainability', locale);
+---
+{variant === 'summary' ? (
+  <section id={sectionIds.responsibility} class="section" data-section={sectionIds.responsibility}>
+    <div class="shell">
+      <h2>{t.sections.responsibility}</h2>
+      <ul class="record-list">
+        {items.map((item) => (
+          <li>
+            <article>
+              <h3><a href={`${pageHref}#${item.id}`}>{item.title}</a></h3>
+              {item.summary ? <p>{item.summary}</p> : <EmptyState message={t.empty} />}
+              {item.approval === 'sample' && <SampleFlag label={t.sampleFlag} />}
+            </article>
+          </li>
+        ))}
+      </ul>
+      <p><a href={pageHref}>{t.nav.sustainability}</a></p>
+    </div>
+  </section>
+) : (
+  <div class="topic-list">
+    {items.map((item) => (
+      <section id={item.id} class="section" data-section={item.id}>
+        <div class="shell responsibility-card">
+          <figure class="media-frame media-frame--topic" data-media="responsibility">
+            <div class="media-canvas">
+              <svg viewBox="0 0 160 120" aria-hidden="true">
+                <rect x="8" y="8" width="144" height="104" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                <path d="M24 88h112M24 68h72" fill="none" stroke="currentColor" stroke-width="3"></path>
+              </svg>
+            </div>
+            <figcaption>{t.responsibility.mediaCaption}</figcaption>
+          </figure>
+          <div>
+            <h2>{item.title}</h2>
+            {item.summary ? <p>{item.summary}</p> : <EmptyState message={t.empty} />}
+            {item.summary && (item.body ? <p>{item.body}</p> : <p class="empty-state">{t.responsibility.longformPending}</p>)}
+            {item.approval === 'sample' && <SampleFlag label={t.sampleFlag} />}
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+)}

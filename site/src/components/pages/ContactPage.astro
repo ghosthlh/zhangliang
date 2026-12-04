@@ -1,0 +1,111 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { buildContactDrillScript, contactDrillMarkup, CONTACT_TYPES, type ContactDrillScriptCopy } from '../../site/contact';
+import { siteModeFromAstro } from '../../site/mode';
+import { hrefFor } from '../../site/routes';
+import SampleFlag from '../sections/SampleFlag.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = messages[locale];
+const drill = siteModeFromAstro() === 'local-preview';
+const drillCopy: ContactDrillScriptCopy = {
+  errors: t.contactDrill.errors,
+  samples: t.contactDrill.samples,
+  labels: {
+    type: t.contactDrill.typeLabel,
+    name: t.contactDrill.nameLabel,
+    reading: t.contactDrill.readingLabel,
+    email: t.contactDrill.emailLabel,
+    phone: t.contactDrill.phoneLabel,
+    company: t.contactDrill.companyLabel,
+    message: t.contactDrill.messageLabel,
+    demoRead: t.contactDrill.demoShort,
+  },
+  types: t.contactDrill.types,
+  companyEmpty: t.contactDrill.companyEmpty,
+  demoYes: t.contactDrill.demoYes,
+  done: t.contactDrill.done,
+};
+const drillMarkup = drill ? contactDrillMarkup(buildContactDrillScript(drillCopy)) : '';
+---
+<div class="page-intro">
+  <div class="shell">
+    <nav class="breadcrumbs" aria-label={t.breadcrumbLabel}>
+      <ol>
+        <li><a href={hrefFor('home', locale)}>{t.nav.home}</a></li>
+        <li aria-current="page">{t.headings.contact}</li>
+      </ol>
+    </nav>
+    <h1>{t.headings.contact}</h1>
+    {drill ? (
+      <>
+        <p class="status-note">{t.contactDrill.intro}</p>
+        <SampleFlag label={t.sampleFlag} />
+        <p>{t.contactDrill.sampleHint}</p>
+        <noscript><p>{t.contactDrill.scriptOff}</p></noscript>
+        <div id="contact-drill" class="contact-drill" hidden></div>
+        <template id="contact-drill-template">
+          <div data-panel="edit">
+            <p>{t.contactDrill.requiredNote}</p>
+            <div class="contact-fields">
+              <label>{t.contactDrill.typeLabel}
+                <select data-field="type" autocomplete="off">
+                  <option value="">{t.contactDrill.typePlaceholder}</option>
+                  {CONTACT_TYPES.map((type) => <option value={type}>{t.contactDrill.types[type]}</option>)}
+                </select>
+              </label>
+              <label>{t.contactDrill.nameLabel}
+                <input data-field="name" type="text" autocomplete="off" />
+              </label>
+              <label>{t.contactDrill.readingLabel}
+                <input data-field="reading" type="text" autocomplete="off" />
+              </label>
+              <label>{t.contactDrill.emailLabel}
+                <input data-field="email" type="text" inputmode="email" autocomplete="off" />
+              </label>
+              <label>{t.contactDrill.phoneLabel}
+                <input data-field="phone" type="text" inputmode="tel" autocomplete="off" />
+              </label>
+              <label>{t.contactDrill.companyLabel}
+                <input data-field="company" type="text" autocomplete="off" />
+              </label>
+              <label>{t.contactDrill.messageLabel}
+                <textarea data-field="message" autocomplete="off"></textarea>
+              </label>
+              <label class="contact-check">
+                <input data-field="demoRead" type="checkbox" autocomplete="off" />
+                <span>{t.contactDrill.demoLabel}</span>
+              </label>
+            </div>
+            <ul data-errors class="contact-error" hidden></ul>
+            <div class="contact-actions">
+              <button type="button" data-action="sample">{t.contactDrill.fillSample}</button>
+              <button type="button" data-action="review">{t.contactDrill.review}</button>
+            </div>
+          </div>
+          <div data-panel="confirm" hidden>
+            <h2 data-confirm-title tabindex="-1">{t.contactDrill.confirmTitle}</h2>
+            <dl data-summary></dl>
+            <div class="contact-actions">
+              <button type="button" data-action="back">{t.contactDrill.back}</button>
+              <button type="button" data-action="finish">{t.contactDrill.finish}</button>
+            </div>
+          </div>
+          <div data-panel="done" hidden>
+            <p data-done class="status-note" tabindex="-1"></p>
+          </div>
+        </template>
+        <div set:html={drillMarkup}></div>
+      </>
+    ) : (
+      <>
+        <p class="status-note">{t.contactStatus}</p>
+        <p>{t.contactClosed}</p>
+      </>
+    )}
+  </div>
+</div>

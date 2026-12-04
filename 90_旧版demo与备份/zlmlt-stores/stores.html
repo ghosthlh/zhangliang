@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>張亮麻辣燙 全日本店舗一覧</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, "Microsoft YaHei", sans-serif;
+            background-color: #ff8601;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.07) 0,
+                rgba(255, 255, 255, 0.07) 1px,
+                transparent 1px,
+                transparent 10px
+            );
+            margin: 0;
+            color: #fff;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: #fff;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .header-logo {
+            display: block;
+            height: 40px;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .header img {
+            height: 40px;
+            width: auto;
+            max-width: none;
+        }
+
+        @media screen and (max-width: 768px) {
+            .header-logo,
+            .header img {
+                height: 32px;
+            }
+        }
+
+        .menu-btn {
+            width: 40px;
+            height: 40px;
+            border: 0;
+            background: transparent;
+            padding: 8px;
+            padding-right: 0;
+            padding-left: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        @media screen and (max-width: 768px) {
+            .menu-btn {
+                width: 32px;
+                height: 32px;
+            }
+        }
+
+        .menu-btn span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: #222;
+            border-radius: 1px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        body.menu-open .menu-btn span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        body.menu-open .menu-btn span:nth-child(2) {
+            opacity: 0;
+        }
+
+        body.menu-open .menu-btn span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 30;
+        }
+
+        .menu-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: min(320px, 86vw);
+            height: 100%;
+            background: #fff;
+            color: #222;
+            z-index: 40;
+            transform: translateX(100%);
+            transition: transform 0.25s ease;
+            padding: 24px 20px;
+            box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+        }
+
+        body.menu-open .menu-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        body.menu-open .menu-panel {
+            transform: translateX(0);
+        }
+
+        .menu-title {
+            font-size: 13px;
+            color: #888;
+            margin: 8px 8px 16px;
+            letter-spacing: 0.06em;
+        }
+
+        .menu-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 10px;
+            color: #222;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .menu-list a::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            background: #ff8601;
+            transform: rotate(45deg);
+            flex-shrink: 0;
+        }
+
+        .menu-list a:hover {
+            color: #d35400;
+            background: #fff7f0;
+        }
+
+        .wrap {
+            max-width: 2000px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin: 0 0 8px;
+        }
+
+        .lead {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 13px;
+            margin: 0 0 28px;
+        }
+
+        .region-block {
+            scroll-margin-top: 76px;
+        }
+
+        .region {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 40px 0 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .region::before {
+            content: "";
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            background: #fff;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        .region-block:first-of-type .region {
+            margin-top: 0;
+        }
+
+        .prefecture {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 18px 0 8px;
+        }
+
+        .prefecture::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            flex-shrink: 0;
+            background: #fff;
+            transform: rotate(45deg);
+            box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.35);
+        }
+
+        .store-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .store-card {
+            flex: 1 1 100%;
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.55;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+        }
+
+        @media (min-width: 700px) {
+            .store-card {
+                flex-basis: calc(50% - 6px);
+            }
+        }
+
+        @media (min-width: 1100px) {
+            .store-card {
+                flex-basis: calc(25% - 9px);
+            }
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        .store-name {
+            font-weight: 700;
+            color: #d35400;
+            margin-bottom: 6px;
+            font-size: 16px;
+        }
+
+        .store-note {
+            display: block;
+            font-weight: 500;
+            font-size: 12px;
+            color: #e67e22;
+            margin-top: 2px;
+        }
+
+        .store-address,
+        .store-phone {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            color: #555;
+        }
+
+        .store-address {
+            margin-bottom: 6px;
+        }
+
+        .store-address::before,
+        .store-phone::before {
+            content: "";
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin-top: 3px;
+            background: #c4c4c4;
+            -webkit-mask: center / contain no-repeat;
+            mask: center / contain no-repeat;
+        }
+
+        .store-address::before {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E");
+        }
+
+        .store-phone::before {
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.36 11.36 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.58 1 1 0 0 1-.24 1.01l-2.21 2.2z'/%3E%3C/svg%3E");
+            mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.36 11.36 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.58 1 1 0 0 1-.24 1.01l-2.21 2.2z'/%3E%3C/svg%3E");
+        }
+
+        .store-phone a {
+            color: #555;
+            text-decoration: none;
+        }
+
+        .store-phone a:hover {
+            color: #d35400;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <a class="header-logo" href="https://www.zlmlt.com" aria-label="張亮麻辣燙">
+        <img src="logo_jp.png" alt="張亮麻辣燙" width="1007" height="161">
+    </a>
+    <button class="menu-btn" type="button" aria-label="地域メニュー" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+</header>
+
+<div class="menu-overlay" hidden></div>
+<aside class="menu-panel" aria-hidden="true">
+    <div class="menu-title">地域から探す</div>
+    <ul class="menu-list">
+        <li><a href="#kanto">関東地域</a></li>
+        <li><a href="#chubu">中部地域</a></li>
+        <li><a href="#kinki">近畿地域</a></li>
+        <li><a href="#kyushu">九州地域</a></li>
+        <li><a href="#tohoku">東北地域</a></li>
+        <li><a href="#shikoku">四国地域</a></li>
+    </ul>
+</aside>
+
+<div class="wrap">
+    <h1>全日本店舗一覧</h1>
+    <p class="lead">関東・中部・近畿・九州</p>
+
+    <section class="region-block" id="kanto">
+        <h2 class="region">関東地域</h2>
+
+        <div class="prefecture">東京都</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　駒込本店</div>
+                <div class="store-address">〒170-0003 東京都豊島区駒込1-39-2 999ビル</div>
+                <div class="store-phone"><a href="tel:0369021820">03-6912-1828</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　大久保店</div>
+                <div class="store-address">〒169-0073 東京都新宿区百人町1-10-12 B1F</div>
+                <div class="store-phone"><a href="tel:0333713333">03-3371-3333</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　池袋店</div>
+                <div class="store-address">〒171-0021 東京都豊島区西池袋1-29-3 ロイヤル西池ビル7F</div>
+                <div class="store-phone"><a href="tel:0353927888">03-5392-7888</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　中野店</div>
+                <div class="store-address">〒164-0001 東京都中野区中野5丁目65-10 ヤマムロビル</div>
+                <div class="store-phone"><a href="tel:0369121828">03-6912-1828</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　新小岩店</div>
+                <div class="store-address">〒124-0023 東京都葛飾区東新小岩1丁目2-1 イーストワン新小岩</div>
+                <div class="store-phone"><a href="tel:0366576996">03-6657-6996</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　町田店</div>
+                <div class="store-address">〒194-0013 東京都町田市原町田4丁目7-18 田名屋ビル</div>
+                <div class="store-phone"><a href="tel:0428607867">042-860-7867</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　イオンモール多摩平の森店</div>
+                <div class="store-address">〒191-0062 東京都日野市多摩平2-4-1 1F</div>
+                <div class="store-phone"><a href="tel:05015390821">050-1539-0821</a></div>
+            </div>
+        </div>
+
+        <div class="prefecture">埼玉県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　越谷レイクタウンアウトレット店</div>
+                <div class="store-address">〒343-0828 埼玉県越谷市レイクタウン4丁目1-12</div>
+                <div class="store-phone"><a href="tel:0489409622">048-940-9622</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　西川口店</div>
+                <div class="store-address">〒332-0021 埼玉県川口市西川口1-24-3</div>
+                <div class="store-phone"><a href="tel:0482575678">048-257-5678</a></div>
+            </div>
+        </div>
+
+        <div class="prefecture">千葉県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　イオンモール八千代緑が丘店</div>
+                <div class="store-address">〒276-0049 千葉県八千代市緑が丘2-1-3</div>
+                <div class="store-phone"><a href="tel:0474585211">047-458-5211</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　イオンモール柏店</div>
+                <div class="store-address">〒277-0854 千葉県柏市豊町2-5-25</div>
+                <div class="store-phone"><a href="tel:0471928553">047-192-8553</a></div>
+            </div>
+        </div>
+
+        <div class="prefecture">神奈川県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　横浜中華街大通店</div>
+                <div class="store-address">〒231-0023 神奈川県横浜市中区山下町149</div>
+                <div class="store-phone"><a href="tel:08062888888">080-6288-8888</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　横浜関内店</div>
+                <div class="store-address">〒231-0045 神奈川県横浜市中区伊勢佐木町2丁目67番1-2</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="region-block" id="chubu">
+        <h2 class="region">中部地域</h2>
+        <div class="prefecture">愛知県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　名古屋大須店</div>
+                <div class="store-address">〒460-0011 愛知県名古屋市中区大須3-27-12</div>
+                <div class="store-phone"><a href="tel:0522535815">052-253-5815</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="region-block" id="kinki">
+        <h2 class="region">近畿地域</h2>
+        <div class="prefecture">兵庫県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　神戸南京町店</div>
+                <div class="store-address">〒650-0022 兵庫県神戸市中央区元町通1-2-1</div>
+                <div class="store-phone"><a href="tel:0789777207">078-977-7207</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　三宮店</div>
+                <div class="store-address">〒650-0011 兵庫県神戸市中央区下山手通2-10-4 SHINMICHI BLDG 1F</div>
+                <div class="store-phone"><a href="tel:0783357857">078-335-7857</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　三宮高架下店</div>
+                <div class="store-address">〒650-0012 兵庫県神戸市中央区北長狭通1-31-5 JR三ノ宮高架下</div>
+            </div>
+        </div>
+
+        <div class="prefecture">大阪府</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">
+                    張亮麻辣燙　大阪店
+                    <span class="store-note">オープン準備中</span>
+                </div>
+                <div class="store-address">準備中</div>
+                <div class="store-phone">未定</div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">
+                    張亮麻辣燙　心斎橋店
+                    <span class="store-note">オープン準備中</span>
+                </div>
+                <div class="store-address">準備中</div>
+                <div class="store-phone">未定</div>
+            </div>
+        </div>
+
+        <div class="prefecture">和歌山県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　和歌山イオン店</div>
+                <div class="store-address">〒640-8454 和歌山県和歌山市ふじと台23 イオンモール和歌山</div>
+                <div class="store-phone"><a href="tel:0734946522">073-494-6522</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="region-block" id="kyushu">
+        <h2 class="region">九州地域</h2>
+        <div class="prefecture">熊本県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　新市街店</div>
+                <div class="store-address">〒860-0803 熊本県熊本市中央区新市街6-14</div>
+                <div class="store-phone"><a href="tel:05056021779">050-5602-1779</a></div>
+            </div>
+            <div class="store-card">
+                <div class="store-name">
+                    張亮麻辣燙　HAB@店
+                    <span class="store-note">オープン準備中</span>
+                </div>
+                <div class="store-address">準備中</div>
+                <div class="store-phone">未定</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="region-block" id="tohoku">
+        <h2 class="region">東北地域</h2>
+        <div class="prefecture">宮城県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">張亮麻辣燙　仙台商店街店</div>
+                <div class="store-address">〒980-0021 宮城県仙台市青葉区中央2丁目6-6 KOTOBUKIビル 1F-南</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="region-block" id="shikoku">
+        <h2 class="region">四国地域</h2>
+        <div class="prefecture">徳島県</div>
+        <div class="store-grid">
+            <div class="store-card">
+                <div class="store-name">
+                    張亮麻辣燙　イオンモール店
+                    <span class="store-note">オープン準備中</span>
+                </div>
+                <div class="store-address">準備中</div>
+                <div class="store-phone">未定</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        運用会社：張亮株式会社　東京都豊島区駒込１丁目３９−２−３０１<br>
+        © Chouryou Co., Ltd. All Rights Reserved.
+    </div>
+</div>
+
+<script>
+    (function () {
+        var body = document.body;
+        var btn = document.querySelector(".menu-btn");
+        var overlay = document.querySelector(".menu-overlay");
+        var panel = document.querySelector(".menu-panel");
+
+        document.querySelectorAll(".store-card").forEach(function (card) {
+            if (card.querySelector(".store-note")) card.classList.add("is-hidden");
+        });
+
+        document.querySelectorAll(".store-grid").forEach(function (grid) {
+            if (!grid.querySelector(".store-card:not(.is-hidden)")) {
+                grid.classList.add("is-hidden");
+                var prev = grid.previousElementSibling;
+                if (prev && prev.classList.contains("prefecture")) {
+                    prev.classList.add("is-hidden");
+                }
+            }
+        });
+
+        document.querySelectorAll(".region-block").forEach(function (section) {
+            if (!section.querySelector(".store-card:not(.is-hidden)")) {
+                section.classList.add("is-hidden");
+            }
+        });
+
+        document.querySelectorAll(".menu-list a").forEach(function (link) {
+            var target = document.querySelector(link.getAttribute("href"));
+            if (!target || target.classList.contains("is-hidden")) {
+                link.parentElement.classList.add("is-hidden");
+            }
+        });
+
+        function openMenu() {
+            body.classList.add("menu-open");
+            overlay.hidden = false;
+            panel.setAttribute("aria-hidden", "false");
+            btn.setAttribute("aria-expanded", "true");
+        }
+
+        function closeMenu() {
+            body.classList.remove("menu-open");
+            overlay.hidden = true;
+            panel.setAttribute("aria-hidden", "true");
+            btn.setAttribute("aria-expanded", "false");
+        }
+
+        function toggleMenu() {
+            if (body.classList.contains("menu-open")) closeMenu();
+            else openMenu();
+        }
+
+        btn.addEventListener("click", toggleMenu);
+        overlay.addEventListener("click", closeMenu);
+
+        panel.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                var id = link.getAttribute("href");
+                var target = id && document.querySelector(id);
+                if (!target) return;
+                e.preventDefault();
+                closeMenu();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") closeMenu();
+        });
+    })();
+</script>
+</body>
+</html>

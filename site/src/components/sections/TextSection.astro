@@ -1,0 +1,15 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  message: string;
+  tone?: 'empty' | 'status';
+}
+const { id, title, message, tone = 'empty' } = Astro.props;
+---
+<section id={id} class="section" data-section={id}>
+  <div class="shell">
+    <h2>{title}</h2>
+    <p class={tone === 'status' ? 'status-note' : 'empty-state'}>{message}</p>
+  </div>
+</section>

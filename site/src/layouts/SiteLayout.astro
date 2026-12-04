@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../data/types';
+import { loadNews } from '../data/content';
+import { messages } from '../i18n/messages';
+import type { LayoutPageKey, NewsView } from '../site/routes';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SkipLink from '../components/site/SkipLink.astro';
+
+interface Props {
+  locale: Locale;
+  pageKey: LayoutPageKey;
+  newsView?: NewsView;
+  documentTitle?: string;
+  documentDescription?: string;
+}
+const { locale, pageKey, newsView, documentTitle, documentDescription } = Astro.props;
+await loadNews();
+const t = messages[locale];
+const meta = t.meta[pageKey];
+const title = documentTitle ?? meta.title;
+const description = documentDescription ?? meta.description;
+const htmlLang = locale;
+---
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16" />
+  </head>
+  <body>
+    <SkipLink label={t.skip} />
+    <SiteHeader locale={locale} pageKey={pageKey} newsView={newsView} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} pageKey={pageKey} />
+  </body>
+</html>

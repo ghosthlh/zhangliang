@@ -1,0 +1,13 @@
+---
+import type { Locale } from '../../data/types';
+import { messages } from '../../i18n/messages';
+import { sectionIds } from '../../site/routes';
+import TextSection from './TextSection.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = messages[locale];
+---
+<TextSection id={sectionIds.company} title={t.sections.company} message={t.empty} />
