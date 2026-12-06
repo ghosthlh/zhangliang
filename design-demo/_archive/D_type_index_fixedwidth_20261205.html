@@ -1228,7 +1228,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
 .fc-grid.is-light .fc-body p,.fc-grid.is-light .fc-note{color:var(--sub)}
 .fc-grid.is-light .fc-note a{color:var(--shu)}
 
-/* F homepage — vertical headings, wide photographs and a warm paper ground */
+/* F_akari homepage sections */
+
 .f-home{
   --home-edge:max(var(--gutter), calc((100% - 1400px) / 2));
   --home-space:clamp(64px, 8vw, 120px);
@@ -1258,103 +1259,20 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
   padding-bottom:4px;
   font-size:clamp(14px, 1.35vw, 19px);
 }
-
-/* Hero */
-.f-home .hero{display:block;min-height:0}
-.f-home .hero-visual{
-  position:relative;
-  height:clamp(470px, calc(100svh - var(--hd-h, 69px) - 72px), 920px);
-  isolation:isolate;
-}
-.f-home .hero-img{position:absolute;inset:0;height:auto;background:#c45d2c}
-.f-home .hero-img img{object-position:50% 54%;animation:none}
-.f-home .hero-img::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(270deg, rgba(48,20,7,.48), transparent 44%);
-  pointer-events:none;
-}
-.f-home .hero-text{
-  position:absolute;
-  inset:0 var(--home-edge) 0 auto;
-  display:grid;
-  place-items:center;
-  width:auto;
-  margin:0;
-  padding:0;
-  background:transparent;
-  box-shadow:none;
-}
-.f-home .hero h1{
-  writing-mode:vertical-rl;
-  text-wrap:nowrap;
-  font-size:clamp(34px, min(5.3vw, 7.6svh), 78px);
-  letter-spacing:.055em;
-  line-height:1.32;
-  color:#fff;
-  text-shadow:0 2px 12px rgba(53,21,8,.64);
-}
-.f-home .hero-bar{--bar:#fbf4eb;background:var(--bar)}
-.f-home .hero-bar-in{
-  min-height:72px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px 32px;
-  padding-block:10px;
-}
-.f-home .hero-bar p{font-size:var(--fs-15);text-wrap:pretty}
-.f-home .hero-btns{flex:none;flex-wrap:nowrap;margin:0;gap:10px}
-.f-home .hero-btns .btn{
-  min-height:44px;
-  padding-inline:clamp(12px, 1.5vw, 22px);
-  white-space:nowrap;
-  color:var(--ink);
-  background:var(--bar);
-  border-color:var(--line);
-}
-.f-home .hero-btns .btn::after{width:16px}
-.f-home .hero-btns .btn:hover{color:var(--shu);border-color:currentColor}
-
-@media (min-width:1100px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
-  .f-home .kodawari .home-heading{align-items:flex-start}
-  .f-home .kodawari .home-heading .lead{max-width:12em;font-size:var(--fs-15)}
-}
-
-/* Broth and how to order */
-.f-home .kv{isolation:auto;background:#f8eee0;color:var(--ink)}
-.f-home .kv::before,.f-home .kv::after{content:none}
-.f-home .kv-in{display:block;padding-block:var(--home-space)}
-.f-home .kv-frame,.f-home .kv-copy{width:min(100% - 30px, 1040px);margin-inline:auto}
-.f-home .kv-frame{position:relative}
-.f-home .kv-media video{filter:none}
-.f-home .kv .kv-media.has-poster::after{filter:none}
-.f-home .kv .home-title{
-  position:absolute;
-  z-index:2;
-  top:clamp(14px, 5vw, 72px);
-  right:clamp(-66px, -4.5vw, -30px);
-  text-shadow:0 0 4px var(--home-white);
-  -webkit-text-stroke:1.2px var(--home-white);
-  paint-order:stroke fill;
-}
-.f-home .kv-copy{margin-top:24px;max-width:44em;font-size:var(--fs-15);line-height:1.85;color:var(--sub)}
 .f-home .steps{
   grid-template-columns:minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
   gap:clamp(16px, 3vw, 52px);
   border:0;
   align-items:start;
 }
-.f-home .step,.f-home .step+.step{display:block;padding:0;border:0}
+.f-home .step,
+.f-home .step+.step{display:block;padding:0;border:0}
 .f-home .step:first-child{margin-top:clamp(12px, 4vw, 64px)}
 .f-home .step:last-child{margin-top:clamp(28px, 7vw, 104px)}
 .f-home .step-img{aspect-ratio:1.18;margin:8px 0 16px}
 .f-home .step:nth-child(2) .step-img{aspect-ratio:1.23}
 .f-home .step-n{font-size:var(--fs-20)}
 .f-home .price-band{margin-top:clamp(32px, 6vw, 88px)}
-
-/* Brand, store finder, news and closing sections */
 .f-home .story{margin-bottom:var(--home-space);background:var(--home-cream)}
 .f-home .story .story-grid{
   grid-template-columns:minmax(0, 1.15fr) minmax(0, .85fr);
@@ -1419,16 +1337,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
   .f-home .fc-img{min-height:280px}
 }
 @media (max-width:820px){
-  .f-home .hero-visual{height:clamp(420px, calc(86svh - var(--hd-h, 69px)), 700px)}
-  .f-home .hero-img img{object-position:44% 53%}
-  .f-home .hero-text{right:var(--gutter)}
-  .f-home .hero h1{font-size:clamp(34px, min(7vw, 7svh), 56px)}
-  .f-home .hero-bar-in{flex-wrap:wrap;gap:8px 20px}
-  .f-home .hero-bar p{font-size:var(--fs-14)}
-  .f-home .kv-frame,.f-home .kv-copy{width:calc(100% - 14px);margin-left:0}
-  .f-home .kv .home-title{right:-34px;font-size:clamp(23px, 5vw, 35px)}
-  .f-home .kv .kv-toggle{right:auto;left:10px}
-  .f-home .kv-copy{margin-top:22px}
   .f-home .story .story-grid{grid-template-columns:minmax(0, 1fr)}
   .f-home .story .story-photo{min-height:0;aspect-ratio:1.5}
   .f-home .story .story-v{flex-direction:row;gap:clamp(16px, 5vw, 48px);padding:32px var(--gutter)}
@@ -1441,34 +1349,275 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
   .f-home .fc-grid{grid-template-columns:minmax(0, 1fr)}
 }
 @media (max-width:560px){
-  .f-home .hero-visual{height:clamp(415px, calc(100svh - var(--hd-h, 69px) - 126px), 700px)}
-  .f-home .hero h1{font-size:clamp(34px, 10vw, 50px)}
-  .f-home .hero-text{right:clamp(16px, 5vw, 26px)}
-  .f-home .hero-bar-in{display:grid;grid-template-columns:minmax(0, 1fr);padding-block:12px}
-  .f-home .hero-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}
-  .f-home .hero-btns .btn{justify-content:space-between;gap:5px;padding-inline:9px}
-  .f-home .hero-btns .btn::after{width:10px}
   .f-home .steps{grid-template-columns:minmax(0,1fr);gap:28px}
-  .f-home .step:first-child,.f-home .step:last-child{margin:0}
+  .f-home .step:first-child,
+.f-home .step:last-child{margin:0}
   .f-home .step:first-child{width:88%}
   .f-home .step:last-child{width:82%;justify-self:end}
-  .f-home .step-img,.f-home .step:nth-child(2) .step-img{aspect-ratio:1.48}
+  .f-home .step-img,
+.f-home .step:nth-child(2) .step-img{aspect-ratio:1.48}
   .f-home .story .story-v .home-title{font-size:22px}
   .f-home .story .story-v .body p{line-height:1.85}
   .f-home .story .story-v .btn-line{padding-inline:12px;white-space:nowrap}
   .f-home .fc-img{min-height:0;aspect-ratio:1.4}
 }
 @media (prefers-reduced-motion:reduce){
-  .f-home .scatter-bowl:has(.bowl-f:last-child.is-loaded) .bowl-f:first-child{opacity:0!important}
   .f-home .marquee{overflow-x:auto;scroll-snap-type:x mandatory}
   .f-home .insta{animation:none}
   .f-home .insta li{scroll-snap-align:start}
 }
-@media (prefers-reduced-motion:reduce) and (min-width:1100px) and (min-height:700px){
-  .f-home #kodawari .scatter-stage{width:420px;--u:min(3.95px,.255vw);--uy:4px}
+
+/* F_akari_v2 hero, ingredients and broth */
+
+:root{--f2-bg:#F7F2EA;--f2-alt:#EFE7DB;--f2-r:8px;--f2-shadow:0 2px 16px rgba(70,45,20,.07);--f2-edge:max(var(--gutter),calc((100% - 1280px) / 2));--f2-sec:120px}
+.hero.f2-hero{display:block;min-height:0}
+.f2-hero-stage{position:relative;height:calc(100svh - var(--hd-h,80px) - 72px);min-height:480px;overflow:hidden}
+.f2-hero-stage::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,rgba(60,24,6,.34),rgba(60,24,6,0) 40%);pointer-events:none}
+.f2-hero .hero-img{position:absolute;inset:0;height:auto;margin:0}
+.f2-hero .hero-img .kv-toggle{left:24px;right:auto;bottom:24px}
+.hero h1.f2-hero-ttl{position:absolute;z-index:2;top:64px;right:calc(var(--gutter) + 16px);height:auto;margin:0;writing-mode:vertical-rl;color:#fff;font-size:var(--fs-hero);letter-spacing:.14em;line-height:1.6;text-shadow:0 2px 24px rgba(60,20,0,.35)}
+.f2-hero-bar{display:flex;align-items:stretch;justify-content:space-between;gap:24px;min-height:72px;background:var(--brand);color:#fff;padding-left:var(--gutter)}
+.f2-hero-bar p{align-self:center;font-size:var(--fs-14);letter-spacing:var(--ls-14);line-height:var(--lh-14);color:#fff}
+.hero-btns.f2-bar-btns{display:flex;flex-wrap:nowrap;gap:0}
+.f2-bar-btns a{display:flex;align-items:center;justify-content:space-between;gap:24px;min-width:220px;padding:0 32px;background:var(--brand);color:#fff;border-left:1px solid rgba(255,255,255,.4);font-family:var(--f-min);font-weight:500;font-size:var(--fs-14);letter-spacing:var(--ls-14);text-decoration:none;transition:background-color var(--dur-2) var(--ease-out)}
+.f2-bar-btns a span{width:24px;height:1px;background:currentColor;transition:transform var(--dur-3) var(--ease-out);transform-origin:0 50%}
+.f2-bar-btns a:hover{background:var(--brand-d)}
+.f2-bar-btns a:hover span{transform:scaleX(1.5)}
+.kodawari .ch>div{display:flex;align-items:flex-start;gap:12px}
+.kodawari .ch h2{writing-mode:vertical-rl;font-weight:600;font-size:var(--fs-h2);letter-spacing:.12em;line-height:1.4;margin:0}
+.kodawari .ch p.lead{writing-mode:vertical-rl;font-size:var(--fs-13);letter-spacing:.16em;line-height:1.8;padding-top:8px;max-width:none}
+.kodawari .ch .en-i{display:none}
+.f2-kv{background:linear-gradient(120deg,#F65A22,#FB8C5C);color:#fff;padding:var(--f2-sec) 0;overflow:hidden}
+.f2-kv-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,800px) minmax(0,1fr);align-items:center;max-width:1600px;margin:0 auto;padding:0 var(--gutter)}
+.f2-kv-body{justify-self:end;writing-mode:vertical-rl;height:320px;margin-right:48px;font-size:var(--fs-15);letter-spacing:.12em;line-height:2.2;color:rgba(255,255,255,.92)}
+.f2-kv-media{position:relative;margin:0;aspect-ratio:16/10;overflow:hidden;border-radius:var(--f2-r);box-shadow:0 32px 64px rgba(120,30,0,.22)}
+.f2-kv-media video{width:100%;height:100%;object-fit:cover;display:block}
+.f2-kv-media .kv-toggle{left:16px;right:auto}
+.f2-kv-ttl{position:relative;z-index:2;justify-self:start;margin:0 0 0 -88px;writing-mode:vertical-rl;font-family:var(--f-min);font-weight:600;font-size:var(--fs-hero);letter-spacing:.14em;line-height:1.6;color:#fff;text-shadow:0 4px 24px rgba(90,20,0,.35)}
+
+@media (max-width:1080px){
+  .f2-kv-body{display:none}
+  .f2-kv-in{grid-template-columns:minmax(0,1fr) auto}
 }
-@media (prefers-reduced-motion:reduce) and (width < 1100px), (prefers-reduced-motion:reduce) and (height < 700px){
-  .f-home .scatter-bowl{translate:-50% -50%}
+@media (max-width:760px){
+  :root{--f2-sec:72px}
+  .f2-hero-stage{height:72svh;min-height:440px}
+  .hero h1.f2-hero-ttl{top:40px;right:24px;font-size:var(--fs-hero);writing-mode:vertical-rl;text-align:start}
+  .f2-hero-bar{flex-direction:column;gap:0;padding:0}
+  .f2-hero-bar p{padding:16px 24px;font-size:var(--fs-13)}
+  .hero-btns.f2-bar-btns{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .f2-bar-btns a{min-width:0;min-height:56px;padding:0 16px;border-left:0;border-top:1px solid rgba(255,255,255,.4);font-size:var(--fs-13)}
+  .f2-bar-btns a+a{border-left:1px solid rgba(255,255,255,.4)}
+  .f2-kv-in{display:flex;flex-direction:column;padding:0 var(--gutter)}
+  .f2-kv-media{order:1;width:100%}
+  .f2-kv-ttl{order:2;align-self:flex-end;margin:-64px 8px 0 0;font-size:var(--fs-h2)}
+  .f2-kv-body{order:3;display:block;writing-mode:horizontal-tb;height:auto;margin:24px 0 0;letter-spacing:var(--ls-15);line-height:1.9}
+}
+/* ==== 2026-12-05 参考站反映（七八 / GREEN SPOON / 丸亀 / is-seimen）Claude版 ==== */
+.f-home{--d-base:#F8F3EA;--d-alt:#F1E9DB;--d-card:#FFFDF8;--d-line:rgba(47,39,35,.16);--d-shadow:0 4px 24px rgba(90,55,25,.08);--d-r:12px;--home-cream:var(--d-alt);--home-white:var(--d-base)}
+body{background:var(--d-base)}
+/* 段落の地色：米白と生成りを交互に（色の満版は牛骨の一段だけ） */
+.f-home .soup{background:var(--d-base)}
+.f-home .kodawari{background:var(--d-alt)}
+.f-home .howto,.f-home .howto.is-paper{background:var(--d-base)}
+.f-home .story{background:var(--d-alt);margin-bottom:0}
+.f-home .stores,.f-home .stores.is-paper{background:var(--d-base)}
+.f-home .news{background:var(--d-alt)}
+.f-home > .marquee:not(.d-band){background:var(--d-alt);margin:0;padding:0 0 64px}
+.f-home .social{background:var(--d-base)}
+.f-home .fc{background:var(--d-alt)}
+
+/* 竖排标题：横に小さなローマ字＋朱の点（is-seimen） */
+.f-home h2[data-en]{position:relative}
+.f-home h2[data-en]::after{content:attr(data-en);position:absolute;top:0;right:calc(100% + 8px);writing-mode:vertical-rl;font:500 13px/1 var(--f-min);letter-spacing:.28em;color:var(--brand);white-space:nowrap;padding-top:20px;background:radial-gradient(circle at 50% 4px,var(--brand) 3px,transparent 3.5px) no-repeat top center/8px 8px}
+.f-home .story .story-v h2[data-en]::after{right:auto;left:calc(100% + 8px)}
+.f-home .om-kicker::after{content:"SOUP";display:block;margin-top:8px;font:500 13px/1 var(--f-min);letter-spacing:.28em}
+.f-home .f2-kv-ttl[data-en]::after{color:#fff;background-image:radial-gradient(circle at 50% 4px,#fff 3px,transparent 3.5px);right:auto;left:calc(100% + 8px)}
+
+/* ローマ字の流れる帯（七八 Oshinagaki / GREEN SPOON） */
+.d-band{overflow:hidden;width:100%;background:var(--d-base);border-block:1px solid var(--d-line);padding:16px 0}
+.d-band.is-alt{background:var(--d-alt)}
+.d-band-track{display:flex;width:max-content;animation:dBand 48s linear infinite}
+.d-band-track span{flex:none;padding-right:48px;font:500 56px/1.1 var(--f-min);letter-spacing:.02em;color:var(--brand);white-space:nowrap}
+.d-band-track span i{font-style:normal;color:var(--ink);opacity:.8}
+.d-band-track span b{font-weight:500;display:inline-block;width:12px;height:12px;margin:0 32px;border-radius:50%;background:var(--brand);vertical-align:middle;opacity:.5}
+@keyframes dBand{to{transform:translateX(-50%)}}
+
+/* 食べ方：細い罫線の三分割（七八の枠） */
+.f-home .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--d-line);border-bottom:1px solid var(--d-line);align-items:stretch}
+.f-home .step,.f-home .step+.step{padding:24px 24px 48px;border:0}
+.f-home .step+.step{border-left:1px solid var(--d-line)}
+.f-home .step:first-child,.f-home .step:last-child{margin-top:0}
+.f-home .step-n{display:block;font-size:56px;line-height:1;font-weight:500;color:var(--brand)}
+.f-home .step-img,.f-home .step:nth-child(2) .step-img{aspect-ratio:4/3;margin:24px 0 16px;border-radius:8px;overflow:hidden}
+.f-home .price-band{margin-top:48px;background:var(--d-card);border-radius:var(--d-r)}
+/* 店の数字：罫線で区切る */
+.f-home .story-stats{border-top:1px solid var(--d-line)}
+/* お知らせ：写真つきカード三列（丸亀・GREEN SPOON） */
+.f-home .home-news-grid{align-items:start}
+.f-home .news-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border:0}
+.f-home .news-list>li{display:flex}
+.f-home .news-card{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;padding:0 0 24px;border:0;border-radius:var(--d-r);background:var(--d-card);box-shadow:var(--d-shadow);overflow:hidden}
+.f-home .news-card:hover{background:var(--d-card)}
+.f-home .nc-img{display:block;aspect-ratio:4/3;overflow:hidden;margin-bottom:8px}
+.f-home .nc-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform var(--dur-4) var(--ease-out)}
+.f-home .news-card:hover .nc-img img{transform:scale(1.04)}
+.f-home .nc-meta,.f-home .nc-ttl{padding-inline:24px}
+.f-home .home-news-content .news-all{margin-top:24px}
+/* 社会への取り組み：白いカード */
+.f-home .cards3{gap:24px}
+.f-home .s-card{padding:24px;border-radius:var(--d-r);background:var(--d-card);box-shadow:var(--d-shadow)}
+.f-home .s-kan{margin-bottom:16px}
+.f-home .s-img{aspect-ratio:4/3;border-radius:8px}
+.f-home .s-ttl{margin-top:16px}
+/* 角の丸みをそろえる */
+.f-home .insta a{border-radius:8px;overflow:hidden}
+.f-home .fc-grid{border-radius:var(--d-r);overflow:hidden;box-shadow:var(--d-shadow)}
+/* こだわり：固定スクロールを短く */
+@media (min-width:761px){.f-home .scatter:not([data-static]){height:170vh}}
+
+@media (max-width:960px){
+  .f-home .step,.f-home .step+.step{padding:24px 16px 48px}
+}
+@media (max-width:820px){
+  .f-home .news-list{grid-template-columns:minmax(0,1fr);gap:16px}
+  .f-home .news-card{display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto 1fr;gap:8px 16px;padding:0}
+  .f-home .nc-img{grid-row:1/3;aspect-ratio:1;height:100%;margin:0}
+  .f-home .nc-meta,.f-home .nc-ttl{padding:0 16px 0 0;grid-column:2}
+  .f-home .nc-meta{padding-top:16px}
+  .f-home .nc-ttl{padding-bottom:16px}
+}
+@media (max-width:760px){
+  .d-band{padding:8px 0}
+  .d-band-track span{font-size:40px;padding-right:24px}
+  .d-band-track span b{width:8px;height:8px;margin:0 16px}
+  .f-home h2[data-en]::after{font-size:13px;letter-spacing:.2em}
+  .f-home > .marquee:not(.d-band){padding-bottom:48px}
+}
+@media (max-width:560px){
+  .f-home .steps{grid-template-columns:minmax(0,1fr)}
+  .f-home .step:first-child,.f-home .step:last-child{width:auto;margin:0;justify-self:stretch}
+  .f-home .step,.f-home .step+.step{display:block;padding:24px 0;border-left:0}
+  .f-home .step+.step{border-top:1px solid var(--d-line)}
+  .f-home .step-n{font-size:40px}
+  .f-home .step-img,.f-home .step:nth-child(2) .step-img{aspect-ratio:3/2;margin:16px 0}
+  .f-home .s-card{padding:16px}
+  .f-home h2[data-en]::after{right:calc(100% + 4px)}
+  .f-home .story .story-v h2[data-en]::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){.d-band-track{animation:none}}
+/* ==== /2026-12-05 ==== */
+
+/* Guide and Story scroll layouts */
+#howto,#story {--reading-top:calc(var(--hd-h,72px) + 24px)}
+#howto .d-guide-layout {display:grid;gap:24px}
+#howto .home-heading {margin:0}
+#howto .steps {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  border:0;
+  max-width:960px;
+}
+#howto .step {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:16px;
+  min-width:0;
+  width:auto;
+  margin:0;
+  padding:16px;
+  border:1px solid var(--d-line);
+  border-radius:var(--d-r);
+  background:var(--d-card);
+  justify-self:stretch;
+}
+#howto .step-n {font-size:var(--fs-h2);color:var(--shu)}
+#howto .step .step-img {grid-area:auto;aspect-ratio:3/2;margin:0}
+#howto .step p {margin-top:8px}
+
+#story {overflow:clip;padding-block:64px}
+#story .d-story-stage {display:block}
+#story .d-story-view {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}
+#story .story-photo {min-height:0;aspect-ratio:4/3;border-radius:0 var(--d-r) var(--d-r) 0}
+#story .story-v {gap:24px;padding:0 var(--gutter) 0 32px;align-items:flex-start}
+#story .d-story-copy {flex:1;min-width:0;max-width:none}
+#story .d-story-chapters {display:grid;gap:24px}
+#story .d-story-chapter {min-width:0}
+#story .d-story-date {
+  margin-bottom:8px;
+  color:var(--shu);
+  font:500 var(--fs-h2)/1.15 var(--f-min);
+  font-variant-numeric:lining-nums tabular-nums;
+}
+#story .d-story-chapter p:not(.tiny) {margin-top:0;line-height:1.85}
+#story .story-stats {grid-template-columns:1.2fr 1fr 1fr;margin-top:24px;padding-block:16px 0}
+#story .story-stats .stat {min-width:0;padding:0 0 0 8px;border-color:var(--d-line)}
+#story .story-stats .stat:first-child {padding-left:0}
+#story .story-stats .stat b {margin:0;font-size:var(--fs-h3)}
+#story .story-stats .stat b small {font-size:var(--fs-13)}
+#story .story-stats .stat > span {margin-top:8px;font-size:var(--fs-13)}
+#story .story-stats .stat > span::before {width:16px;margin-bottom:8px}
+#story .story-stats .stat-note {margin-top:16px}
+#story .story-v .body .btn-line {margin-top:24px}
+
+@media (min-width:1024px) {
+  #howto .d-guide-layout {grid-template-columns:minmax(144px,1fr) minmax(0,3.6fr);gap:48px}
+  #howto .home-heading {
+    align-self:start;
+    flex-direction:column;
+    align-items:flex-start;
+    padding-left:24px;
+  }
+  #howto .step {
+    grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+    gap:0 24px;
+    align-items:center;
+    padding:0 16px 16px;
+  }
+  #howto .step-n {
+    display:flex;
+    align-items:center;
+    grid-column:1/-1;
+    min-height:48px;
+    font-size:var(--fs-h3);
+  }
+}
+@media (min-width:1024px) and (min-height:760px) and (prefers-reduced-motion:no-preference) {
+  #howto .home-heading {position:sticky;top:var(--reading-top)}
+  #howto .steps {isolation:isolate}
+  #howto .steps::after {content:"";height:128px}
+  #howto .step {position:sticky;top:calc(var(--reading-top) + var(--d-step-offset,0px))}
+  #howto .step:nth-child(2) {--d-step-offset:48px}
+  #howto .step:nth-child(3) {--d-step-offset:96px}
+
+  #story .d-story-stage[data-story-scroll]::after {content:"";display:block;height:clamp(360px,58svh,528px)}
+  #story [data-story-scroll] .d-story-view {position:sticky;top:var(--reading-top)}
+  #story [data-story-scroll] .story-photo {max-height:min(640px,calc(100svh - var(--reading-top) - 32px))}
+  #story [data-story-scroll] .d-story-chapters {gap:0}
+  #story [data-story-scroll] .d-story-chapter {
+    grid-area:1/1;
+    align-self:start;
+    opacity:0;
+    pointer-events:none;
+    user-select:none;
+    transition:opacity 260ms var(--ease-out);
+  }
+  #story [data-story-scroll] .d-story-chapter.is-current {z-index:1;opacity:1;pointer-events:auto;user-select:auto}
+}
+@media (max-width:820px) {
+  #story .d-story-view {grid-template-columns:minmax(0,1fr)}
+  #story .story-photo {aspect-ratio:3/2;border-radius:0}
+  #story .story-v {flex-direction:row-reverse;padding:24px var(--gutter) 0}
+}
+@media (max-width:760px) {
+  #story {padding-block:48px}
+  #story .story-v {gap:16px}
+  #story .story-stats {grid-template-columns:minmax(0,1fr)}
+  #story .story-stats .stat {display:flex;align-items:baseline;gap:8px;padding:8px 0;border:0}
+  #story .story-stats .stat b {font-size:var(--fs-h2);min-width:5rem}
+  #story .story-stats .stat > span {margin-top:0}
+  #story .story-stats .stat > span::before {display:none}
 }
 </style>
 </head>
@@ -1477,11 +1626,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
   <div class="hd-in">
     <a class="hd-logo" href="index.html"><img class="logo" src="../assets/img/logo_jp.png" alt="張亮麻辣燙 チョウリョウマーラータン" width="252" height="40"></a>
     <nav class="gnav" id="gnav" aria-label="グローバルナビゲーション">
-      <ul class="gnav-list"><li class="has-dd" data-dd><a href="menu.html" class="nav-a">メニュー</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-menu" aria-label="メニューの項目を開く"></button><ul class="dd" id="dd-menu"><li><a href="menu.html#menu-soup">スープと辛さ</a></li><li><a href="menu.html#zukan">食材図鑑</a></li><li><a href="menu.html#howto">食べ方・価格</a></li><li><a href="menu.html#allergy">アレルギー情報</a></li></ul></li><li><a href="#" class="nav-a" data-wip>店舗情報</a></li><li><a href="about.html" class="nav-a">張亮について</a></li><li><a href="#" class="nav-a" data-wip>社会への取り組み</a></li><li><a href="#" class="nav-a" data-wip>お知らせ</a></li></ul>
+      <ul class="gnav-list"><li class="has-dd" data-dd><a href="../F_akari/menu.html" class="nav-a">メニュー</a><button type="button" class="dd-btn" aria-expanded="false" aria-controls="dd-menu" aria-label="メニューの項目を開く"></button><ul class="dd" id="dd-menu"><li><a href="../F_akari/menu.html#menu-soup">スープと辛さ</a></li><li><a href="../F_akari/menu.html#zukan">食材図鑑</a></li><li><a href="../F_akari/menu.html#howto">食べ方・価格</a></li><li><a href="../F_akari/menu.html#allergy">アレルギー情報</a></li></ul></li><li><a href="#" class="nav-a" data-wip>店舗情報</a></li><li><a href="../F_akari/about.html" class="nav-a">張亮について</a></li><li><a href="#" class="nav-a" data-wip>社会への取り組み</a></li><li><a href="#" class="nav-a" data-wip>お知らせ</a></li></ul>
       <div class="hd-sub">
         <div class="lang" data-lang>
           <button type="button" class="lang-btn" aria-expanded="false" aria-controls="lang-menu" aria-label="言語を選択（現在：日本語）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>日本語</span><i aria-hidden="true"></i></button>
-          <ul class="lang-menu" id="lang-menu"><li><a lang="ja" aria-current="true">日本語</a></li><li><a lang="en" aria-disabled="true">English<small lang="ja">準備中</small></a></li><li><a lang="zh-CN" href="zh/index.html">中文</a></li></ul>
+          <ul class="lang-menu" id="lang-menu"><li><a lang="ja" aria-current="true">日本語</a></li><li><a lang="en" aria-disabled="true">English<small lang="ja">準備中</small></a></li><li><a lang="zh-CN" aria-disabled="true">中文<small lang="ja">準備中</small></a></li></ul>
         </div>
         <a class="hd-contact" href="#" data-wip>お問い合わせ</a>
       </div>
@@ -1490,23 +1639,21 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
   </div>
 </header>
 <main class="f-home">
-<section class="hero" aria-labelledby="hero-ttl">
-  <div class="hero-visual">
-    <div class="hero-img">
-      <img src="../assets/img/round2/golden-noodle.jpg" width="2000" height="1500" alt="麻辣燙の器から箸で麺を持ち上げる" fetchpriority="high">
+<section class="hero f2-hero" aria-labelledby="hero-ttl">
+  <div class="f2-hero-stage">
+    <div class="hero-img" data-vid-box>
+      <video class="hero-vid" data-src="../assets/img/clean/hero-video.mp4" poster="../assets/img/clean/hero-video-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="張亮麻辣燙 ブランド紹介動画"></video>
+      <button type="button" class="kv-toggle" data-kv-toggle aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>動画を一時停止</span></button>
     </div>
-    <div class="hero-text">
-      <h1 id="hero-ttl">自分だけの一杯を、<br>あたたかく。</h1>
-    </div>
+    <h1 id="hero-ttl" class="f2-hero-ttl">自分だけの一杯を、<br>あたたかく。</h1>
   </div>
-  <div class="hero-bar">
-    <div class="wrap hero-bar-in">
-      <p>好きな食材を、好きなだけ。スープと辛さを選んだら、あなたのためにひと鍋ずつ。</p>
-      <div class="hero-btns"><a class="btn" href="menu.html">メニューを見る</a><a class="btn" href="#stores">お店を探す</a></div>
-    </div>
+  <div class="f2-hero-bar">
+    <p>好きな食材を、好きなだけ。スープと辛さを選んだら、あなたのためにひと鍋ずつ。</p>
+    <div class="hero-btns f2-bar-btns"><a href="../F_akari/menu.html">メニューを見る<span aria-hidden="true"></span></a><a href="#stores">お店を探す<span aria-hidden="true"></span></a></div>
   </div>
 </section>
 
+<div class="d-band" aria-hidden="true"><div class="d-band-track"><span>Malatang<b></b></span><span><i>自分だけの一杯</i><b></b></span><span>Jibun no Ippai<b></b></span><span><i>あたたかく</i><b></b></span><span>Malatang<b></b></span><span><i>自分だけの一杯</i><b></b></span><span>Jibun no Ippai<b></b></span><span><i>あたたかく</i><b></b></span></div></div>
 <section class="sec soup" id="soup" aria-labelledby="soup-ttl">
   <div class="wrap">
     <div class="oshina rv">
@@ -1547,14 +1694,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
         </figcaption>
       </figure>
     </div>
-    <p class="om-foot"><a href="menu.html">スープと辛さの詳細へ</a></p>
+    <p class="om-foot"><a href="../F_akari/menu.html">スープと辛さの詳細へ</a></p>
   </div>
 </section>
 
 <section class="kodawari scatter" id="kodawari" data-scatter data-wide-scatter aria-labelledby="kd-ttl">
   <div class="scatter-sticky">
     <div class="wrap">
-      <div class="ch home-heading rv"><h2 class="home-title" id="kd-ttl">一杯の中の、<br><em class="kd-em">こだわり</em></h2><p class="lead">炊きたての牛骨スープに、好きな具材を。</p></div>
+      <div class="ch rv"><div><p class="en-i"></p><h2 id="kd-ttl" data-en="KODAWARI">一杯の中の、<em class="kd-em">こだわり</em></h2><p class="lead">炊きたての牛骨スープに、好きな具材を。</p></div></div>
       <div class="scatter-stage">
         <span class="scatter-arc" aria-hidden="true"></span>
         <div class="scatter-bowl">
@@ -1613,56 +1760,72 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
 <li class="ing" data-side="r" data-layer="1" style="--tx:112;--ty:58;--sc:1.0;--rot:-3deg;--i:11"><span class="ing-pic"><img src="../assets/img/ingredient/uzura.webp" alt="うずらの卵" width="160" height="160" loading="lazy"></span><span class="ing-txt"><b>うずらの卵</b></span></li></ul>
         <p class="kd-done" aria-hidden="true">あなただけの一杯</p>
       </div>
-      <p class="ing-more"><b class="ing-more-n">100<i>+</i></b><span>8カテゴリーの食材から、その日の気分で。<small>ここに並ぶのは、ほんの一部です（品揃えは店舗により異なります）。</small></span><a class="btn btn-main kd-cta" href="menu.html#zukan">食材図鑑を見る</a></p>
+      <p class="ing-more"><b class="ing-more-n">100<i>+</i></b><span>8カテゴリーの食材から、その日の気分で。<small>ここに並ぶのは、ほんの一部です（品揃えは店舗により異なります）。</small></span><a class="btn btn-main kd-cta" href="../F_akari/menu.html#zukan">食材図鑑を見る</a></p>
     </div>
     <ol class="kd-steps" aria-hidden="true"><li>一杯をのぞく</li><li>具材がひろがる</li><li>100種以上から自由に</li></ol>
   </div>
 </section>
 
-<section class="kv" aria-labelledby="kv-ttl">
-  <div class="wrap kv-in">
-    <div class="kv-frame rv">
-      <figure class="kv-media"><video poster="../assets/img/clean/bone-soup-poster.jpg" data-src="../assets/img/clean/bone-soup-video.mp4" muted loop playsinline autoplay aria-label="牛骨スープを炊く様子（ブランド動画）"></video><button type="button" class="kv-toggle" data-kv-toggle aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>動画を一時停止</span></button></figure>
-      <h2 class="home-title" id="kv-ttl">牛骨を炊く<br>ところから。</h2>
-    </div>
-    <p class="kv-copy rv">使うのは、牛一頭からわずか8本の脚の骨。じっくり炊き出したスープが、定番の麻辣スープを支える味の土台です。麻辣スープのコクは、このひと手間から。</p>
+<section class="f2-kv" aria-labelledby="kv-ttl">
+  <div class="f2-kv-in">
+    <p class="f2-kv-body rv">使うのは、牛一頭からわずか8本の脚の骨。じっくり炊き出したスープが、定番の麻辣スープを支える味の土台です。麻辣スープのコクは、このひと手間から。</p>
+    <figure class="kv-media f2-kv-media rv"><video poster="../assets/img/clean/bone-soup-poster.jpg" data-src="../assets/img/clean/bone-soup-video.mp4" muted loop playsinline autoplay aria-label="牛骨スープを炊く様子（ブランド動画）"></video><button type="button" class="kv-toggle" data-kv-toggle aria-pressed="false"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg><span>動画を一時停止</span></button></figure>
+    <h2 id="kv-ttl" data-en="BROTH" class="f2-kv-ttl rv" style="--d:1">牛骨を炊く<br>ところから。</h2>
   </div>
 </section>
 <section class="sec howto is-paper" id="howto" aria-labelledby="howto-ttl">
   <div class="wrap">
-    <div class="ch home-heading rv"><h2 class="home-title" id="howto-ttl">食べ方<br>ガイド</h2><p class="lead">はじめての方も、3ステップでかんたん。</p></div>
-    <ol class="steps">
-      <li class="step rv"><span class="step-n">一</span><div class="step-img"><img src="../assets/img/photo/step-pick.jpg" alt="食材がならぶショーケース（ブランド動画より）" loading="lazy"></div><h3>食材を選ぶ</h3><p>カゴとトングを手に、好きな食材を好きなだけ。</p></li>
-      <li class="step rv" style="--d:1"><span class="step-n">二</span><div class="step-img"><img src="../assets/img/round2/golden-sides.jpg" alt="スープを選んだ麻辣燙と小皿" loading="lazy"></div><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープと辛さを選びます。具材は100gあたり400円、スープは無料です。</p></li>
-      <li class="step rv" style="--d:2"><span class="step-n">三</span><div class="step-img"><img src="../assets/img/round2/condiment.jpg" alt="薬味の小皿" loading="lazy"></div><h3>薬味コーナーで仕上げる</h3><p>ごま、パクチー、にんにく。自由に味を足して。</p></li>
-    </ol>
+    <div class="d-guide-layout">
+      <div class="ch home-heading"><h2 class="home-title" id="howto-ttl" data-en="HOW TO EAT">食べ方<br>ガイド</h2><p class="lead">はじめての方も、3ステップでかんたん。</p></div>
+      <ol class="steps">
+        <li class="step"><span class="step-n">一</span><div class="step-img"><img src="../assets/img/photo/step-pick.jpg" alt="食材がならぶショーケース（ブランド動画より）" loading="lazy"></div><div class="d-step-copy"><h3>食材を選ぶ</h3><p>カゴとトングを手に、好きな食材を好きなだけ。</p></div></li>
+        <li class="step"><span class="step-n">二</span><div class="step-img"><img src="../assets/img/round2/golden-sides.jpg" alt="スープを選んだ麻辣燙と小皿" loading="lazy"></div><div class="d-step-copy"><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープと辛さを選びます。具材は100gあたり400円、スープは無料です。</p></div></li>
+        <li class="step"><span class="step-n">三</span><div class="step-img"><img src="../assets/img/round2/condiment.jpg" alt="薬味の小皿" loading="lazy"></div><div class="d-step-copy"><h3>薬味コーナーで仕上げる</h3><p>ごま、パクチー、にんにく。自由に味を足して。</p></div></li>
+      </ol>
+    </div>
     <div class="price-band rv"><span class="pb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg></span><div class="pb-main"><span class="pb-l">お会計は重さで</span><strong class="pb-price">具材 100gあたり<em>400</em><small>円</small></strong></div><span class="pb-free"><b>スープ</b>無料</span></div>
     <div class="gift rv"><img src="../assets/img/icecream.jpg" alt="" loading="lazy"><div><b>食後に、ミニソフトを。</b><p>お食事のあとの、ちいさな楽しみをご用意しています。</p></div></div>
   </div>
 </section>
 
 <section class="story" id="story" aria-labelledby="story-ttl">
-  <div class="story-grid">
-    <div class="story-photo rv rv-img"><img src="../assets/img/round2/spread.jpg" alt="テーブルいっぱいに並ぶ麻辣燙と小皿" loading="lazy"></div>
-    <div class="story-v rv" style="--d:1">
-      <h2 class="home-title" id="story-ttl">二〇〇八年の一杯から、<br>日本の街角へ。</h2>
-      <div class="body">
-        <p>張亮麻辣燙は2008年、中国・ハルビンで生まれました。2016年、海外ではじめてのお店を東京にひらき、いまは世界6,000店舗以上。日本でも関東から九州まで、街のお店が増えています。変わらないのは、ひとりひとりの「好き」に合わせた、あたたかい一杯です。</p>
-        <a class="btn btn-line" href="about.html">張亮について</a>
+  <div class="story-grid d-story-stage">
+    <div class="d-story-view">
+      <div class="story-photo rv rv-img"><img src="../assets/img/round2/spread.jpg" alt="テーブルいっぱいに並ぶ麻辣燙と小皿" loading="lazy"></div>
+      <div class="story-v">
+        <h2 class="home-title" id="story-ttl" data-en="OUR STORY">二〇〇八年の一杯から、<br>日本の街角へ。</h2>
+        <div class="body d-story-copy">
+          <div class="d-story-chapters">
+            <div class="d-story-chapter">
+              <h3 class="d-story-date">2008</h3>
+              <p>張亮麻辣燙は2008年、中国・ハルビンで生まれました。</p>
+            </div>
+            <div class="d-story-chapter">
+              <h3 class="d-story-date">2016</h3>
+              <p>2016年、海外ではじめてのお店を東京にひらきました。</p>
+            </div>
+            <div class="d-story-chapter">
+              <h3 class="d-story-date">現在</h3>
+              <p>いまは世界6,000店舗以上。日本でも関東から九州まで、街のお店が増えています。変わらないのは、ひとりひとりの「好き」に合わせた、あたたかい一杯です。</p>
+              <div class="story-stats">
+                <div class="stat"><b><span>6,000</span><small>+</small></b><span>世界の店舗</span></div>
+                <div class="stat"><b><span>20</span><small>+</small></b><span>国・地域で展開</span></div>
+                <div class="stat"><b><span>22</span></b><span>日本の店舗</span></div>
+                <p class="tiny stat-note">※世界の店舗数・国と地域数は2025年時点の数値です。</p>
+              </div>
+            </div>
+          </div>
+          <a class="btn btn-line" href="../F_akari/about.html">張亮について</a>
+        </div>
       </div>
     </div>
   </div>
-  <div class="wrap story-stats rv">
-    <div class="stat"><b><span data-count="6000">6,000</span><small>+</small></b><span>世界の店舗</span></div>
-    <div class="stat"><b><span data-count="20">20</span><small>+</small></b><span>国・地域で展開</span></div>
-    <div class="stat"><b><span data-count="22">22</span></b><span>日本の店舗</span></div>
-    <p class="tiny stat-note">※世界の店舗数・国と地域数は2025年時点の数値です。</p>
-  </div>
 </section>
 
+<div class="d-band is-alt" aria-hidden="true"><div class="d-band-track"><span>Machi no Ippai<b></b></span><span><i>街の一杯</i><b></b></span><span>Zhangliang Malatang<b></b></span><span><i>お近くの張亮へ</i><b></b></span><span>Machi no Ippai<b></b></span><span><i>街の一杯</i><b></b></span><span>Zhangliang Malatang<b></b></span><span><i>お近くの張亮へ</i><b></b></span></div></div>
 <section class="sec stores is-paper" id="stores" aria-labelledby="stores-ttl">
   <div class="wrap">
-    <div class="ch home-heading rv"><h2 class="home-title" id="stores-ttl">店舗情報</h2><p class="lead">地図の印かエリア名から、お近くのお店を探せます。</p></div>
+    <div class="ch home-heading rv"><h2 class="home-title" id="stores-ttl" data-en="STORES">店舗情報</h2><p class="lead">地図の印かエリア名から、お近くのお店を探せます。</p></div>
     <div class="store-grid">
       <div class="store-finder rv">
         <button type="button" class="geo" data-geo><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>現在地から近いエリアを表示</button>
@@ -1678,7 +1841,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
 
 <section class="sec news" id="news" aria-labelledby="news-ttl">
   <div class="wrap home-news-grid">
-    <h2 class="home-title rv" id="news-ttl">お知らせ</h2>
+    <h2 class="home-title rv" id="news-ttl" data-en="NEWS">お知らせ</h2>
     <div class="home-news-content">
       <ul class="news-list"><li class="rv" style="--d:0"><article class="news-card"><span class="nc-img"><img src="../assets/img/clean/real-store-event.jpg" alt="" loading="lazy"></span><span class="nc-meta"><time datetime="2026-11-12">2026.11.12</time><span class="nc-cat">新店</span></span><span class="nc-ttl">名古屋大須店 リニューアルオープンのお知らせ</span></article></li>
 <li class="rv" style="--d:1"><article class="news-card"><span class="nc-img"><img src="../assets/img/photo/news-banmen.jpg" alt="" loading="lazy"></span><span class="nc-meta"><time datetime="2026-11-01">2026.11.01</time><span class="nc-cat">商品</span></span><span class="nc-ttl">「秋の香り麻辣拌」が加わりました</span></article></li>
@@ -1696,7 +1859,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
 
 <section class="sec social" id="social" aria-labelledby="social-ttl">
   <div class="wrap">
-    <div class="ch home-heading rv"><h2 class="home-title" id="social-ttl">社会への<br>取り組み</h2><p class="lead">食べる人、働く人、お店のある街のために。</p></div>
+    <div class="ch home-heading rv"><h2 class="home-title" id="social-ttl" data-en="SOCIAL">社会への<br>取り組み</h2><p class="lead">食べる人、働く人、お店のある街のために。</p></div>
     <div class="cards3"><article class="s-card rv" style="--d:0"><span class="s-kan" aria-hidden="true">一</span><span class="s-img"><img src="../assets/img/brandbook/csr-playground-2.jpg" alt="" loading="lazy"></span><h3 class="s-ttl">子どもたちの遊び場</h3><span class="s-txt">中国の5つの省に、11か所の運動場を寄贈。5万枚以上の床タイルを敷き、子どもたちが安心して遊べる場所に。</span></article>
 <article class="s-card rv" style="--d:1"><span class="s-kan" aria-hidden="true">二</span><span class="s-img"><img src="../assets/img/brandbook/csr-school.jpg" alt="" loading="lazy"></span><h3 class="s-ttl">学びたい気持ちを、応援</h3><span class="s-txt">創業の地・黒龍江省の奨学支援活動に協力し、経済的な事情を抱える学生の進学を応援しています。</span></article>
 <article class="s-card rv" style="--d:2"><span class="s-kan" aria-hidden="true">三</span><span class="s-img"><img src="../assets/img/brandbook/csr-outdoor-worker.jpg" alt="" loading="lazy"></span><h3 class="s-ttl">街で働く人に、ひと休み</h3><span class="s-txt">お店を拠点に、清掃スタッフや配達員など屋外で働く方へ、救急セットや飲み水を無料でお渡ししています。</span></article></div>
@@ -1709,7 +1872,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
     <div class="fc-grid is-light rv">
       <div class="fc-img"><img src="../assets/img/clean/real-franchisee.jpg" alt="店で働くスタッフ（イメージ）" loading="lazy"></div>
       <div class="fc-body">
-        <h2 class="home-title" id="fc-ttl">一緒に<br>広げませんか</h2>
+        <h2 class="home-title" id="fc-ttl" data-en="CONTACT">一緒に<br>広げませんか</h2>
         <div class="fc-actions">
           <p>あたたかい一杯を、あなたの街にも。東京のトレーニングセンターで、開業準備から運営まで伴走します。フランチャイズ加盟について、お気軽にご相談ください。</p>
           <a class="btn btn-main" href="#" data-wip>加盟のご相談</a>
@@ -1724,7 +1887,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
   <div class="ft-in">
     <div class="ft-brand"><img class="logo ft-logo" src="../assets/img/logo_jp.png" alt="張亮麻辣燙 チョウリョウマーラータン" width="252" height="40"><p class="ft-catch">自分だけの一杯を、あたたかく。</p><ul class="sns"><li><a href="https://line.me/R/ti/p/@861lxaig" target="_blank" rel="noopener" aria-label="LINE（新しいタブで開きます）"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></a></li><li><a href="https://www.instagram.com/zhangliang.japan" target="_blank" rel="noopener" aria-label="Instagram（新しいタブで開きます）"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a href="https://www.tiktok.com/@zhangliang_japan" target="_blank" rel="noopener" aria-label="TikTok（新しいタブで開きます）"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li><li><a href="https://x.com/zhangliangjapan?s=11" target="_blank" rel="noopener" aria-label="X（新しいタブで開きます）"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="https://www.xiaohongshu.com/user/profile/67ca5348000000000a03c96b" target="_blank" rel="noopener" aria-label="小紅書（新しいタブで開きます）"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z"/></svg></a></li></ul></div>
     <nav class="ft-nav" aria-label="フッターナビゲーション"><ul>
-      <li><a href="menu.html">メニュー</a></li><li><a href="#" data-wip>店舗情報</a></li><li><a href="about.html">張亮について</a></li>
+      <li><a href="../F_akari/menu.html">メニュー</a></li><li><a href="#" data-wip>店舗情報</a></li><li><a href="../F_akari/about.html">張亮について</a></li>
       <li><a href="#" data-wip>社会への取り組み</a></li><li><a href="#" data-wip>お知らせ</a></li><li><a href="#" data-wip>お問い合わせ</a></li></ul>
       <ul class="ft-legal"><li><a href="#" data-wip>プライバシーポリシー</a></li><li><a href="#" data-wip>サイトのご利用について</a></li></ul>
     </nav>
@@ -1733,7 +1896,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);}
 </footer>
 <nav class="spbar is-hidden" aria-label="クイックメニュー">
   <a href="#stores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>お店を探す</a>
-  <a href="menu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>メニュー</a>
+  <a href="../F_akari/menu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg>メニュー</a>
   <a href="#line" aria-label="LINE"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3 0 .7 0 1l-.1.9c0 .3-.2 1 .9.5s6-3.5 8.2-6C21.7 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>LINE</a>
 </nav>
 <script>
@@ -1744,6 +1907,47 @@ var rmq=window.matchMedia('(prefers-reduced-motion: reduce)'),reduce=rmq.matches
 if(rmq.addEventListener)rmq.addEventListener('change',function(e){reduce=e.matches});
 function cssMs(name,fb){var v=getComputedStyle(root).getPropertyValue(name).trim();var n=parseFloat(v);return isNaN(n)?fb:(/ms$/.test(v)?n:n*1000)}
 function cssEase(){return getComputedStyle(root).getPropertyValue('--ease-out').trim()||'ease-out'}
+
+/* The photo stays within Story while the three chapters pass the reading position. */
+(function(){
+  var stage=document.querySelector('#story .d-story-stage');
+  var view=stage.querySelector('.d-story-view');
+  var chapters=Array.from(view.querySelectorAll('.d-story-chapter'));
+  var desktop=matchMedia('(min-width:1024px) and (min-height:760px) and (prefers-reduced-motion:no-preference)');
+  var frame=0,active=-1;
+
+  function showChapter(){
+    frame=0;
+    if(!stage.hasAttribute('data-story-scroll'))return;
+    var travel=stage.offsetHeight-view.offsetHeight;
+    if(travel<=0)return;
+    var distance=view.getBoundingClientRect().top-stage.getBoundingClientRect().top;
+    var index=Math.max(0,Math.min(chapters.length-1,Math.floor(distance/travel*chapters.length)));
+    if(index===active)return;
+    if(active>=0)chapters[active].classList.remove('is-current');
+    chapters[index].classList.add('is-current');
+    active=index;
+  }
+  function requestChapter(){
+    if(!frame&&stage.hasAttribute('data-story-scroll'))frame=requestAnimationFrame(showChapter);
+  }
+  function updateLayout(){
+    stage.toggleAttribute('data-story-scroll',desktop.matches);
+    if(!desktop.matches)return;
+    var top=parseFloat(getComputedStyle(view).top);
+    if(view.offsetHeight+top+16>window.innerHeight){
+      stage.removeAttribute('data-story-scroll');
+      return;
+    }
+    showChapter();
+  }
+
+  window.addEventListener('scroll',requestChapter,{passive:true});
+  window.addEventListener('resize',updateLayout);
+  desktop.addEventListener('change',updateLayout);
+  document.fonts.ready.then(updateLayout);
+  updateLayout();
+})();
 /* header */
 var hd=d.querySelector('[data-header]');
 var lastY=window.scrollY,dirAcc=0;

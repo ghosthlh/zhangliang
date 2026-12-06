@@ -1439,20 +1439,15 @@ def head(title, desc, fonts_href, extra_css):
 def scripts():
     return "<script>" + SHARED_JS.replace("__SOUPS__", soup_json()) + "</script>"
 
-# ---------- F v2（2026-12-04）：写真つきお品書き・店舗カード ----------
+# ---------- F v2：お品書き・店舗カード ----------
 def f2_soup_menu():
     out = []
     for i, s in enumerate(ALL_SOUPS):
         sel = "true" if i == 0 else "false"
-        heat = "".join('<i class="on"></i>' if k < s["heat"] else "<i></i>" for k in range(4))
-        kana = f'<span class="om-kana">{s["kana"]}</span>' if s["kana"] else ""
-        mark = '<span class="f2-mark">人気</span>' if s["badge"] else ""
+        tab_index = 0 if i == 0 else -1
         out.append(
-            f'<button type="button" role="tab" class="f2-om" id="tab-{s["key"]}" aria-selected="{sel}" aria-controls="soup-panel" data-soup="{i}">'
-            f'<span class="f2-om-pic"><img src="{IMG}{s["img"]}" alt="" loading="lazy"></span>'
-            f'<span class="f2-om-row"><span class="om-no">{KANJI_NUM[i]}</span>'
-            f'<span class="f2-om-v"><span class="om-name">{s["name"]}</span>{kana}</span>'
-            f'<span class="om-heat" aria-label="辛さ{s["heat"]}">{heat}</span></span>{mark}</button>')
+            f'<button type="button" role="tab" class="f2-om" id="tab-{s["key"]}" aria-selected="{sel}" aria-controls="soup-panel" tabindex="{tab_index}" data-soup="{i}">'
+            f'<span class="f2-om-name">{s["name"]}</span></button>')
     return "\n".join(out)
 
 F2_STORE_PH = ["brandbook/store-kobe.jpg", "round2/bright-bowls.jpg", "clean/store-wash.jpg",

@@ -1,0 +1,203 @@
+/* ===== G：F v3「あかり」（2026-12-05，Hallmark redesign） =====
+   目标（客户原话）：有食欲、不要暗色、排版灵活不死板；首屏必须是视频；橙色是主题色。
+   做法：在共用底（f.css：共用 base + F v2）之上重排这一层——
+   1) 导航：横条 → 左侧竖排边栏（参考丸亀製麺），内容区从边栏右侧开始
+   2) 首屏：品牌视频只循环无字幕的开头（食物特写）+ 竖排白字 + 淡橙横条
+   3) 地色更亮（#FBF6EE），卡片暖白，圆角 16px；橙色只做信号（按钮 / 药匙 / 标签），不做大面积色块
+   4) 版式：汤底=「台子上的七碗」，牛骨=拱窗视频，吃法=错落三步+价签，故事=大圆角出血图+大数字 */
+:root{
+  --bg:#FBF6EE;--paper:#FFFDF9;--ink:#2B211B;--sub:#6A594D;
+  --line:rgba(43,33,27,.16);--line-s:rgba(43,33,27,.09);
+  --shu:#BF2E08;--brand-d:#D2360B;--focus:#BF2E08;
+  --f2-bg:#FBF6EE;--f2-alt:#F5EBDD;--f2-r:16px;--f2-shadow:0 2px 12px rgba(94,52,20,.08);
+  --g-rail:184px;--g-bar:88px;
+  --g-tint:#FCE4D5;--g-tint-2:#FFF0E4;--g-white:#FFFDFA;--g-btn:#D2360B;
+  --g-pill:999px;--g-sh:0 2px 12px rgba(94,52,20,.08);
+}
+/* v2 の牛骨ブロックの縦書き本文は PC では非表示（≤1080px）。1081〜1129px でも出す */
+@media (min-width:1081px){.f2-kv-body{display:block}}
+
+/* ---------- 导航：左侧边栏（≥1130） ---------- */
+@media (min-width:1130px){
+  html{scroll-padding-top:24px}
+  /* 脚本把页头高度写进 --hd-h；边栏是通高的，不能再用它做顶部留白 */
+  :root{--hd-h:0px!important}
+  body{padding-left:var(--g-rail)}
+  .site-header,.site-header.is-compact{position:fixed;inset:0 auto 0 0;top:0;width:var(--g-rail);height:100dvh;z-index:300;
+    background:var(--paper);border-bottom:0;border-right:1px solid var(--line-s);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  .hd-in{display:flex;flex-direction:column;align-items:stretch;gap:0;height:100%;max-width:none;padding:28px 20px 24px}
+  .hd-logo{flex:none}
+  .hd-logo .logo{height:auto;width:140px}
+  .gnav{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:40px 0 0;padding:0}
+  .gnav-list{display:flex;flex-direction:column;gap:0;justify-self:auto}
+  .gnav-list>li{width:100%}
+  .nav-a{flex-direction:row;align-items:center;justify-content:flex-start;gap:0;width:100%;padding:13px 4px;
+    font-size:var(--fs-15);letter-spacing:.08em;line-height:1.4;border-bottom:1px solid var(--line-s)}
+  .gnav-list>li:last-child .nav-a{border-bottom:0}
+  /* メニューのサブ項目：边栏右側にフライアウト */
+  .dd{left:calc(100% - 4px);top:0;min-width:236px;transform:translate(-12px,0);padding:8px;border-radius:12px}
+  .has-dd:hover .dd,.has-dd:focus-within .dd{transform:none}
+  .dd a{border-radius:8px}
+  .hd-sub{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-top:auto;padding-top:24px}
+  .lang{font-size:var(--fs-14);letter-spacing:var(--ls-14);line-height:var(--lh-14)}
+  .lang-btn{width:100%;justify-content:space-between;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:var(--g-pill)}
+  .lang-menu{top:-8px;right:auto;left:calc(100% + 8px);border-radius:12px}
+  .hd-contact{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;text-align:center;
+    background:none;color:var(--ink);border-color:var(--ink);border-radius:var(--g-pill);
+    font-size:var(--fs-14);letter-spacing:.08em;line-height:var(--lh-14)}
+  .hd-contact:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+}
+
+/* ---------- 首屏：视频 + 竖排白字 + 淡橙横条 ---------- */
+.f2-hero-stage{height:calc(100svh - var(--g-top,0px) - var(--g-bar));min-height:520px;background:#E9C9A8}
+@media (max-width:1129.98px){.f2-hero-stage{--g-top:var(--hd-h,80px)}}
+/* 文字后面只留一层很淡的暖色，不压暗画面 */
+.f2-hero-stage::after{background:radial-gradient(90% 110% at 100% 50%,rgba(70,30,8,.36),rgba(70,30,8,0) 60%),
+  linear-gradient(180deg,rgba(70,30,8,0) 72%,rgba(70,30,8,.22))}
+/* 视频左上角烧进去的小 logo：放大并偏右，让它落在画面外 */
+.f2-hero .hero-img .hero-vid{object-position:100% 50%;transform:scale(var(--g-vs,1));transform-origin:100% 50%}
+@media (min-width:1130px){.f2-hero .hero-img .hero-vid{--g-vs:1.12}}
+.hero h1.f2-hero-ttl{top:50%;right:calc(var(--gutter) + 8px);transform:translateY(-50%);
+  font-size:clamp(44px,4.2vw,60px);letter-spacing:.16em;line-height:1.7;color:var(--g-white);
+  text-shadow:0 2px 28px rgba(60,20,0,.45),0 1px 2px rgba(60,20,0,.25)}
+.f2-hero-bar{min-height:var(--g-bar);background:var(--g-tint);color:var(--ink);padding:0 var(--gutter) 0 var(--f2-edge)}
+.f2-hero-bar p{color:var(--ink);font-size:var(--fs-15);letter-spacing:.04em}
+.hero-btns.f2-bar-btns{gap:12px}
+.f2-bar-btns a{min-width:200px;min-height:48px;padding:0 28px;justify-content:center;gap:16px;
+  background:none;color:var(--ink);border:1px solid var(--ink);border-radius:var(--g-pill);
+  font-size:var(--fs-14);letter-spacing:.08em}
+.f2-bar-btns a+a{background:var(--g-btn);border-color:var(--g-btn);color:var(--g-white)}
+.f2-bar-btns a:first-child:hover{background:var(--ink);color:var(--paper)}
+.f2-bar-btns a+a:hover{background:var(--brand-dd);border-color:var(--brand-dd)}
+
+/* ---------- 汤底：台子上的七碗 ---------- */
+.f2-soup{background:var(--f2-bg)}
+.f2-soup-fig{grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:72px}
+/* 碗后面一枚淡橙的圆（灯），代替纯白的光晕 */
+.soup-fig .soup-stage.f2-soup-stage{aspect-ratio:1;background:radial-gradient(circle at 50% 52%,var(--g-tint) 0 60%,rgba(252,228,213,0) 60.5%)}
+.f2-soup-stage .soup-img{filter:drop-shadow(0 30px 30px rgba(60,30,10,.22))}
+.f2-now{color:var(--shu);letter-spacing:.08em;margin-bottom:12px}
+.f2-now span{width:30px;height:30px;background:var(--g-btn)}
+.f2-soup-cap h3{font-size:clamp(40px,3.6vw,56px);font-weight:var(--fw-strong);line-height:1.2}
+.f2-soup-cap .soup-desc{margin-top:20px;font-size:var(--fs-15);line-height:1.9;color:var(--ink)}
+.f2-soup-cap .soup-meta{margin-top:24px;border-top:0}
+.f2-soup-cap .soup-meta>div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;align-items:baseline;
+  padding:12px 0;border-top:1px solid var(--line-s);border-left:0!important}
+.f2-soup-cap .soup-meta>div:nth-child(3){margin-top:0}
+.f2-soup-cap .soup-meta dt{font-size:var(--fs-13);letter-spacing:.12em;color:var(--shu)}
+.f2-soup-cap .soup-meta dd{font-size:var(--fs-14);letter-spacing:.02em;color:var(--ink)}
+.f2-soup-cap .f2-link{margin-top:24px;text-decoration-color:var(--g-btn);font-size:var(--fs-15)}
+/* 七碗：名字横排（竖排 13px 太难读），碗在上面，整排停在一条橙色的台面上 */
+.f2-om-list{gap:12px;margin:56px 0 0 var(--f2-edge);padding-right:8px;border-bottom:3px solid var(--brand)}
+.f2-om{flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:212px;padding:16px 8px 16px;
+  background:var(--paper);box-shadow:var(--g-sh);border-radius:20px 20px 0 0}
+.f2-om-pic{width:min(104px,70%)}
+.f2-om-row{flex-direction:column;align-items:center;gap:6px}
+.f2-om .om-no{display:none}
+.f2-om-v{writing-mode:horizontal-tb;height:auto;text-align:center}
+.f2-om .om-name{font-size:var(--fs-15);letter-spacing:.06em;line-height:1.4}
+.f2-om-v .om-kana{margin-block-start:2px;font-size:12px;line-height:1.4}
+.f2-om .om-heat{padding-top:0}
+.f2-om .om-heat i{width:12px;height:12px}
+.f2-mark{top:8px;right:8px;padding:4px 10px;border-radius:var(--g-pill);background:var(--g-btn);font-size:12px}
+.f2-om[aria-selected="true"]{background:var(--g-tint-2);box-shadow:inset 0 -4px 0 var(--brand)}
+.f2-om[aria-selected="true"] .om-no{background:var(--g-btn);border-color:var(--g-btn)}
+
+/* ---------- こだわり：标题一色，食材收拢一点，不压标题 ---------- */
+.kd-em{color:inherit}
+.kodawari .ch h2{color:var(--ink)}
+/* 左侧边栏布局下：舞台在 248–1376 之间，左边让出竖排标题列，右边不出屏。
+   单位按可用宽度收缩，最外两枚（±166）收进到 ±132，其余保持 v2 的星座。 */
+@media (min-width:1130px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
+  #kodawari[data-wide-scatter] .scatter-stage{--u:min(3.95px,.255vw,calc((100vw - 500px)/332))}
+  #kodawari[data-wide-scatter] .ing-list>li:nth-child(5){--tx:-132}
+  #kodawari[data-wide-scatter] .ing-list>li:nth-child(11){--tx:132}
+}
+
+/* ---------- 牛骨：暖色带 + 拱窗视频 + 墨色竖排标题 ---------- */
+.f2-kv{background:var(--f2-alt);color:var(--ink);padding:var(--f2-sec) 0}
+.f2-kv-in{grid-template-columns:minmax(0,1fr) minmax(0,680px) minmax(0,1fr);gap:56px;max-width:none;padding:0 var(--f2-edge)}
+.f2-kv-body{color:var(--sub);font-size:var(--fs-15);letter-spacing:.14em;line-height:2.4;height:320px;margin-right:0}
+.f2-kv-media{aspect-ratio:16/10;border-radius:160px 160px 16px 16px;box-shadow:0 24px 48px rgba(94,52,20,.14)}
+/* 上沿裁掉一截：视频左上角烧进去的小 logo 落在拱窗外 */
+.f2-kv-media video{position:absolute;left:0;bottom:0;width:100%;height:116%}
+.f2-kv-ttl{color:var(--ink);text-shadow:none;margin:0;font-size:clamp(40px,3.4vw,52px);line-height:1.7;
+  border-left:3px solid var(--brand);padding-left:24px}
+
+/* ---------- 吃法：错落三步 + 价签 ---------- */
+.f2-steps{gap:32px;align-items:start}
+.f2-howto .f2-steps .f2-card{background:none;box-shadow:none;overflow:visible;border-radius:0}
+.f2-howto .f2-steps .f2-card:nth-child(1){transform:translateY(0)}
+.f2-howto .f2-steps .f2-card:nth-child(2){transform:translateY(72px)}
+.f2-howto .f2-steps .f2-card:nth-child(3){transform:translateY(144px)}
+.f2-howto .f2-steps .f2-ph{border-radius:80px 20px 20px 20px;aspect-ratio:4/3}
+.f2-howto .f2-steps .f2-card:nth-child(2) .f2-ph{border-radius:20px 80px 20px 20px}
+.f2-howto .f2-steps .f2-card:nth-child(3) .f2-ph{border-radius:20px 20px 80px 20px}
+.f2-card-b{padding:28px 4px 0}
+.f2-step-n{top:-28px;left:8px;width:56px;height:56px;font-size:22px;background:var(--g-btn);box-shadow:0 0 0 6px var(--f2-bg)}
+.f2-card-b h3{margin-top:8px;font-weight:var(--fw-strong)}
+.f2-howto .f2-price{margin-top:200px;padding:32px 40px;border-radius:24px}
+.f2-price-main strong{gap:4px}
+.f2-price-main em{font-size:clamp(48px,4.2vw,64px);color:var(--shu)}
+/* 「スープ無料」：印章风 */
+.f2-free{width:96px;height:96px;transform:rotate(-8deg);background:var(--g-btn);
+  box-shadow:inset 0 0 0 4px var(--paper),inset 0 0 0 6px var(--g-btn)}
+.f2-free b{letter-spacing:.2em}
+
+/* ---------- 故事：大圆角出血图 + 不装卡的大数字 ---------- */
+.bleed-r .f2-split.is-flip>.f2-ph{border-radius:120px 0 0 20px}
+.f2-split-txt p:first-child{color:var(--ink)}
+.f2-stats .stat{background:none;box-shadow:none;border-radius:0;padding:36px 0 8px;border-top:1px solid var(--line)}
+.f2-stats .stat b{color:var(--shu)}
+.f2-stats .stat>span{margin-top:12px;color:var(--sub);font-size:var(--fs-14);letter-spacing:.04em}
+
+/* ---------- 店铺 / お知らせ / 加盟：橙色只做信号 ---------- */
+.f2-area[aria-selected="true"]{background:var(--g-btn)}
+.f2-stores-map{background:var(--g-tint-2)}
+.f2-news .nc-cat{border:0;background:var(--g-tint);color:var(--shu);padding:4px 10px;border-radius:var(--g-pill)}
+.f2-fc{background:var(--g-tint-2)}
+.f2-fc .f2-split-txt .btn{border-radius:var(--g-pill);background:var(--g-btn);border-color:var(--g-btn);min-height:48px}
+.f2-fc .f2-split-txt .btn:hover{background:var(--brand-dd);border-color:var(--brand-dd)}
+.bleed-r .f2-fc .f2-ph{border-radius:120px 0 0 20px}
+
+/* 按钮统一：白底投影 → 细线胶囊 */
+.f2-btn{background:none;box-shadow:none;border:1px solid var(--ink);border-radius:var(--g-pill);min-height:46px;letter-spacing:.08em;
+  transition:background-color var(--dur-2) var(--ease-out),color var(--dur-2) var(--ease-out),border-color var(--dur-2) var(--ease-out)}
+.f2-btn:hover{color:var(--paper);background:var(--ink);box-shadow:none}
+.f2-sec .btn-main{border-radius:var(--g-pill)}
+.f2-sec .btn-main,.f2-sec .btn-main:hover{background:var(--g-btn);border-color:var(--g-btn);color:var(--g-white)}
+
+/* ---------- ≤760 ---------- */
+@media (max-width:760px){
+  /* 手机上区块标题改横排：竖排的引导语会撑出很高的空白 */
+  .vh{flex-direction:column;align-items:flex-start;gap:8px}
+  .vh h2{writing-mode:horizontal-tb;letter-spacing:.04em;line-height:1.35}
+  .vh-lead,.vh-kicker{writing-mode:horizontal-tb;padding-top:0;max-height:none;letter-spacing:.04em;line-height:1.6}
+  .kodawari .ch>div{flex-direction:column;align-items:flex-start;gap:8px}
+  .kodawari .ch h2,.kodawari .ch p.lead{writing-mode:horizontal-tb}
+  .hero h1.f2-hero-ttl{transform:none;top:40px}
+  .f2-hero-bar{padding:0}
+  .f2-hero-bar p{padding:16px 24px}
+  .f2-bar-btns a{min-height:56px;padding:0 16px}
+  .f2-om-list{margin-top:32px;border-bottom:0;padding:8px 24px 0 0;overflow-x:auto}
+  .f2-om{min-height:0;padding:16px 8px 24px;border-radius:16px;scroll-snap-align:start}
+  .f2-soup-fig{gap:24px}
+  .f2-kv-ttl{border-left:0;padding-left:0}
+  .f2-kv-media{border-radius:96px 96px 16px 16px}
+  .f2-howto .f2-steps .f2-card:nth-child(2),.f2-howto .f2-steps .f2-card:nth-child(3){transform:none}
+  .f2-howto .f2-price{margin-top:24px;padding:24px}
+  .f2-step-n{width:48px;height:48px;font-size:20px;top:-24px}
+  .f2-howto .f2-steps .f2-ph,.f2-howto .f2-steps .f2-card:nth-child(2) .f2-ph,.f2-howto .f2-steps .f2-card:nth-child(3) .f2-ph{border-radius:48px 16px 16px 16px}
+  .f2-stats .stat{padding:24px 0 8px}
+  .bleed-r .f2-split.is-flip>.f2-ph{border-radius:64px 0 0 16px}
+}
+/* 761〜1129：没有左侧边栏，但保留新的横条与卡片 */
+@media (min-width:761px) and (max-width:1080px){
+  .f2-kv-body{display:none}
+}
+@media (min-width:761px) and (max-width:1129px){
+  .f2-hero-stage{--g-top:var(--hd-h,80px)}
+  .f2-howto .f2-steps .f2-card:nth-child(2){transform:translateY(40px)}
+  .f2-howto .f2-steps .f2-card:nth-child(3){transform:translateY(80px)}
+  .f2-howto .f2-price{margin-top:136px}
+}

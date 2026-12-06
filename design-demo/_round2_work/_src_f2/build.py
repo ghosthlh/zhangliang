@@ -66,6 +66,9 @@ def render(d, page, lang="ja"):
     cfg = DIRS[d]
     sd = "c" if d in "ef" else d  # E/F は C の構成（セクション・部品）をそのまま使う
     css = open(os.path.join(B, f"{d}.css"), encoding="utf-8").read()
+    if d == "f" and page == "index":
+        with open(os.path.join(B, "f_home.css"), encoding="utf-8") as home_css:
+            css += "\n" + home_css.read()
     body = open(os.path.join(B, f"{d}_{page}.html"), encoding="utf-8").read()
     en = d == "b"
     if page == "index":

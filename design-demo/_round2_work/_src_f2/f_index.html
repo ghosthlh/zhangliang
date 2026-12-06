@@ -16,25 +16,20 @@
 </section>
 
 <section class="f2-soup" id="soup" aria-labelledby="soup-ttl">
-  <div class="f2-soup-top">
-    <header class="vh rv"><p class="vh-kicker">お品書き</p><h2 id="soup-ttl">スープを選ぶ</h2><p class="vh-lead">全七種　スープと汁なし、お好きな一杯を</p></header>
-    <figure class="f2-soup-fig soup-fig" id="soup-panel" role="tabpanel" aria-live="polite">
-      <figcaption class="soup-cap soup-fade f2-soup-cap">
-        <p class="f2-now"><span data-soup-mark>一</span>お選びの一杯</p>
-        <h3><span data-soup-name>麻辣</span><span class="soup-kana" data-soup-kana>マーラー</span></h3>
-        <p class="soup-desc" data-soup-desc></p>
-        <dl class="soup-meta">
-          <div><dt>辛さ</dt><dd><span class="heat" data-heat>{{HEAT}}</span><span data-soup-heatlabel></span></dd></div>
-          <div><dt>ベース</dt><dd data-soup-base></dd></div>
-          <div><dt>おすすめ</dt><dd data-soup-who></dd></div>
-        </dl>
-        <p class="soup-note" data-soup-note></p>
-        <a class="f2-link" href="menu.html">スープと辛さの詳細へ</a>
-      </figcaption>
-      <div class="soup-stage f2-soup-stage">{{SOUP_IMGS}}</div>
-    </figure>
+  <div class="f2-soup-layout">
+    <header class="f2-soup-heading">
+      <h2 id="soup-ttl">お品書き</h2>
+    </header>
+    <div class="soup-stage f2-soup-stage" aria-hidden="true">{{SOUP_IMGS}}</div>
+    <div class="f2-om-list" role="tablist" aria-label="スープの種類">{{F2_SOUP_MENU}}</div>
+    <div class="f2-soup-details" id="soup-panel" role="tabpanel" aria-labelledby="tab-mala" tabindex="0">
+      <div class="f2-soup-current">
+        <h3 data-soup-name>麻辣</h3>
+        <span class="f2-soup-heat"><span class="heat" data-heat aria-hidden="true">{{HEAT}}</span><span data-soup-heatlabel>中辛</span></span>
+      </div>
+      <a class="f2-link" href="menu.html#menu-soup">メニュー詳細</a>
+    </div>
   </div>
-  <div class="f2-om-list" role="tablist" aria-label="スープの種類">{{F2_SOUP_MENU}}</div>
 </section>
 
 <section class="kodawari scatter" id="kodawari" data-scatter data-wide-scatter aria-labelledby="kd-ttl">
@@ -63,19 +58,19 @@
   </div>
 </section>
 
-<section class="f2-sec f2-howto is-alt" id="howto" aria-labelledby="howto-ttl">
-  <div class="f2-in is-rev">
-    <header class="vh rv"><h2 id="howto-ttl">食べ方ガイド</h2><p class="vh-lead">はじめての方も、3ステップでかんたん。</p></header>
-    <div class="f2-body">
-      <ol class="f2-steps">
-        <li class="f2-card rv"><div class="f2-ph"><img src="{{IMG}}photo/step-pick.jpg" alt="食材がならぶショーケース（ブランド動画より）" loading="lazy"></div><div class="f2-card-b"><span class="f2-step-n">一</span><h3>食材を選ぶ</h3><p>カゴとトングを手に、好きな食材を好きなだけ。</p></div></li>
-        <li class="f2-card rv" style="--d:1"><div class="f2-ph"><img src="{{IMG}}round2/golden-sides.jpg" alt="スープを選んだ麻辣燙と小皿" loading="lazy"></div><div class="f2-card-b"><span class="f2-step-n">二</span><h3>はかって、スープを選ぶ</h3><p>レジで重さをはかり、スープと辛さを選びます。具材は100gあたり400円、スープは無料です。</p></div></li>
-        <li class="f2-card rv" style="--d:2"><div class="f2-ph"><img src="{{IMG}}round2/condiment.jpg" alt="薬味の小皿" loading="lazy"></div><div class="f2-card-b"><span class="f2-step-n">三</span><h3>薬味コーナーで仕上げる</h3><p>ごま、パクチー、にんにく。自由に味を足して。</p></div></li>
+<section class="f2-howto" id="howto" aria-labelledby="howto-ttl">
+  <div class="f2-order">
+    <h2 class="f2-order-title" id="howto-ttl">食べ方</h2>
+    <img class="f2-order-photo" src="{{IMG}}round2/golden-noodle.jpg" alt="黄金色のスープから箸で持ち上げた麺" width="2000" height="1500" loading="lazy">
+    <div class="f2-order-menu">
+      <ol class="f2-order-steps" role="list">
+        <li><span class="f2-order-number" aria-hidden="true">一</span><span>具材を選ぶ</span></li>
+        <li><span class="f2-order-number" aria-hidden="true">二</span><span>量って、スープと辛さを選ぶ</span></li>
+        <li><span class="f2-order-number" aria-hidden="true">三</span><span>薬味で仕上げる</span></li>
       </ol>
-      <div class="f2-price rv">
-        <div class="f2-price-main"><span class="f2-price-l">お会計は重さで</span><strong>具材 100gあたり<em>400</em><small>円</small></strong></div>
-        <span class="f2-free"><b>スープ</b>無料</span>
-        <div class="f2-gift"><img src="{{IMG}}icecream.jpg" alt="" loading="lazy"><div><b>食後に、ミニソフトを。</b><p>お食事のあとの、ちいさな楽しみをご用意しています（実施店舗は客先確認中）。</p></div></div>
+      <div class="f2-order-bottom">
+        <p class="f2-order-price"><span>具材 100gあたり</span><strong>400<span>円</span></strong><span>スープ無料</span></p>
+        <a class="f2-order-link f2-link" href="menu.html#howto">食べ方の詳細</a>
       </div>
     </div>
   </div>
