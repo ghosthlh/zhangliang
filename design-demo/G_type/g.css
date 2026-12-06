@@ -487,3 +487,39 @@ a:hover .g-arr{transform:translateX(4px)}
   .g-step-tx{padding:16px}
 }
 /* ==== /v3b ==== */
+
+/* ==== 2026-12-06 v4 デザインレビュー反映 ==== */
+/* 日本語の改行（文節）と、日本語見出しを主役に */
+body{word-break:auto-phrase;line-break:strict}
+p{text-wrap:pretty}
+.g-ja{font-size:var(--fs-h3);font-weight:700;letter-spacing:.1em;line-height:1.5;margin-top:16px}
+.g-ja.is-s{font-size:var(--fs-20);color:var(--ink);margin-top:8px}
+.g-ja::before{width:14px;height:12px;vertical-align:3px}
+.g-lead{font-size:15px;color:#57524A}
+/* 呼吸点：ストーリーの写真を左端まで裁ち落として大きく */
+@media (min-width:1081px){
+  .g-story-in{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+  .g-story-ph{margin-left:calc(var(--pad) * -1);border-radius:0 var(--r2) var(--r2) 0;aspect-ratio:1/1}
+}
+/* 地図：ラベルが重ならないよう、点を基準に左右・下へ振り分け */
+.g-map .map-pin{transform:translate(-13px,-50%)}
+.g-map .map-pin.is-l{transform:translate(calc(-100% + 13px),-50%)}
+.g-map .map-pin.is-l .map-pin-btn{flex-direction:row-reverse;padding:4px 4px 4px 16px}
+.g-map .map-pin.is-b{transform:translate(-50%,-9px)}
+.g-map .map-pin.is-b .map-pin-btn{flex-direction:column;gap:4px;padding:0;background:none!important;border:0;box-shadow:none}
+.g-map .map-pin.is-b .map-pin-label{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 12px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.g-map .map-pin.is-b .map-pin-btn:hover .map-pin-label,.g-map .map-pin.is-b .map-pin-btn[aria-expanded="true"] .map-pin-label{background:var(--orange);color:#fff;border-color:var(--orange)}
+.g-map .map-pin.is-b .map-pin-btn[aria-expanded="true"] .map-pin-bowl{background:var(--orange)}
+/* アイコンの線を統一 */
+.g-step-ic svg *,.g-price-ic svg *,.g-feat-ic svg *,.g-geo svg *{stroke-width:1.6px;stroke-linecap:round;stroke-linejoin:round}
+/* 価格：フォーム風 → オレンジの帯 */
+.g-price{background:var(--orange);color:#fff;padding:24px 48px 24px 24px}
+.g-price-l{color:rgba(255,255,255,.85)}
+.g-price-v{font-size:20px}
+.g-price-v b{color:#fff;font-weight:400}
+.g-price-free{background:#fff;border-color:#fff;color:var(--orange)}
+@media (max-width:760px){
+  .g-price{padding:24px}
+  .g-price-v{font-size:15px}
+}
+/* ==== /v4 ==== */

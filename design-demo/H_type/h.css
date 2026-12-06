@@ -300,3 +300,58 @@
   .step-tx{padding:16px}
 }
 /* ==== /v3b ==== */
+
+/* ==== 2026-12-06 v4 デザインレビュー反映 ==== */
+body{word-break:auto-phrase;line-break:strict}
+p{text-wrap:pretty}
+/* 字幕は首屏下と汤底の2本だけに（静かな区间をつくる） */
+.marquee.is-mustard,#howto + .marquee{display:none}
+/* Dela Gothic は大きな見出しだけ。小見出しは本文書体の太字 */
+.h-col h3,.h-step h3,.step h3,.h-stores .area-btn b,.line-bnr b,.s-card h3{font-family:var(--f-body);font-weight:700;letter-spacing:.04em;line-height:1.5}
+/* ストーリー：カードの傾きを抑えて落ち着かせる */
+.h-card{transform:translate(calc(var(--n)*4%),130vh) rotate(var(--r))}
+.h-card.is-on{transform:translate(calc((var(--n) - 1.5)*5%),calc(var(--n)*3%)) rotate(calc(var(--r)*.5))}
+/* SP：写真散らしを6枚に */
+@media (max-width:760px){
+  .h-gal{height:230vw}
+  .g1{--l:60%;--t:22%;--w:34vw}
+  .g2{--l:6%;--t:26%;--w:44vw}
+  .g3{--l:30%;--t:44%;--w:62vw}
+  .g4{--l:4%;--t:63%;--w:42vw}
+  .g5{--l:50%;--t:67%;--w:46vw}
+  .g6{--l:10%;--t:84%;--w:42vw}
+  .g7,.g8,.g9,.g10{display:none}
+  .h-gal-stamp{left:62%;top:86%}
+}
+/* ==== /v4 ==== */
+
+/* ==== 2026-12-06 v5 ==== */
+/* 食材：角の丸い六角 */
+.h-hx,.h-hx-in,.h-hx-in img{clip-path:none;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20115%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M22.43%2011.00Q28.75%200.00%2041.40%200.00L73.60%200.00Q86.25%200.00%2092.58%2011.00L108.67%2039.00Q115.00%2050.00%20108.67%2061.00L92.58%2089.00Q86.25%20100.00%2073.60%20100.00L41.40%20100.00Q28.75%20100.00%2022.43%2089.00L6.33%2061.00Q0.00%2050.00%206.33%2039.00Z%27/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20115%20100%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M22.43%2011.00Q28.75%200.00%2041.40%200.00L73.60%200.00Q86.25%200.00%2092.58%2011.00L108.67%2039.00Q115.00%2050.00%20108.67%2061.00L92.58%2089.00Q86.25%20100.00%2073.60%20100.00L41.40%20100.00Q28.75%20100.00%2022.43%2089.00L6.33%2061.00Q0.00%2050.00%206.33%2039.00Z%27/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* 中央：六角の枠をやめ、俯瞰の一杯をそのまま */
+.h-bowl{width:clamp(380px,46vw,760px)}
+.h-bowl-cut{display:block;width:100%;height:auto;filter:drop-shadow(0 32px 40px rgba(80,30,10,.32))}
+.h-big{right:-2%;top:-14%}
+@media (max-width:760px){.h-bowl{width:88vw}.h-big{right:0;top:-24%}}
+/* Instagram：整列ぎみに、傾きを小さく、写真の上の文字はなし */
+.h-g figcaption{display:none}
+.h-g{transform:translateY(calc(var(--py,0px)*.4)) rotate(var(--r))}
+.h-g-in{border-radius:16px}
+.g2 .h-g-in,.g9 .h-g-in{border-radius:16px!important}
+@media (min-width:761px){
+.g1{--l:34%;--t:2%;--w:14vw;--r:-2deg}
+.g2{--l:51%;--t:4%;--w:17vw;--r:1deg}
+.g3{--l:72%;--t:1%;--w:23vw;--r:-1deg}
+.g4{--l:34%;--t:41%;--w:18vw;--r:1.5deg}
+.g5{--l:56%;--t:39%;--w:20vw;--r:-1.5deg}
+.g6{--l:6%;--t:42%;--w:16vw;--r:2deg}
+.g7{--l:8%;--t:71%;--w:22vw;--r:-1deg}
+.g8{--l:35%;--t:75%;--w:16vw;--r:2deg}
+.g9{--l:81%;--t:43%;--w:14vw;--r:-2deg}
+.g10{--l:56%;--t:73%;--w:20vw;--r:1deg}
+.h-gal-stamp{left:81%;top:76%}
+}
+@media (max-width:760px){
+  .g1{--r:-2deg}.g2{--r:1deg}.g3{--r:-1deg}.g4{--r:1.5deg}.g5{--r:-1.5deg}.g6{--r:2deg}
+}
+/* ==== /v5 ==== */
