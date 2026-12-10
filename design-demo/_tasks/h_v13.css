@@ -1,0 +1,34 @@
+
+/* ==== 2026-12-07 v13：見直し8点 ==== */
+/* 1. 大きい画面：本文・メニュー・ボタンを見出しに合わせて大きく */
+@media (min-width:1700px){
+  :root{--fs-13:15px;--fs-14:17px;--fs-15:18px;--fs-20:24px;--fs-h3:34px;--hdr:84px}
+  .nav a,.hdr-r .btn-s,.hdr .h-lang{font-size:16px}
+  .logo img{height:32px}
+}
+/* 2. 後半の地色：段落ごとに切りかわるように */
+.steps{background:var(--paper)}
+.steps-foot .price,.steps-foot .ice{background:var(--paper-2)}
+.h-newssec{padding-bottom:0}
+.h-gal{box-sizing:content-box;margin-top:96px;background:var(--mustard-soft);border:solid var(--mustard-soft);border-width:96px 0}
+#social{background:var(--paper)}
+#contact{background:var(--paper-2)}
+/* 3. 黄色の上の「牛骨」：赤地に白 */
+.h-beef-hd .h-ttl em{display:inline-block;background:var(--chili);color:#fff;border-radius:.16em;padding:.04em .14em .08em;margin-inline:.06em;line-height:1.05}
+/* 4. 大きい画面の店舗：見出し｜地図｜一覧 */
+@media (min-width:1700px){
+  .h-st{grid-template-columns:minmax(0,1fr) clamp(560px,30vw,720px)}
+  .h-st-map>.map-wrap,.h-st-map>.h-dots,.h-st-map>svg{max-width:1000px;margin-inline:auto}
+}
+/* 5. ヒーロー：ロゴと左をそろえる */
+.hero-copy,.hero-btns{left:var(--pad)}
+/* 6. スープ無料は2行 */
+.steps-foot .price .free{text-align:center;line-height:1.25}
+@media (max-width:760px){
+  .hero-btns{right:var(--pad)}
+  .h-gal{margin-top:64px;border-width:48px 0 56px}
+  /* 7. 「毎朝」の印 */
+  .h-stamp{top:10px;right:10px;width:64px}
+  .h-stamp .core{font-size:13px!important}
+}
+/* ==== /v13 ==== */

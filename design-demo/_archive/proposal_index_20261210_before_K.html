@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>张亮麻辣烫｜日本官网设计提案</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f9f4ec;--white:#fffdfa;--ink:#30241e;--muted:#66554b;--accent:#ac381d;--rule:#ddd0c5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC",sans-serif;line-height:1.65}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wrap{width:min(100% - 40px,1120px);margin-inline:auto}
+.intro{padding-block:clamp(32px,6vw,76px) clamp(20px,3vw,32px)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(18px,4.2vw,48px);line-height:1.2;letter-spacing:-.04em;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:clamp(40px,6vw,72px)}
+.ver{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.ver h2{font-size:clamp(17px,1.8vw,20px);line-height:1.3}
+.ver span{color:var(--muted);font-size:13px}
+.card{display:flex;flex-direction:column;overflow:hidden;background:var(--white);border:1px solid var(--rule);border-radius:18px}
+.body{padding:clamp(16px,3vw,26px)}
+.eyebrow{margin-bottom:3px;color:var(--accent);font-weight:700;font-size:13px}
+h2{font-size:clamp(23px,2.7vw,32px);line-height:1.24}
+.hint{margin-top:12px;color:var(--muted);font-size:13px;line-height:1.5}
+.links{display:flex;flex-wrap:nowrap;gap:8px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:7px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:13px;white-space:nowrap}
+.links a svg{width:13px;height:13px;flex:none}
+.links a:hover{background:var(--accent)}
+.shots{position:relative;background:#e8dfd4;margin:0}
+.shots .pc{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.shots .sp{position:absolute;right:3%;bottom:5%;width:22%;height:auto;border:3px solid #fff;border-radius:8px;box-shadow:0 6px 20px #251c1740}
+.detail{padding:19px clamp(16px,3vw,26px) 24px;color:var(--muted);font-size:14px}
+.detail{flex:1;display:flex;flex-direction:column}
+.detail .tags{margin-top:auto;padding-top:14px;color:var(--accent);font-size:12.5px;font-weight:500;letter-spacing:.04em}
+.diff{margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}
+.diff div{display:grid;grid-template-columns:6.5em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13px;line-height:1.6}
+.diff dt{color:var(--ink);font-weight:700}
+.diff dd{margin:0}
+.diff dt small{display:block;color:var(--muted);font-weight:400;font-size:11.5px;line-height:1.4}
+.detail strong{display:block;margin-bottom:6px;color:var(--ink);font-weight:700}
+.detail p+p{margin-top:10px}
+@media(max-width:690px){
+  .wrap{width:calc(100% - 32px)}
+  .grid{grid-template-columns:1fr;gap:18px}
+  .links{gap:6px}
+  .links a{padding-inline:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="intro">
+    <h1>张亮麻辣烫 日本官网设计提案</h1>
+  </header>
+
+  <section aria-labelledby="v2-title">
+    <div class="ver"><h2 id="v2-title">第二版</h2><span>2026年12月</span></div>
+  <div class="grid">
+    <article class="card" id="card-g" aria-labelledby="card-g-title">
+      <header class="body">
+        <p class="eyebrow">方案 3</p>
+        <h2 id="card-g-title">明亮卡片</h2>
+        <p class="hint">目前只做了首页，点击按钮预览</p>
+        <nav class="links" aria-label="明亮卡片预览">
+          <a href="G_type/index.html" target="_blank" rel="noopener">首页<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+        </nav>
+      </header>
+      <figure class="shots">
+        <img class="pc" src="_thumbs/G_type.jpg" alt="明亮卡片的桌面首页">
+        <img class="sp" src="_thumbs/G_type_sp.jpg" alt="明亮卡片的手机首页">
+      </figure>
+      <div class="detail">
+        <strong>明亮干净，像翻一本菜单册</strong>
+        <p>暖白底配大圆角卡片，英文大标题加日文小标题，图片放大、信息分块整齐。品牌橙只在牛骨汤一段铺满，整体清爽又有食欲。适合想要现代好读、和中国官网明显区分。</p>
+        <dl class="diff"><div><dt>首屏<small>首页</small></dt><dd>全屏视频，标题和两个入口压在画面上</dd></div><div><dt>选汤<small>首页</small></dt><dd>点汤底标签，大图卡片左右滑</dd></div><div><dt>食材<small>首页</small></dt><dd>几十种食材照片三行流动，拼成一面墙</dd></div><div><dt>牛骨汤<small>首页</small></dt><dd>整块品牌橙，竖版视频配缩略图切换</dd></div><div><dt>品牌故事<small>首页</small></dt><dd>大数字随滚动切换，旁边年表跟着高亮</dd></div><div><dt>店铺<small>首页</small></dt><dd>按地区分卡片，点开看店铺，配圆点地图</dd></div></dl>
+        <p class="tags">暖白底 · 圆角卡片 · 英文大标题 · 清爽</p>
+      </div>
+    </article>
+
+    <article class="card" id="card-h" aria-labelledby="card-h-title">
+      <header class="body">
+        <p class="eyebrow">方案 4</p>
+        <h2 id="card-h-title">边滚边逛</h2>
+        <p class="hint">目前只做了首页，点击按钮预览</p>
+        <nav class="links" aria-label="边滚边逛预览">
+          <a href="H_type/index.html" target="_blank" rel="noopener">首页<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+        </nav>
+      </header>
+      <figure class="shots">
+        <img class="pc" src="_thumbs/H_type.jpg" alt="边滚边逛的桌面首页">
+        <img class="sp" src="_thumbs/H_type_sp.jpg" alt="边滚边逛的手机首页">
+      </figure>
+      <div class="detail">
+        <strong>一路往下滚，一路热闹</strong>
+        <p>粗圆大字配饱满的品牌橙，内容随滚动横移、翻卡、叠照片，像逛一条热闹的食街。照片随意散开，满是吃饭的开心。适合主打年轻有趣、想让人多停留。</p>
+        <dl class="diff"><div><dt>首屏<small>首页</small></dt><dd>全屏视频，粗体大字「ハフハフ」</dd></div><div><dt>选汤<small>首页</small></dt><dd>7种汤底色块随滚动横移，逐个弹出说明</dd></div><div><dt>食材<small>首页</small></dt><dd>中间一大碗，六角碗装着食材绕着转</dd></div><div><dt>牛骨汤<small>首页</small></dt><dd>骨・炊・锅三栏，中间放熬汤视频</dd></div><div><dt>品牌故事<small>首页</small></dt><dd>左边数字四段切换，右边照片逐张叠上</dd></div><div><dt>照片墙<small>首页</small></dt><dd>照片歪斜散放，像贴满开心瞬间的墙</dd></div></dl>
+        <p class="tags">粗体大字 · 滚动动效 · 六角碗 · 热闹</p>
+      </div>
+    </article>
+
+    <article class="card" id="card-i" aria-labelledby="card-i-title">
+      <header class="body">
+        <p class="eyebrow">方案 5</p>
+        <h2 id="card-i-title">规模优先</h2>
+        <p class="hint">目前只做了首页，点击按钮预览</p>
+        <nav class="links" aria-label="规模优先预览">
+          <a href="I_type/index.html" target="_blank" rel="noopener">首页<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+        </nav>
+      </header>
+      <figure class="shots">
+        <img class="pc" src="_thumbs/I_type.jpg" alt="规模优先的桌面首页">
+        <img class="sp" src="_thumbs/I_type_sp.jpg" alt="规模优先的手机首页">
+      </figure>
+      <div class="detail">
+        <strong>先讲规模和历史，再讲一碗好吃</strong>
+        <p>以明亮卡片为底，按「门店数量与全球布局 → 品牌发展史 → 产品」的顺序重新排版。每一块只讲一件事，前三屏就把规模和来历讲清楚；加盟单独成块，导航常驻入口。</p>
+        <dl class="diff"><div><dt>首屏<small>首页</small></dt><dd>全屏视频，下方一行核心数字</dd></div><div><dt>全球布局<small>首页</small></dt><dd>三个大数字＋世界地图标出海外国家</dd></div><div><dt>发展史<small>首页</small></dt><dd>2008年至今，一条清楚的时间线</dd></div><div><dt>产品<small>首页</small></dt><dd>汤底、牛骨、食材、吃法合成一块</dd></div><div><dt>店铺<small>首页</small></dt><dd>圆点日本地图，六角碗写店数</dd></div><div><dt>加盟<small>首页</small></dt><dd>整块品牌橙，咨询与资料按钮</dd></div></dl>
+        <p class="tags">规模优先 · 世界地图 · 时间线 · 加盟入口</p>
+      </div>
+    </article>
+
+    <article class="card" id="card-j" aria-labelledby="card-j-title">
+      <header class="body">
+        <p class="eyebrow">方案 6</p>
+        <h2 id="card-j-title">高级明亮</h2>
+        <p class="hint">目前只做了首页，点击按钮预览</p>
+        <nav class="links" aria-label="高级明亮预览">
+          <a href="J_type/index.html" target="_blank" rel="noopener">首页<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+        </nav>
+      </header>
+      <figure class="shots">
+        <img class="pc" src="_thumbs/J_type.jpg" alt="高级明亮的桌面首页">
+        <img class="sp" src="_thumbs/J_type_sp.jpg" alt="高级明亮的手机首页">
+      </figure>
+      <div class="detail">
+        <strong>先讲规模和历史，再讲一碗好吃</strong>
+        <p>以明亮卡片为底，按「门店数量与全球布局 → 品牌发展史 → 产品」的顺序重新排版。每一块只讲一件事，前三屏就把规模和来历讲清楚；加盟单独成块，导航常驻入口。</p>
+        <dl class="diff"><div><dt>首屏<small>首页</small></dt><dd>全屏视频，下方一行核心数字</dd></div><div><dt>全球布局<small>首页</small></dt><dd>三个大数字＋世界地图标出海外国家</dd></div><div><dt>发展史<small>首页</small></dt><dd>2008年至今，一条清楚的时间线</dd></div><div><dt>产品<small>首页</small></dt><dd>汤底、牛骨、食材、吃法合成一块</dd></div><div><dt>店铺<small>首页</small></dt><dd>圆点日本地图，六角碗写店数</dd></div><div><dt>加盟<small>首页</small></dt><dd>整块品牌橙，咨询与资料按钮</dd></div></dl>
+        <p class="tags">高级明亮 · 世界地图 · 时间线 · 加盟入口</p>
+      </div>
+    </article>
+  </div>
+  </section>
+
+  <section aria-labelledby="v1-title">
+    <div class="ver"><h2 id="v1-title">第一版</h2><span>2026年11月</span></div>
+  <div class="grid">
+    <article class="card" id="shokudo" aria-labelledby="shokudo-title">
+      <header class="body">
+        <p class="eyebrow">方案 1</p>
+        <h2 id="shokudo-title">街边食堂</h2>
+        <p class="hint">点击按钮预览对应页面，网站内也可跳转</p>
+        <nav class="links" aria-label="街边食堂预览">
+          <a href="A_type/index.html" target="_blank" rel="noopener">首页<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+          <a href="A_type/menu.html" target="_blank" rel="noopener">菜单与吃法<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+          <a href="A_type/about.html" target="_blank" rel="noopener">关于张亮<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+        </nav>
+      </header>
+      <figure class="shots">
+        <img class="pc" src="_thumbs/B_shokudo.jpg" alt="街边食堂的桌面首页">
+        <img class="sp" src="_thumbs/B_shokudo_sp.jpg" alt="街边食堂的手机首页">
+      </figure>
+      <div class="detail">
+        <strong>热气腾腾，一眼就饿</strong>
+        <p>品牌橙铺满画面，食物占据主视觉，信息直给、按钮醒目。像路过一家热闹的店，谁都愿意推门进去。适合主打亲民、拉新客、强调到店。</p>
+        <dl class="diff"><div><dt>选汤<small>首页</small></dt><dd>像在柜台前挑，看图就选</dd></div><div><dt>首屏<small>首页</small></dt><dd>食物撑满画面，入口直接摆出来</dd></div><div><dt>吃法步骤<small>首页・菜单页</small></dt><dd>01、STEP，轻快好读</dd></div><div><dt>按钮<small>全站</small></dt><dd>圆润醒目，一看就能点</dd></div><div><dt>品牌故事<small>首页</small></dt><dd>整块品牌橙，热闹有劲</dd></div><div><dt>品牌历程<small>关于张亮</small></dt><dd>横向排开，图标串成一条线，一眼看完</dd></div></dl>
+        <p class="tags">品牌橙 · 黑体 · 食物大图 · 亲民</p>
+      </div>
+    </article>
+
+    <article class="card" id="mincho" aria-labelledby="mincho-title">
+      <header class="body">
+        <p class="eyebrow">方案 2</p>
+        <h2 id="mincho-title">留白与明朝</h2>
+        <p class="hint">点击按钮预览对应页面，网站内也可跳转</p>
+        <nav class="links" aria-label="留白与明朝预览">
+          <a href="B_type/index.html" target="_blank" rel="noopener">首页<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+          <a href="B_type/menu.html" target="_blank" rel="noopener">菜单与吃法<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+          <a href="B_type/about.html" target="_blank" rel="noopener">关于张亮<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></a>
+        </nav>
+      </header>
+      <figure class="shots">
+        <img class="pc" src="_thumbs/C_mincho.jpg" alt="留白与明朝的桌面首页">
+        <img class="sp" src="_thumbs/C_mincho_sp.jpg" alt="留白与明朝的手机首页">
+      </figure>
+      <div class="detail">
+        <strong>安静克制，耐看有品</strong>
+        <p>明朝体竖排标题，大面积留白，图文节奏放慢，橙色只做点缀。像一家讲究的日本小店，先记住品牌，再记住味道。适合主打品牌形象、长期经营。</p>
+        <dl class="diff"><div><dt>选汤<small>首页</small></dt><dd>像读日式小店的菜单</dd></div><div><dt>首屏<small>首页</small></dt><dd>竖排标题配一碗，像杂志封面</dd></div><div><dt>吃法步骤<small>首页・菜单页</small></dt><dd>一、二、三，有老店味</dd></div><div><dt>按钮<small>全站</small></dt><dd>细线方正，安静不抢戏</dd></div><div><dt>品牌故事<small>首页</small></dt><dd>深色竖排，像在讲一段故事</dd></div><div><dt>品牌历程<small>关于张亮</small></dt><dd>一根竖线左右交错，像慢慢翻一本相册</dd></div></dl>
+        <p class="tags">明朝体 · 竖排 · 大留白 · 克制</p>
+      </div>
+    </article>
+  </div>
+  </section>
+
+</main>
+</body>
+</html>

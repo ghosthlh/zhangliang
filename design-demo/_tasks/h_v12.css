@@ -1,0 +1,109 @@
+
+/* ==== 2026-12-07 v12 ==== */
+/* 1. header：ロゴ左／メニュー右（ひとつの白い帯に） */
+@media (min-width:1101px){
+  .hdr .wrap{grid-template-columns:auto 1fr auto;gap:0}
+  .nav{justify-self:end;border-radius:999px 0 0 999px;padding-right:0}
+  .hdr-r{border-radius:0 999px 999px 0;padding-left:0}
+}
+/* 2. SOUP：見出しとカードの間は画面の高さに関係なく一定。固定中は画面の中央 */
+@media (min-width:761px){
+  .h-soup{--ch:clamp(420px,100svh - 212px,860px)}
+  .h-soup-sticky{height:auto;top:calc(var(--hdr) + (100svh - var(--hdr) - var(--ch) - 60px)/2 - 56px);padding:56px 0 0;gap:24px}
+  .h-soup-view{flex:none;height:var(--ch)}
+  .h-count{height:36px;align-items:center}
+  .h-sbox{flex-basis:clamp(360px,31vw,640px)}
+  .h-soup-ft{margin-top:40px}
+}
+@media (min-width:761px) and (max-height:760px){.h-sbox{flex-basis:clamp(340px,28vw,420px)}}
+/* 3. 食材：広い画面でも途切れない＋黒い縁を細く */
+.h-row{margin-left:-400px}
+.h-hx{padding:3px}
+.h-hx-in{padding:7px}
+/* 4. HOW TO：左に見出し、右に縦の 1・2・3 と小さなカード2枚 */
+.steps{overflow:visible}
+.steps .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(48px,6vw,120px);align-items:start}
+.h-how-hd{position:sticky;top:calc(var(--hdr) + 48px)}
+.h-how-hd h2{font-family:var(--f-disp);font-weight:400;font-size:clamp(44px,5vw,88px);line-height:1.15;letter-spacing:-.02em;margin-top:16px}
+.h-how-hd>div+p{margin-top:24px;max-width:26em;font-size:var(--fs-15)}
+.step-list{display:block}
+.step,.step:nth-child(n){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,56px);align-items:center;margin:0;padding:0 0 32px;border-radius:0}
+.step+.step{padding-top:32px;border-top:1px solid var(--line)}
+.steps .step .ph{aspect-ratio:3/2}
+.step .ph::after{display:none}
+.step .no{position:absolute;top:0;left:calc(50% + clamp(12px,1.5vw,28px));font-size:var(--fs-hero);color:var(--chili);-webkit-text-stroke:0}
+.step+.step .no{top:32px}
+.step-tx{position:static;padding:56px 0 0;color:var(--ink)}
+.step .step-tx h3{color:var(--ink);font-size:clamp(20px,1.7vw,28px)}
+.step .step-tx p{color:var(--ink);opacity:1}
+.steps-foot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin:0;padding:0;background:none;border-radius:0;align-items:stretch}
+.steps-foot .price,.steps-foot .ice{background:var(--white);border-radius:var(--r);padding:24px}
+.steps-foot .price{position:relative;font-size:var(--fs-20);line-height:1.4}
+.steps-foot .price small{display:block;margin:0!important}
+.steps-foot .price .free{position:absolute;right:20px;top:50%;margin:0;transform:translateY(-50%)}
+.steps-foot .price em{font-size:var(--fs-h2)}
+.steps-foot .ice b{font-size:16px}
+@media (min-width:761px) and (max-width:1240px){.steps-foot{grid-template-columns:1fr;gap:16px}}
+@media (max-width:760px){
+  .steps .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+  .h-how-hd{position:static}.h-how-hd h2{font-size:40px}.h-how-hd>div+p{margin-top:16px}
+  .step,.step:nth-child(n){grid-template-columns:42% minmax(0,1fr);gap:16px;padding-bottom:20px}
+  .step+.step{padding-top:20px}
+  .steps .step .ph{aspect-ratio:1;border-radius:16px}
+  .step .no{left:calc(42% + 16px);top:0;font-size:28px}
+  .step+.step .no{top:20px}
+  .step-tx{padding:32px 0 0}
+  .step .step-tx h3{font-size:17px;margin-bottom:4px}
+  .step .step-tx p{font-size:14px;line-height:1.6}
+  .steps-foot{grid-template-columns:1fr;gap:12px}
+  .steps-foot .ice img{width:64px;flex:none}
+}
+/* 5. STORY：同じ大きさの4枚を、同じ幅ずつずらして重ねる */
+.h-cards{--st:22px}
+.h-card,.h-card.is-on{inset:auto;left:calc(var(--n)*var(--st));top:calc(var(--n)*var(--st));width:calc(100% - 3*var(--st));height:calc(100% - 3*var(--st));opacity:1;z-index:var(--n);border:4px solid var(--white);background:var(--white);box-shadow:0 10px 28px rgba(90,45,15,.16)}
+.h-card{transform:translateY(120vh);transition:transform .9s var(--ease)}
+.h-card.is-on{transform:none}
+.h-card img{border-radius:20px}
+@media (max-width:760px){.h-cards{--st:9px}.h-card,.h-card.is-on{border-width:3px}.h-card img{border-radius:13px}}
+/* 6. 店舗とお知らせのあいだの写真 */
+.h-stores{padding-bottom:96px}
+.h-band{margin:0;background:var(--wood)}
+.h-band img{width:100%;height:min(46vw,84vh);object-fit:cover;object-position:50% 55%}
+@media (max-width:760px){.h-stores{padding-bottom:64px}.h-band img{height:72vw;object-position:60% 50%}}
+/* 7. 写真7枚（SP 5枚）、角丸、余白を広く */
+.h-gal{--v:max(.8vw,min(1vw,1.55vh));height:calc(70*var(--v))}
+.h-g-in,.h-g .h-g-in{border-radius:24px!important}
+.h-gal-msg{top:calc(34*var(--v));width:38vw}
+.h-gal-msg .h-ttl{margin-top:0;font-size:clamp(36px,4vw,80px)}
+.h-gal-msg>p:not(.label){margin-top:24px;font-size:var(--fs-15)}
+.btn.is-line{margin-top:32px;gap:10px;background:#06C755;color:#fff;font-size:var(--fs-15)}
+.btn.is-line:hover{background:var(--ink)}
+.btn.is-line svg{width:24px;height:24px}
+@media (min-width:901px){
+  .g1{--l:4vw;--t:calc(9*var(--v));--w:20vw;--h:calc(26*var(--v))}
+  .g3{--l:38vw;--t:0px;--w:21vw;--h:calc(15*var(--v))}
+  .g9{--l:76vw;--t:calc(5*var(--v));--w:11vw;--h:calc(11*var(--v))}
+  .g5{--l:76vw;--t:calc(24*var(--v));--w:20vw;--h:calc(25*var(--v))}
+  .g6{--l:12vw;--t:calc(45*var(--v));--w:12vw;--h:calc(12*var(--v))}
+  .g7{--l:34vw;--t:calc(54*var(--v));--w:22vw;--h:calc(16*var(--v))}
+  .g8{--l:66vw;--t:calc(57*var(--v));--w:14vw;--h:calc(11*var(--v))}
+}
+@media (max-width:900px){
+  .h-gal{height:auto;padding:70vw 16px 92vw}
+  .h-gal-msg{width:auto}
+  .h-g-in,.h-g .h-g-in{border-radius:16px!important}
+  .g1{--l:4vw;--t:0px;--w:42vw;--h:54vw}
+  .g3{--l:52vw;--t:20vw;--w:44vw;--h:34vw}
+  .g5{--l:4vw;--t:calc(100% - 76vw);--w:50vw;--h:38vw}
+  .g6{--l:60vw;--t:calc(100% - 64vw);--w:26vw;--h:26vw}
+  .g7{--l:40vw;--t:calc(100% - 32vw);--w:56vw;--h:32vw}
+}
+/* 8. FRANCHISE：うすい赤 → 白 */
+.fc-card{background:var(--white)}
+/* 9. footer：濃い茶 */
+.ftr{background:#2B1D14;color:var(--paper)}
+.ftr-top img{filter:brightness(0) invert(1)}
+.ftr small{color:#CDBBA6}
+.ftr .sns a{background:var(--paper);color:#2B1D14}
+.ftr-nav a:hover{color:var(--mustard)}
+/* ==== /v12 ==== */

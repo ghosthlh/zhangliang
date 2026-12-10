@@ -1,9 +1,10 @@
 (function(){
   var hdr=document.querySelector('.hdr');
-  function onScroll(){ if(hdr) hdr.classList.toggle('is-solid', window.scrollY>40); }
-  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   var mb=document.querySelector('.menu-btn'), nav=document.querySelector('.nav');
   if(mb&&nav) mb.addEventListener('click',function(){ var o=nav.classList.toggle('is-open'); mb.setAttribute('aria-expanded',o); });
+  if(nav) nav.addEventListener('click',function(e){ if(e.target.closest('a')){nav.classList.remove('is-open');mb&&mb.setAttribute('aria-expanded',false);} });
+  var lg=document.querySelector('[data-lang]');
+  if(lg){ var lb=lg.querySelector('button'); lb.addEventListener('click',function(e){e.stopPropagation();lb.setAttribute('aria-expanded',lg.classList.toggle('is-open'))}); document.addEventListener('click',function(){lg.classList.remove('is-open');lb.setAttribute('aria-expanded',false)}); }
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
   // hero slideshow
@@ -21,11 +22,11 @@
 /* 店舗：アコーディオン・地図の印・現在地 */
 (function(){
   var d=document,items=[].slice.call(d.querySelectorAll('.area-item'));
-  function setArea(li,o){var b=li.querySelector('.area-btn'),u=li.querySelector('.area-stores');b.setAttribute('aria-expanded',o);u.hidden=!o;li.classList.toggle('open',o)}
+  function setArea(li,o){var b=li.querySelector('.area-btn'),u=li.querySelector('.area-stores');b.setAttribute('aria-expanded',o);u.hidden=!o;li.classList.toggle('open',o);var p=d.querySelector('.map-pin-btn[aria-controls="'+u.id+'"]');if(p)p.setAttribute('aria-expanded',o)}
   items.forEach(function(li){li.querySelector('.area-btn').addEventListener('click',function(){setArea(li,this.getAttribute('aria-expanded')!=='true')})});
   function openOnly(key){var li=d.getElementById('store-'+key);if(!li)return;items.forEach(function(x){setArea(x,x===li)});return li}
   d.querySelectorAll('.map-pin-btn').forEach(function(b){b.addEventListener('click',function(){
-    var key=(b.getAttribute('aria-controls')||'').replace('pop-','');var li=openOnly(key);
+    var key=(b.getAttribute('aria-controls')||'').replace('area-','');var li=openOnly(key);
     if(li)li.scrollIntoView({block:'center',behavior:'smooth'});
   })});
   var gb=d.querySelector('[data-geo]'),gm=d.querySelector('[data-geo-msg]'),AREAS=window.AREAS||[];

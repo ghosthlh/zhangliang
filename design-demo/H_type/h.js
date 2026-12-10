@@ -7,16 +7,21 @@
   var v=$('.h-video'),vb=$('[data-vbtn]');
   if(v&&vb){ if(RM){v.pause();vb.classList.add('is-paused')} vb.addEventListener('click',function(){ if(v.paused){v.play();vb.classList.remove('is-paused');vb.setAttribute('aria-label','動画を一時停止')}else{v.pause();vb.classList.add('is-paused');vb.setAttribute('aria-label','動画を再生')} }); }
   /* soup */
-  var pin=$('[data-hpin]'),view=$('[data-hview]'),track=$('[data-htrack]'),boxes=$$('.h-sbox'),cnt=$('[data-hcount]'),bar=$('[data-hprog]'),dist=0;
+  var pin=$('[data-hpin]'),view=$('[data-hview]'),track=$('[data-htrack]'),boxes=$$('.h-sbox'),cnt=$('[data-hcount]'),bar=$('[data-hprog]'),stk=$('.h-soup-sticky'),stop=0,dist=0;
   function sizeSoup(){ if(!pin)return; if(SP.matches){pin.style.height='';track.style.transform='';dist=0;return}
-    dist=Math.max(0,track.scrollWidth-view.clientWidth); pin.style.height=(dist+innerHeight)+'px'; }
-  function soup(){ if(!pin)return; var r=pin.getBoundingClientRect(),p,on;
-    if(!SP.matches){ p=clamp(-r.top/Math.max(1,pin.offsetHeight-innerHeight),0,1); track.style.transform='translate3d('+(-p*dist).toFixed(1)+'px,0,0)'; on=r.top<=2&&r.bottom>innerHeight*.5; }
-    else { p=view.scrollLeft/Math.max(1,view.scrollWidth-view.clientWidth); on=r.top<innerHeight*.55&&r.bottom>0; }
-    var n=0,lim=innerWidth*(SP.matches?.5:.6);
-    boxes.forEach(function(b,i){var L=b.getBoundingClientRect().left,o=on&&L<lim;b.classList.toggle('is-open',o);if(L<lim)n=i});
+    dist=Math.max(0,track.scrollWidth-view.clientWidth); pin.style.height=(dist+stk.offsetHeight)+'px'; stop=parseFloat(getComputedStyle(stk).top)||0; }
+  function soup(){ if(!pin)return; var r=pin.getBoundingClientRect(),p;
+    if(!SP.matches){ p=clamp((stop-r.top)/Math.max(1,dist),0,1); track.style.transform='translate3d('+(-p*dist).toFixed(1)+'px,0,0)'; }
+    else { p=view.scrollLeft/Math.max(1,view.scrollWidth-view.clientWidth); }
+    var n=Math.round(clamp(p,0,1)*(boxes.length-1));
     if(cnt)cnt.textContent=('0'+(n+1)).slice(-2); if(bar)bar.style.transform='scaleX('+(SP.matches?(n+1)/boxes.length:Math.max(p,1/boxes.length))+')'; }
   if(view)view.addEventListener('scroll',soup,{passive:true});
+  /* カード：押すとひらく（もう一度・外側・Esc で閉じる） */
+  function openBox(t){boxes.forEach(function(b){var o=b===t;b.classList.toggle('is-open',o);b.querySelector('.h-smore').setAttribute('aria-expanded',o);b.querySelector('.h-smore span').textContent=o?'とじる':'くわしく'})}
+  d.addEventListener('click',function(e){var b=e.target.closest('.h-sbox');openBox(b&&!b.classList.contains('is-open')?b:null)});
+  d.addEventListener('keydown',function(e){if(e.key==='Escape')openBox(null)});
+  /* キーボード操作：フォーカスしたカードまで送る */
+  boxes.forEach(function(b,i){b.querySelector('.h-smore').addEventListener('focus',function(){if(SP.matches||!this.matches(':focus-visible'))return;view.scrollLeft=0;scrollTo({top:pin.getBoundingClientRect().top+scrollY-stop+dist*i/(boxes.length-1)})})});
   /* ingredients */
   var stage=$('[data-hing]'),rows=$$('.h-row'),bowl=$('[data-hbowl]');
   function ing(){ if(!stage)return; var r=stage.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
@@ -34,14 +39,11 @@
   var figs=$$('.h-g'),gal=$('[data-hgal]');
   var gio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');gio.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
   figs.forEach(function(f,i){f.style.transitionDelay=(i%4)*.08+'s';gio.observe(f)});
-  var SPD=[.10,-.06,.14,-.10,.06,.12,-.08,.16,-.12,.08];
-  function galP(){ if(!gal||RM||SP.matches)return; var r=gal.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
-    figs.forEach(function(f,i){var fr=f.getBoundingClientRect(),c=fr.top+fr.height/2-innerHeight/2;f.style.setProperty('--py',(-c*SPD[i%SPD.length]).toFixed(1)+'px')}); }
   /* news arrows */
   var nr=$('[data-hnewsrail]');
   $$('[data-hnews]').forEach(function(b){b.addEventListener('click',function(){var w=nr.firstElementChild.offsetWidth+24;nr.scrollBy({left:+b.dataset.hnews*w,behavior:'smooth'})})});
   /* loop */
-  var tick=false; function frame(){tick=false;soup();ing();story();galP()}
+  var tick=false; function frame(){tick=false;soup();ing();story()}
   function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
   addEventListener('scroll',req,{passive:true});
   addEventListener('resize',function(){sizeSoup();cur=-1;req()});
